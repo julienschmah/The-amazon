@@ -20,7 +20,7 @@ Object.assign(LEGENDS.mapinguari, { xp: 420, fala: '"As máquinas me acordaram d
 LEGENDS.boiuna.xp = 900;
 const Hist = {
   dress() { // coisas que dependem do progresso
-    const m = World.map; PAGES.forEach((q, i) => { if (q[0] === m && !G.opened['p' + i]) { const l = World.land(q[1], q[2], 1.4); World.add('pagina', l.x, l.y, { id: i }); } }); if (m === 'mata' && has('arata')) { const c = World.places.casa; World.add('luara', c.x + 175, c.y + 12); } Gfx.plant(); UI._b = null;
+    const m = World.map; PAGES.forEach((q, i) => { if (q[0] === m && !G.opened['p' + i]) { const e = m === 'mata' ? MK : 1, l = World.land(q[1] * e, q[2] * e, 1.4); World.add('pagina', l.x, l.y, { id: i }); } }); if (m === 'mata' && has('arata')) { const c = World.places.casa; World.add('luara', c.x + 175, c.y + 12); } Gfx.plant(); UI._b = null;
   },
   goal() {
     if (Tuto.on()) { const c = World.places.casa; return { k: 'tut', p: Tuto.alvo() || c, t: Tuto.cur().t }; }
@@ -30,7 +30,7 @@ const Hist = {
     const k = LORD.find(k => !has(k)); if (k) return { k, p: P[k], t: 'Encontre ' + LEGENDS[k].n + (LEGENDS[k].night ? ' (à noite)' : '') }; if (!has('boiuna')) return { k: 'boiuna', p: P.altar, t: 'Chame a Boiúna no altar do lago' }; if (!has('arata')) return { k: 'portal', p: P.portal, t: 'Atravesse a porta de pedra' }; return null;
   },
   travel(map, silent) {
-    const p = G.p; keepMap(); Object.assign(G, { ents: [], shots: [], zones: [], drops: [], parts: [], regrow: [], boss: null, placing: null, eco: null }); World.generate(map); this.dress(); putMap(); const P = World.places, q = map === 'rata' ? P.entrada : { x: P.portal.x, y: P.portal.y + 50 }; p.x = q.x; p.y = q.y; p.kx = p.ky = 0; G.home = map === 'rata' ? { x: q.x, y: q.y, map } : { x: P.casa.x, y: P.casa.y + 110, map }; G.cam.x = p.x; G.cam.y = p.y; UI.dirty = true; if (!silent) { Som.play('portal'); UI.fade(map === 'rata' ? 'Ratanabá' : 'A mata'); } save();
+    const p = G.p; keepMap(); Ev.para(); Object.assign(G, { ents: [], shots: [], zones: [], drops: [], parts: [], regrow: [], boss: null, placing: null, eco: null }); World.generate(map); this.dress(); putMap(); const P = World.places, q = map === 'rata' ? P.entrada : { x: P.portal.x, y: P.portal.y + 50 }; p.x = q.x; p.y = q.y; p.kx = p.ky = 0; G.home = map === 'rata' ? { x: q.x, y: q.y, map } : { x: P.casa.x, y: P.casa.y + 110, map }; G.cam.x = p.x; G.cam.y = p.y; UI.dirty = true; if (!silent) { Som.play('portal'); UI.fade(map === 'rata' ? 'Ratanabá' : 'A mata'); } save();
   },
   play(id, done) { this.sl = CENAS[id](); this.i = 0; this.done = done; this.t0 = performance.now(); UI.show('cena'); this.text(); if (!this.on) { this.on = true; requestAnimationFrame(() => this.loop()); } },
   text() { const s = this.sl[this.i]; $('#cenaTx').textContent = s[0]; $('#cenaN').textContent = (this.i + 1) + ' de ' + this.sl.length; $('#cenaOk').textContent = this.i < this.sl.length - 1 ? 'Próximo' : 'Continuar'; this.t0 = performance.now(); },
@@ -38,8 +38,8 @@ const Hist = {
   end() { UI.show(''); const d = this.done; this.done = null; if (d) d(); },
   loop() { if (UI.open !== 'cena') { this.on = false; return; } const c = $('#cenaCv'), g = c.getContext('2d'), t = (performance.now() - this.t0) / 1000, k = 1.04 + t * .004; g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.save(); g.translate(480, 270); g.scale(k, k); g.translate(-480, -270); this.sl[this.i][1](g, t); g.restore(); const v = g.createRadialGradient(480, 260, 240, 480, 270, 620); v.addColorStop(0, 'rgba(4,10,16,0)'); v.addColorStop(1, 'rgba(4,10,16,.7)'); g.fillStyle = v; g.fillRect(0, 0, 960, 540); if (t < .6) { g.fillStyle = 'rgba(4,10,8,' + (1 - t / .6) + ')'; g.fillRect(0, 0, 960, 540); } requestAnimationFrame(() => this.loop()); }
 };
-function keepMap() { G.fogs[World.map] = G.fog; G.sts[World.map] = World.objs.filter(o => ODEF[o.type].struct && !o.perm).map(o => [o.type, Math.round(o.x), Math.round(o.y), Math.round(o.hp)]); }
-function putMap() { const m = World.map; G.fog = G.fogs[m] || (G.fogs[m] = new Uint8Array(FOGN * FOGN)); for (const [t, x, y, hp] of G.sts[m] || []) World.add(t, x, y, { hp }); }
+function keepMap() { G.fogs[World.map] = G.fog; G.chao[World.map] = Chao.guarda(); G.sts[World.map] = World.objs.filter(o => ODEF[o.type].struct && !o.perm).map(o => [o.type, Math.round(o.x), Math.round(o.y), Math.round(o.hp)]); }
+function putMap() { const m = World.map; G.fog = G.fogs[m] || (G.fogs[m] = new Uint8Array(FOGN * FOGN)); for (const [t, x, y, hp] of G.sts[m] || []) World.add(t, x, y, { hp }); Chao.devolve(G.chao[m]); Ev.lugares(); }
 // o que acontece ao usar objetos da história
 const USE = {
   portal: { r: 95, t: () => World.map === 'rata' ? 'Voltar para a mata' : 'Porta de Ratanabá', f() { if (G.boss) return UI.msg('Não dá para sair no meio da luta.', '#ffb14a'); if (World.map === 'rata') return Hist.travel('mata'); const n = LORD.filter(has).length; if (n < 3) return UI.msg('Três encaixes em forma de sapo. Você trouxe ' + n + ' de 3 muiraquitãs.', '#9ff0c0'); Hist.travel('rata'); if (!G.done.viuRata) { G.done.viuRata = 1; Hist.play('chegada'); } } },

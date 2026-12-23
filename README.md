@@ -9,10 +9,14 @@ Sua mãe, a pesquisadora Luara, sumiu procurando Ratanabá. Colha, cace, fabriqu
 ## O que tem no jogo
 
 - Você começa sem nada. Um tutorial de 13 passos ensina a fazer armas, armadura e comida.
-- Dois mapas: uma floresta grande, com trilhas, seis abrigos e áreas sombrias, e a cidade perdida de Ratanabá.
+- Dois mapas: uma floresta enorme (480 por 480 blocos), com trilhas, abrigos, rochedos, espinheiros, lama e áreas sombrias, e a cidade perdida de Ratanabá.
+- Eventos raros: tempestade, tornado, terremoto e queimada. A mata avisa antes, e dá tempo de achar abrigo.
+- Uma invasão alienígena, com nave caída e um comandante ligado a Ratanabá.
+- Itens caem no chão e brilham conforme a raridade. Cada chefe deixa um item único.
+- Cogumelos e frutas que fazem delirar: mostram segredos, mas cobram depois.
 - Pegadas invertidas que levam à toca do Curupira: os dedos apontam para o lado contrário.
 - Armaduras em quatro partes: cabeça, peito, braço e pés.
-- 11 chefes, cada um com ataques próprios.
+- 16 chefes, cada um com ataques próprios. Além dos guardiões: Anaconda, Boto, Cuca, Jacaré-açu Ancião e o Comandante Zyr.
 - Níveis até o 30 e três árvores com 18 habilidades: Força, Mata e Encantaria.
 - Cinco magias: Chama do Boitatá, Cipó vivo, Canto da Iara, Vaga-lumes e Raio de Tupã.
 - Cenas ilustradas e um diário com oito páginas para achar.
@@ -27,7 +31,7 @@ Ratanabá é uma lenda moderna, sem comprovação científica. O jogo trata a ci
 | Mouse | Mirar e atacar |
 | Espaço | Desviar |
 | Shift | Correr |
-| E | Colher, beber, abrir, conversar |
+| E | Colher, pegar do chão, beber, abrir, conversar |
 | 1 a 0 | Trocar de arma |
 | Z, X, V, B, G | Magias |
 | Q, R, F | Comer, beber, curar |
