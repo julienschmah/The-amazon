@@ -1,7 +1,7 @@
 'use strict';
 function mk(type, x, y, o = {}) {
   const def = LEGENDS[type] || ANIMALS[type], e = Object.assign({ type, def, x, y, hx: x, hy: y, r: def.r, hp: def.hp, maxhp: def.hp, f: 1, t: rnd(0, 2), st: '', an: rnd(0, 9), kx: 0, ky: 0, cd: rnd(.5, 1.5), angry: 0, a: rnd(0, TAU), wx: 0, wy: 0, lx: x, ly: y }, o);
-  if (LEGENDS[type]) e.boss = true; if (def.snake) e.segs = Array.from({ length: def.snake }, () => ({ x, y })); if (type === 'queixada') e.herd = 1; G.ents.push(e); return e;
+  e.hp = e.maxhp = def.hp * foeMul(); if (LEGENDS[type]) e.boss = true; if (def.snake) e.segs = Array.from({ length: def.snake }, () => ({ x, y })); if (type === 'queixada') e.herd = 1; G.ents.push(e); return e;
 }
 function step(e, vx, vy, dt, o = {}) {
   if (e.pois > 0) { vx *= .6; vy *= .6; } const ox = e.x, oy = e.y; e.x += (vx + e.kx) * dt; e.y += (vy + e.ky) * dt; e.kx *= Math.exp(-7 * dt); e.ky *= Math.exp(-7 * dt);
@@ -22,7 +22,7 @@ const AI = {
   chase(e, dt, d, a) { if (d < 330 || e.angry > 0) { go(e, a + Math.sin(e.an * 2) * .5, e.def.spd, dt); bater(e, d, 0, { poison: e.def.poison }); } else wander(e, dt); },
   charge(e, dt, d, a) { if (e.angry <= 0) { if (d < 90) e.angry = 7; return wander(e, dt); } if (e.st === 'run') { go(e, e.ra, 330, dt); bater(e, d); if ((e.cd -= dt) < 0) { e.st = ''; e.cd = rnd(.7, 1.4); } } else { go(e, a, d > 220 ? e.def.spd : 40, dt); if ((e.cd -= dt) < 0 && d < 260) { e.st = 'run'; e.ra = a; e.cd = .85; } } },
   onca(e, dt, d, a) {
-    const calm = has('curupira') && e.angry <= 0; if (calm || d > 480 && e.angry <= 0) return wander(e, dt);
+    const calm = e.type === 'onca' && has('curupira') && e.angry <= 0; if (calm || d > 480 && e.angry <= 0) return wander(e, dt);
     if (e.st === 'crouch') { step(e, 0, 0, dt); if ((e.cd -= dt) < 0) { e.st = 'leap'; e.ra = a; e.cd = .42; Som.play('roar'); } }
     else if (e.st === 'leap') { go(e, e.ra, 620, dt); e.z = Math.sin(clamp(e.cd / .42, 0, 1) * Math.PI) * 24; bater(e, d, 0, { kb: 280 }); if ((e.cd -= dt) < 0) { e.st = 'back'; e.z = 0; e.cd = rnd(1, 1.8); e.sd = pick([-1, 1]); } }
     else if (e.st === 'back') { go(e, a + (d < 200 ? 2 : 1.3) * e.sd, e.def.spd, dt); if ((e.cd -= dt) < 0) e.st = ''; }
@@ -101,12 +101,13 @@ function updEnts(dt) {
   for (const e of G.ents) {
     if (e.dead) continue; const dx = p.x - e.x, dy = p.y - e.y, d = hyp(dx, dy), a = Math.atan2(dy, dx); e.tall = TALL[e.type] || 22; e.flash -= dt; e.angry -= dt;
     if (e.pois > 0) { e.pois -= dt; e.dk = (e.dk || 0) - dt; if (e.dk < 0) { e.dk = 1; hitEnt(e, 7, 0, { dot: 1 }); part(e.x, e.y, 3, '#7ee04a'); } } if (e.burn > 0) { e.burn -= dt; if (Math.random() < .3) part(e.x, e.y, 1, '#ff8a2a', { g: -60, glow: 1 }); e.bk = (e.bk || 0) - dt; if (e.bk < 0) { e.bk = .6; hitEnt(e, 4, 0, { dot: 1 }); } } if (e.dead) continue;
-    if (e.boss) { BOSS[e.type](e, dt, d, a); const L = World.places[e.type], ld = hyp(e.x - L.x, e.y - L.y); if (ld > 15 * T) { e.x = L.x + (e.x - L.x) / ld * 15 * T; e.y = L.y + (e.y - L.y) / ld * 15 * T; } if (hyp(p.x - L.x, p.y - L.y) > 27 * T) { e.dead = true; G.boss = null; G.zones = []; UI.msg(e.def.n + ' voltou para o seu lugar.', '#cfd8ff'); } }
+    if (e.root > 0) { e.root -= dt; if (!e.boss) { step(e, 0, 0, dt); continue; } } if (e.boss) { BOSS[e.type](e, e.root > 0 ? dt * .55 : dt, d, a); const L = World.places[e.type], ld = hyp(e.x - L.x, e.y - L.y); if (ld > 15 * T) { e.x = L.x + (e.x - L.x) / ld * 15 * T; e.y = L.y + (e.y - L.y) / ld * 15 * T; } if (hyp(p.x - L.x, p.y - L.y) > 27 * T) { e.dead = true; G.boss = null; G.zones = []; UI.msg(e.def.n + ' voltou para o seu lugar.', '#cfd8ff'); } }
     else { const f = ['onca', 'aranha', 'queixada', 'sucuri', 'jacare'].includes(e.type) && !e.minion && scared(e); if (f && e.st !== 'leap') { e.angry = 0; go(e, Math.atan2(e.y - f.y, e.x - f.x), e.def.spd, dt); } else AI[e.def.ai](e, dt, d, a); if (e.segs) chain(e.segs, e.x, e.y, 11); if (d > 1700 && !e.camp) e.dead = true; }
   }
   G.ents = G.ents.filter(e => !e.dead);
 }
 function spawnTick(dt) {
+  if (World.map === 'rata') return rataTick(dt);
   const p = G.p, P = World.places, nt = nightAmt();
   if ((G.spT = (G.spT || 0) - dt) < 0) {
     G.spT = 1.1; const amb = G.ents.filter(e => !e.boss && !e.camp && !e.minion).length;
@@ -177,8 +178,7 @@ function text1(g, s, x, y, c, z = 14) { g.font = 'bold ' + z + 'px "Trebuchet MS
 function drawEnt(g, e) {
   g.save(); g.translate(e.x, e.y); const w = World.waterAt(e.x, e.y); if (w < .5 && !e.segs || e.fly && !e.segs) ell(g, 0, 1, e.r * 1.15, e.r * .45, 'rgba(8,18,12,.32)');
   if (e.z) g.translate(0, -e.z); if (e.boss && e.weak > 1) { g.strokeStyle = 'rgba(255,225,77,' + (.45 + Math.sin(G.t * 12) * .3) + ')'; g.lineWidth = 3; g.beginPath(); g.ellipse(0, 0, e.r * 1.6, e.r * .7, 0, 0, TAU); g.stroke(); }
-  if (e.segs) { if (e.f < 0) { const s = e.segs; e.segs = s.map(q => ({ x: 2 * e.x - q.x, y: q.y })); g.scale(-1, 1); DRAW[e.type](g, e); e.segs = s; } else DRAW[e.type](g, e); } else { g.scale(e.f, 1); DRAW[e.type](g, e); }
-  g.restore();
-  if (e.flash > 0) { g.save(); g.globalCompositeOperation = 'lighter'; ell(g, e.x, e.y - (e.tall || 20) * .5 - (e.z || 0), e.r * 1.2, (e.tall || 20) * .65, 'rgba(255,255,255,.32)'); g.restore(); }
+  if (e.segs) { if (e.f < 0) { const s = e.segs; e.segs = s.map(q => ({ x: 2 * e.x - q.x, y: q.y })); g.scale(-1, 1); DRAW[e.type](g, e); e.segs = s; } else DRAW[e.type](g, e); g.restore(); } else { g.restore(); const H = e.tall || 22, big = e.r > 24; Gfx.figure(g, e.x, e.y - (e.z || 0), big ? 130 : 82, H + (big ? 90 : 60), q => { q.save(); q.translate(e.x, e.y - (e.z || 0)); q.scale(e.f, 1); DRAW[e.type](q, e); q.restore(); }, { flash: e.flash > 0, tint: e.root > 0 ? 'rgba(80,200,90,.3)' : e.def.tint, line: e.boss ? 'rgba(48,20,8,.9)' : undefined }); }
+  if (e.flash > 0 && (e.segs || !Gfx.hq)) { g.save(); g.globalCompositeOperation = 'lighter'; ell(g, e.x, e.y - (e.tall || 20) * .5 - (e.z || 0), e.r * 1.2, (e.tall || 20) * .65, 'rgba(255,255,255,.32)'); g.restore(); }
   if (!e.boss && e.hp < e.maxhp) { const y = e.y - (e.tall || 22) - 16; g.fillStyle = 'rgba(10,20,14,.7)'; g.fillRect(e.x - 19, y, 38, 6); g.fillStyle = e.pois > 0 ? '#7ee04a' : '#ff5a4a'; g.fillRect(e.x - 18, y + 1, 36 * clamp(e.hp / e.maxhp, 0, 1), 4); }
 }

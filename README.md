@@ -4,7 +4,17 @@ Jogo de sobrevivência em português que roda direto no navegador, sem instalar 
 
 Jogar: https://julienschmah.github.io/The-amazon/
 
-Colha, cace, pesque, fabrique armas e abrigos, e enfrente os sete guardiões do folclore: Saci-Pererê, Curupira, Iara, Boitatá, Matinta Pereira, Mula sem Cabeça e Mapinguari. Com os sete muiraquitãs, desperte a Boiúna no altar do lago.
+Sua mãe, a pesquisadora Luara, sumiu procurando Ratanabá. Colha, cace, fabrique armas e abrigos, suba de nível e acalme os guardiões do folclore: Saci-Pererê, Curupira, Iara, Boitatá, Matinta Pereira, Mula sem Cabeça e Mapinguari. Com três muiraquitãs, a porta de Ratanabá se abre. Com os sete, a Boiúna acorda no altar do lago.
+
+## O que tem no jogo
+
+- Dois mapas: a floresta e a cidade perdida de Ratanabá.
+- 11 chefes, cada um com ataques próprios.
+- Níveis até o 30 e três árvores com 18 habilidades: Força, Mata e Encantaria.
+- Cinco magias: Chama do Boitatá, Cipó vivo, Canto da Iara, Vaga-lumes e Raio de Tupã.
+- Cenas ilustradas e um diário com oito páginas para achar.
+
+Ratanabá é uma lenda moderna, sem comprovação científica. O jogo trata a cidade como lenda.
 
 ## Controles
 
@@ -15,8 +25,11 @@ Colha, cace, pesque, fabrique armas e abrigos, e enfrente os sete guardiões do 
 | Espaço | Desviar |
 | Shift | Correr |
 | E | Colher, beber, abrir, conversar |
-| 1 a 7 | Trocar de arma |
+| 1 a 8 | Trocar de arma |
+| Z, X, V, B, G | Magias |
 | Q, R, F | Comer, beber, curar |
+| K | Habilidades |
+| J | Diário |
 | C | Mochila e fabricação |
 | M | Mapa |
 

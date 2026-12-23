@@ -20,11 +20,12 @@ const Som = {
       hurt: () => { this.tone(230, 90, .22, .3, 'sawtooth'); this.noise(500, .14, .3); }, dead: () => this.tone(210, 45, 1.3, .35, 'sawtooth'), dash: () => this.noise(900, .2, .2, 'bandpass'), roar: () => { this.tone(125, 48, .9, .45, 'sawtooth'); this.noise(300, .9, .5); }, slam: () => { this.tone(85, 26, .5, .7); this.noise(220, .5, .7); },
       fire: () => this.noise(700, .4, .35, 'bandpass'), splash: () => this.noise(1200, .32, .22, 'bandpass'), laugh: () => [0, .13, .26, .39, .52].forEach((a, i) => this.tone(620 - i * 38, 430 - i * 25, .1, .16, 'square', a)), whistle: () => { this.tone(1500, 2300, .32, .13); this.tone(2300, 1250, .5, .13, 'sine', .33); },
       song: () => [440, 554, 659, 554, 740, 659].forEach((f, i) => this.tone(f, f * 1.01, .55, .11, 'sine', i * .36)), win: () => [392, 494, 587, 784, 988].forEach((f, i) => this.tone(f, f, .55, .18, 'triangle', i * .14)), boss: () => { this.tone(65, 48, 1.6, .5, 'sawtooth'); [0, .3, .6].forEach(a => this.tone(95, 38, .28, .6, 'sine', a)); }
-    }[k] || (() => { }))();
+    }[k] || (this.ex || {})[k] || (() => { }))();
   },
   tick(dt, night, water, rain, boss) {
     if (!this.ctx) return; const t = this.ctx.currentTime, s = (g, v) => g.gain.setTargetAtTime(v, t, .5); s(this.wind, .1); s(this.water, water * .12); s(this.rain, rain * .09);
     if ((this.next -= dt) < 0) { if (night > .5) { const f = rnd(3700, 4600); for (let i = 0; i < 4; i++) this.tone(f, f, .035, .025, 'sine', i * .065); if (Math.random() < .18) { this.tone(310, 240, .3, .06); this.tone(290, 220, .4, .06, 'sine', .42); } this.next = rnd(.3, 1); } else { const f = rnd(1500, 3300), n = rndi(1, 5); for (let i = 0; i < n; i++) this.tone(f * rnd(.9, 1.1), f * rnd(1, 1.5), .08, .03, 'sine', i * .12); this.next = rnd(.6, 2.6); } }
+    if (World.map === 'rata' && !boss && (this.rt = (this.rt || 3) - dt) < 0) { this.rt = rnd(5, 9); const b = pick([196, 220, 262, 294]); [1, 1.5, 2].forEach((k, i) => this.tone(b * k, b * k, 3, .05, 'sine', i * .5)); }
     if (boss && (this.nb -= dt) < 0) { this.nb = .2; const p = this.beat++ % 16; if ([0, 3, 6, 8, 11, 14].includes(p)) this.tone(100, 40, .2, .32); if (p % 4 === 2) this.noise(2200, .05, .1, 'highpass'); if ([4, 12, 15].includes(p)) this.tone(210, 130, .11, .16, 'triangle'); }
   }
 };
