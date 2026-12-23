@@ -1,0 +1,44 @@
+'use strict';
+const ITEMS = {
+  madeira: { n: 'Madeira' }, pedra: { n: 'Pedra', d: 'Também é munição do estilingue' }, cipo: { n: 'Cipó' }, couro: { n: 'Couro' }, pepita: { n: 'Pepita de ouro', d: 'Dona Jaci troca por suprimentos' },
+  acai: { n: 'Açaí', eat: 12, drink: 6, hp: 2 }, banana: { n: 'Banana', eat: 14 }, castanha: { n: 'Castanha', eat: 18 }, carne: { n: 'Carne crua', eat: 10, hp: -6, d: 'Asse na fogueira antes de comer' }, assada: { n: 'Carne assada', eat: 42, hp: 8 },
+  peixe: { n: 'Peixe cru', eat: 8, hp: -4, d: 'Asse na fogueira antes de comer' }, peixeassado: { n: 'Peixe assado', eat: 34, hp: 6 }, agua: { n: 'Cabaça de água', drink: 45, d: 'Encha no rio com E' },
+  erva: { n: 'Erva medicinal', hp: 8 }, remedio: { n: 'Remédio da mata', hp: 55, cure: 1 }, veneno: { n: 'Veneno', d: 'Para fazer dardos' },
+  flecha: { n: 'Flecha' }, dardo: { n: 'Dardo venenoso' }, cartucho: { n: 'Cartucho' },
+  facao: { n: 'Facão', w: 1 }, lanca: { n: 'Lança', w: 1 }, estilingue: { n: 'Estilingue', w: 1 }, arco: { n: 'Arco', w: 1 }, zarabatana: { n: 'Zarabatana', w: 1 }, espingarda: { n: 'Espingarda', w: 1 }, tocha: { n: 'Tocha', w: 1 },
+  canoa: { n: 'Canoa', d: 'Usada sozinha quando você entra na água funda' }, armadura: { n: 'Colete de couro', d: 'Reduz o dano em 30%' },
+  fogueira: { n: 'Fogueira', build: 1 }, rede: { n: 'Rede de dormir', build: 1 }, estacas: { n: 'Cerca de estacas', build: 1 }, armadilha: { n: 'Armadilha', build: 1 }
+};
+const WEAPONS = {
+  facao: { dmg: 17, reach: 66, cd: .36, arc: 1.05, chop: 20, mine: 9 }, lanca: { dmg: 30, reach: 98, cd: .58, arc: .42, chop: 8, mine: 8 },
+  estilingue: { shot: 'pedrinha', ammo: 'pedra', dmg: 13, spd: 620, cd: .36 }, arco: { shot: 'flecha', ammo: 'flecha', dmg: 25, spd: 820, cd: .55 },
+  zarabatana: { shot: 'dardo', ammo: 'dardo', dmg: 9, spd: 760, cd: .5, poison: 6 }, espingarda: { shot: 'chumbo', ammo: 'cartucho', dmg: 12, spd: 950, cd: 1, pellets: 6, spread: .3 },
+  tocha: { dmg: 11, reach: 62, cd: .42, arc: .95, chop: 5, mine: 5, fire: 3 }
+};
+const WLIST = ['facao', 'lanca', 'estilingue', 'arco', 'zarabatana', 'espingarda', 'tocha'];
+const RECIPES = [
+  { out: 'fogueira', need: { madeira: 4, pedra: 3 }, cat: 'Construir' }, { out: 'rede', need: { cipo: 6, madeira: 2 }, cat: 'Construir' }, { out: 'estacas', n: 2, need: { madeira: 4, cipo: 1 }, cat: 'Construir' }, { out: 'armadilha', need: { madeira: 3, cipo: 2 }, cat: 'Construir' }, { out: 'canoa', need: { madeira: 16, cipo: 6 }, once: 1, cat: 'Construir' },
+  { out: 'tocha', need: { madeira: 2, cipo: 1 }, once: 1, cat: 'Armas' }, { out: 'estilingue', need: { madeira: 2, cipo: 2 }, once: 1, cat: 'Armas' }, { out: 'lanca', need: { madeira: 4, pedra: 2, cipo: 2 }, once: 1, cat: 'Armas' }, { out: 'arco', need: { madeira: 6, cipo: 5 }, once: 1, cat: 'Armas' }, { out: 'zarabatana', need: { madeira: 5, cipo: 3 }, once: 1, cat: 'Armas' }, { out: 'armadura', need: { couro: 6, cipo: 4 }, once: 1, cat: 'Armas' },
+  { out: 'flecha', n: 6, need: { madeira: 1, pedra: 1 }, cat: 'Munição' }, { out: 'dardo', n: 6, need: { madeira: 1, veneno: 1 }, cat: 'Munição' },
+  { out: 'assada', need: { carne: 1 }, near: 'fogo', cat: 'Fogueira' }, { out: 'peixeassado', need: { peixe: 1 }, near: 'fogo', cat: 'Fogueira' }, { out: 'remedio', need: { erva: 3, castanha: 1 }, near: 'fogo', cat: 'Fogueira' },
+  { out: 'cartucho', n: 6, need: { pepita: 1 }, near: 'jaci', cat: 'Trocas com Dona Jaci' }, { out: 'cartucho', n: 4, need: { couro: 2 }, near: 'jaci', cat: 'Trocas com Dona Jaci' }, { out: 'remedio', n: 2, need: { pepita: 1 }, near: 'jaci', cat: 'Trocas com Dona Jaci' }, { out: 'espingarda', need: { pepita: 5 }, near: 'jaci', once: 1, cat: 'Trocas com Dona Jaci' }
+];
+// Sete lendas guardam os muiraquitãs. A Boiúna é a última.
+const LEGENDS = {
+  saci: { n: 'Saci-Pererê', hp: 240, r: 17, sub: 'O moleque do redemoinho', hint: 'O Saci mora no bambuzal, a sudeste daqui. Ele rouba suas coisas no redemoinho. Bata quando ele parar para rir.', power: 'Pés de vento', pd: 'Correr e desviar gasta metade do fôlego.' },
+  curupira: { n: 'Curupira', hp: 330, r: 18, sub: 'Guardião da mata, de pés virados', hint: 'O Curupira vigia a grande sumaúma, a sudoeste. O assobio dele embaralha seus passos: ande ao contrário!', power: 'Amigo da mata', pd: 'Você colhe em dobro e as onças só atacam se provocadas.' },
+  iara: { n: 'Iara', hp: 560, r: 20, sub: 'A mãe-d\'água', hint: 'A Iara canta na lagoa do oeste. O canto puxa para o fundo. Leve arma de longe e corra para a terra.', power: 'Fôlego do rio', pd: 'Você nada rápido, se cura na água e as piranhas fogem.' },
+  boitata: { n: 'Boitatá', hp: 820, r: 22, sub: 'A cobra de fogo', night: 1, hint: 'O Boitatá só aparece à noite, no campo queimado do leste. Não pise no rastro de fogo.', power: 'Fogo sagrado', pd: 'Seus ataques queimam os inimigos.' },
+  matinta: { n: 'Matinta Pereira', hp: 680, r: 19, sub: 'A velha que vira pássaro', night: 1, hint: 'A Matinta Pereira assobia de noite na cabana do extremo sudoeste. No ar ninguém acerta; espere ela pousar.', power: 'Olhos da coruja', pd: 'Você enxerga muito melhor à noite.' },
+  mula: { n: 'Mula sem Cabeça', hp: 1100, r: 26, sub: 'Galope de fogo', night: 1, hint: 'A Mula sem Cabeça galopa à noite em volta da capela em ruínas, ao sul. Saia da frente e ataque quando ela cansar.', power: 'Força da mula', pd: 'Você causa 30% mais dano.' },
+  mapinguari: { n: 'Mapinguari', hp: 1900, r: 38, sub: 'O gigante de um olho só', hint: 'O Mapinguari dorme na caverna do noroeste. A boca na barriga é o ponto fraco: ataque quando ele rugir.', power: 'Couro de gigante', pd: 'Mais 50 de vida máxima.' },
+  boiuna: { n: 'Boiúna, a Cobra Grande', hp: 3600, r: 34, sub: 'Senhora das águas escuras', hint: 'Você juntou os sete muiraquitãs! Vá ao altar do lago, no nordeste, e chame a Boiúna.', power: '', pd: '' }
+};
+const LORD = ['saci', 'curupira', 'iara', 'boitata', 'matinta', 'mula', 'mapinguari'];
+const ANIMALS = {
+  capivara: { n: 'Capivara', hp: 34, r: 16, spd: 125, ai: 'flee', drop: { carne: 2, couro: 1 } }, queixada: { n: 'Queixada', hp: 46, r: 15, spd: 185, ai: 'charge', dmg: 11, drop: { carne: 2, couro: 1 } },
+  onca: { n: 'Onça-pintada', hp: 110, r: 18, spd: 200, ai: 'onca', dmg: 21, drop: { carne: 2, couro: 3 } }, jacare: { n: 'Jacaré-açu', hp: 120, r: 22, spd: 110, ai: 'jacare', dmg: 24, wet: 1, drop: { carne: 3, couro: 2 } },
+  sucuri: { n: 'Sucuri', hp: 95, r: 16, spd: 95, ai: 'sucuri', dmg: 9, amph: 1, snake: 12, drop: { carne: 2, couro: 2 } }, sapo: { n: 'Sapo-flecha', hp: 6, r: 8, spd: 70, ai: 'sapo', dmg: 4, drop: { veneno: 2 } },
+  aranha: { n: 'Aranha-golias', hp: 22, r: 12, spd: 175, ai: 'chase', dmg: 8, poison: 3, drop: { veneno: 1 } }, piranha: { n: 'Piranha', hp: 10, r: 9, spd: 170, ai: 'piranha', dmg: 6, water: 1, drop: { peixe: 1 } },
+  pirarucu: { n: 'Pirarucu', hp: 26, r: 14, spd: 90, ai: 'fish', water: 1, drop: { peixe: 2 } }, garimpeiro: { n: 'Garimpeiro ilegal', hp: 75, r: 14, spd: 105, ai: 'gun', dmg: 13, drop: { cartucho: 2, pepita: 1 } }
+};
