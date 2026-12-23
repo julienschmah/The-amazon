@@ -29,7 +29,7 @@ function rataGround(px, py, out) {
     const s = smooth(-1.4, -.5, ww); r = lerp(r, 200, s); g = lerp(g, 188, s); b = lerp(b, 142, s); const wet = smooth(-.3, 0, ww); r -= wet * 60; g -= wet * 44; b -= wet * 36;
   } const f = (hash2(px | 0, py | 0, 2) - .5) * 9; out[0] = r + f; out[1] = g + f; out[2] = b + f; out[3] = a; return w;
 }
-World.bare = function (px, py) { if (this.map === 'rata') return paved(px / T, py / T); for (const [k, r] of [['boitata', 10], ['mula', 9], ['mapinguari', 10], ['garimpo1', 7], ['garimpo2', 7], ['garimpo3', 7], ['casa', 5], ['altar', 5], ['portal', 4]]) { const p = this.places[k]; if (p && hyp(px - p.x, py - p.y) < r * T) return true; } return false; };
+World.bare = function (px, py) { if (this.map === 'rata') return paved(px / T, py / T); if (this.trailAt(px, py) > .25) return true; for (const [k, r] of [['boitata', 11], ['mula', 9], ['mapinguari', 11], ...CAMPS.map(k => [k, 7]), ...POUSOS.map(q => [q[0], 3]), ['curupira', 4], ['casa', 6], ['altar', 5], ['portal', 4]]) { const p = this.places[k]; if (p && hyp(px - p.x, py - p.y) < r * T) return true; } return false; };
 World.genRata = function () {
   const P = this.places, R = rng(777), at = (k) => ({ x: RP[k][0] * T, y: RP[k][1] * T }); for (const k in RP) P[k] = at(k); P.entrada.y = 114 * T; const A = (t, x, y, o) => this.add(t, x * T, y * T, o), far = (x, y, m) => Object.keys(RP).every(k => hyp(x - RP[k][0], y - RP[k][1]) > m);
   A('grande', 75, 50, {}); A('altarsol', 75, 55.4); A('luara', 71, 56.2, {}); A('portal', 75, 117); A('fogueira', 72.4, 113, { perm: true }); A('rede', 78, 114.4, { perm: true });

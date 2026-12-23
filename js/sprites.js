@@ -10,17 +10,21 @@ const Spr = {
   }
 };
 const SIZES = { arvore: [210, 270, 245], sumauma: [420, 500, 440], castanheira: [230, 330, 305], acai: [170, 260, 245], bananeira: [170, 180, 160], bambu: [140, 230, 210], seca: [150, 190, 175], palafita: [220, 220, 150], cabana: [180, 190, 140], capela: [230, 290, 220], caverna: [330, 260, 190], tenda: [150, 130, 95], altar: [130, 110, 75], totem: [60, 100, 82], rede: [150, 90, 60], heliconia: [90, 100, 86], vitoria: [100, 80, 40], estacas: [80, 80, 58], jaci: [70, 100, 88] };
+function leafy(g, x, y, l, w, a, col) { const c = Math.cos(a), s = Math.sin(a), px = -s * w, py = c * w; g.fillStyle = col; g.beginPath(); g.moveTo(x - c * l, y - s * l); g.quadraticCurveTo(x + px, y + py, x + c * l, y + s * l); g.quadraticCurveTo(x - px, y - py, x - c * l, y - s * l); g.fill(); }
+// copa feita de tufos: cada tufo tem sombra embaixo e sol em cima
 function foliage(g, R, cx, cy, rx, ry, pal, n = 90, leaf = 9) {
-  for (let L = 0; L < pal.length; L++) {
-    const t = L / (pal.length - 1 || 1), k = 1 - t * .42, ox = -rx * .2 * t, oy = -ry * .3 * t, m = n * (1 - t * .35);
-    if (!L) ell(g, cx, cy, rx * .86, ry * .86, pal[0]);
-    for (let i = 0; i < m; i++) { const a = R() * TAU, d = Math.sqrt(R()), s = leaf * (.7 + R() * .7); ell(g, cx + ox + Math.cos(a) * d * rx * k, cy + oy + Math.sin(a) * d * ry * k, s, s * .5, pal[L], R() * Math.PI); }
+  const m = Math.round(5 + rx * ry / 190), C = []; for (let i = 0; i < m; i++) { const a = i / m * TAU + R() * .7, d = i % 3 ? .55 + R() * .3 : R() * .4; C.push([cx + Math.cos(a) * d * rx, cy + Math.sin(a) * d * ry, Math.min(rx, ry) * (.42 + R() * .2)]); } C.sort((a, b) => a[1] - b[1]);
+  for (const [x, y, r] of C) for (let i = 0; i < 9; i++) { const a = i / 9 * TAU + R(); leafy(g, x + Math.cos(a) * r * .85, y + 3 + Math.sin(a) * r * .8, leaf * 1.15, leaf * .75, a + (R() - .5), pal[0]); }
+  for (const [x, y, r] of C) {
+    const lit = clamp(.55 - (y - cy) / ry * .45 - (x - cx) / rx * .22, .12, 1); ell(g, x, y, r, r * .86, pal[0]); ell(g, x - r * .08, y - r * .1, r * .86, r * .72, pal[1]);
+    const q = Math.round(n / m * 1.9); for (let L = 1; L < 5; L++) { const k = 1 - L * .17, c = Math.round(q * (L < 3 ? 1 : lit * 1.05)); for (let i = 0; i < c; i++) { const a = R() * TAU, d = Math.sqrt(R()) * r * k, s = leaf * (.55 + R() * .5) * (1 - L * .06); leafy(g, x - r * .1 * L + Math.cos(a) * d, y - r * .115 * L + Math.sin(a) * d * .82, s, s * .62, .5 + (R() - .5) * 2.2 + (Math.cos(a) < 0 ? Math.PI * .55 : 0), pal[L]); } }
   }
 }
 function trunk(g, w, h, c1, c2, flare = 1.7) {
-  const gr = g.createLinearGradient(-w, 0, w, 0); gr.addColorStop(0, c1); gr.addColorStop(1, c2); g.fillStyle = gr; g.beginPath();
-  g.moveTo(-w * flare, 3); g.quadraticCurveTo(-w * .7, -h * .15, -w * .6, -h); g.lineTo(w * .6, -h); g.quadraticCurveTo(w * .7, -h * .15, w * flare, 3); g.quadraticCurveTo(0, 8, -w * flare, 3); g.fill();
-  g.strokeStyle = 'rgba(0,0,0,.18)'; g.lineWidth = 1.2; for (let i = -1; i < 2; i++) { g.beginPath(); g.moveTo(i * w * .35, -2); g.lineTo(i * w * .25, -h * .8); g.stroke(); }
+  const gr = g.createLinearGradient(-w, 0, w, 0); gr.addColorStop(0, c1); gr.addColorStop(.35, c1); gr.addColorStop(1, c2); g.fillStyle = gr; g.beginPath();
+  g.moveTo(-w * flare, 3); g.quadraticCurveTo(-w * .7, -h * .15, -w * .6, -h); g.lineTo(w * .6, -h); g.quadraticCurveTo(w * .7, -h * .15, w * flare, 3); g.quadraticCurveTo(0, 8, -w * flare, 3); g.save(); g.fill(); g.clip();
+  for (let i = 0; i < h / 5; i++) { const y = -hash2(i, w | 0, 5) * h, x = (hash2(i, h | 0, 6) - .5) * w * 1.3; limb(g, x, y, x + (hash2(i, 1, 7) - .5) * 3, y - 6 - hash2(i, 2, 7) * 12, 1.3, i % 3 ? 'rgba(20,10,4,.28)' : 'rgba(255,230,180,.2)'); }
+  for (let i = 0; i < 7; i++) ell(g, -w * .5 + hash2(i, w | 0, 8) * w * .5, -hash2(i, h | 0, 9) * h * .55, 4 + w * .14, 3, 'rgba(104,150,62,.42)', hash2(i, 3, 9) * 3); g.restore();
 }
 function frond(g, x, y, a, len, droop, c1, c2, wd = 9) {
   const ex = x + Math.cos(a) * len, ey = y + Math.sin(a) * len * .7 + droop, mx = x + Math.cos(a) * len * .55, my = y + Math.sin(a) * len * .7 - 14;
@@ -28,11 +32,12 @@ function frond(g, x, y, a, len, droop, c1, c2, wd = 9) {
   curve(g, [x, y, mx, my, ex, ey], 2.2, c2);
 }
 const GREENS = [['#17381f', '#1f5229', '#2f7434', '#4f9a3f', '#86bd4e'], ['#183a2c', '#1c5a40', '#2a7f55', '#49a56b', '#86cc86'], ['#263a14', '#3a5a1b', '#587e25', '#80a634', '#b4cc55'], ['#123024', '#194a34', '#276b45', '#3f8d52', '#6fb562']];
+const SOMBRA = [['#07120f', '#0d1f1a', '#153029', '#1f463a', '#33644d'], ['#0b0f16', '#131d26', '#1d2f38', '#2a4a4e', '#41705f'], ['#0f1009', '#1c2012', '#2c331b', '#445026', '#667238']];
 const ART = {
   arvore(g, v, R) {
     const h = 95 + R() * 25; trunk(g, 11, h, '#7b5a3c', '#3f2b1d');
     limb(g, 0, -h * .75, -34, -h - 20, 7, '#533a26'); limb(g, 0, -h * .8, 36, -h - 14, 7, '#46301f');
-    let p = GREENS[v % 4]; if (v === 4) p = ['#5a4410', '#a87514', '#e2a81c', '#ffd23a', '#ffe98a']; if (v === 5) p = ['#4b1c47', '#8b2f78', '#c94f9f', '#ef86bf', '#ffc0dc'];
+    let p = v > 7 ? SOMBRA[v % 3] : GREENS[v % 4]; if (v === 4) p = ['#5a4410', '#a87514', '#e2a81c', '#ffd23a', '#ffe98a']; if (v === 5) p = ['#4b1c47', '#8b2f78', '#c94f9f', '#ef86bf', '#ffc0dc'];
     foliage(g, R, -36, -h - 18, 48, 38, p, 70); foliage(g, R, 38, -h - 14, 46, 36, p, 70); foliage(g, R, 0, -h - 52, 58, 50, p, 110);
     if (v === 6) for (let i = 0; i < 16; i++) { const a = R() * TAU, d = R(); ell(g, Math.cos(a) * d * 70, -h - 32 + Math.sin(a) * d * 48, 3.6, 3.6, '#ff5a36'); }
     if (v % 2) for (let i = 0; i < 4; i++) { const x = -50 + R() * 100; curve(g, [x, -h - 10, x + 6, -h + 20, x - 2, -h + 30 + R() * 30], 2, '#5c8a3a'); }
@@ -41,7 +46,7 @@ const ART = {
     const h = 250; for (let i = -3; i <= 3; i++) { const x = i * 25; g.fillStyle = i < 0 ? '#93816a' : i ? '#64533f' : '#82705a'; g.beginPath(); g.moveTo(x * 1.35 - 7, 8 - Math.abs(i) * 5); g.quadraticCurveTo(x * .5, -35, i * 8 - 7, -125); g.lineTo(i * 8 + 9, -125); g.quadraticCurveTo(x * .62 + 9, -35, x * 1.35 + 9, 8 - Math.abs(i) * 5); g.fill(); }
     trunk(g, 36, h, '#a3917a', '#5a4936', 1);
     for (const [x, y] of [[-95, -300], [95, -295], [-40, -330], [50, -325]]) limb(g, 0, -h + 20, x, y, 15, '#6d5b46');
-    const p = GREENS[v ? 1 : 0]; for (const [x, y, a, b] of [[-115, -300, 80, 44], [112, -295, 82, 44], [-48, -352, 86, 50], [55, -350, 84, 48], [0, -312, 90, 42]]) foliage(g, R, x, y, a, b, p, 130, 10);
+    const p = v === 2 ? SOMBRA[0] : GREENS[v ? 1 : 0]; for (const [x, y, a, b] of [[-115, -300, 80, 44], [112, -295, 82, 44], [-48, -352, 86, 50], [55, -350, 84, 48], [0, -312, 90, 42]]) foliage(g, R, x, y, a, b, p, 130, 10);
     for (let i = 0; i < 12; i++) { const x = -140 + R() * 280; curve(g, [x, -290, x + 8, -230, x - 3, -250 + R() * 130], 2.5, '#4d7a35'); }
   },
   castanheira(g, v, R) { trunk(g, 13, 205, '#8a6a4b', '#47301f'); limb(g, 0, -190, -40, -225, 8, '#533a26'); limb(g, 0, -190, 42, -222, 8, '#46301f'); const p = GREENS[v ? 0 : 3]; foliage(g, R, -44, -225, 54, 34, p, 80); foliage(g, R, 46, -222, 54, 34, p, 80); foliage(g, R, 0, -258, 66, 42, p, 120); },

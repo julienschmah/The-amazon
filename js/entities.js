@@ -16,7 +16,7 @@ function bater(e, d, a, ex) { if (d < e.r + G.p.r + 5) hurt(e.def.dmg || a, e.x,
 // fogueiras espantam os bichos
 function scared(e) { let f = null; World.query(e.x - 190, e.y - 190, e.x + 190, e.y + 190, o => { if (o.type === 'fogueira' && hyp(o.x - e.x, o.y - e.y) < 185) f = o; }); return f; }
 const AI = {
-  flee(e, dt, d, a) { if (d < 170 || e.angry > 0) go(e, a + Math.PI + Math.sin(e.an) * .4, e.def.spd * 1.35, dt); else wander(e, dt); },
+  flee(e, dt, d, a) { if (e.tuto && Tuto.on()) { const h = World.places.casa, q = hyp(e.x - h.x, e.y - h.y - 120); if (q > 560) return go(e, Math.atan2(h.y + 120 - e.y, h.x - e.x) + Math.sin(e.an) * .5, e.def.spd * 1.1, dt); if (d < 170) return go(e, a + Math.PI + Math.sin(e.an) * .4, e.def.spd * .95, dt); } if (d < 170 || e.angry > 0) go(e, a + Math.PI + Math.sin(e.an) * .4, e.def.spd * 1.35, dt); else wander(e, dt); },
   fish(e, dt, d, a) { if (d < 130) go(e, a + Math.PI, e.def.spd * 1.7, dt); else wander(e, dt, .6); },
   sapo(e, dt, d) { e.t -= dt; if (e.t < 0) { e.t = rnd(.8, 2.4); e.a = rnd(0, TAU); e.hop = .35; } if (e.hop > 0) { e.hop -= dt; go(e, e.a, 130, dt); } else step(e, 0, 0, dt); if (d < 22) hurt(4, e.x, e.y, { poison: 3 }); },
   chase(e, dt, d, a) { if (d < 330 || e.angry > 0) { go(e, a + Math.sin(e.an * 2) * .5, e.def.spd, dt); bater(e, d, 0, { poison: e.def.poison }); } else wander(e, dt); },
@@ -41,7 +41,7 @@ const AI = {
 const BOSS = {
   saci(e, dt, d, a) {
     e.t -= dt; e.weak = 1; if (!e.st) { e.st = 'gira'; e.t = 3; }
-    if (e.st === 'gira') { e.weak = .45; e.wob = (e.wob || 0) + dt * 3; go(e, a + Math.sin(e.wob) * 1.1, 238, dt); if (Math.random() < .6) part(e.x, e.y, 1, ['#c9a56b', '#7a9a4a', '#e8dcc0'], { spd: 130, up: 160, size: 6 }); if (d < 40 && hurt(7, e.x, e.y)) { e.t = Math.min(e.t, .25); const k = Object.keys(G.p.inv).filter(k => !ITEMS[k].w && !['canoa', 'armadura'].includes(k)); if (k.length) { const q = pick(k), n = Math.min(3, G.p.inv[q]); take(q, n); (e.loot = e.loot || []).push([q, n]); UI.msg('O Saci roubou ' + n + ' ' + ITEMS[q].n + '!', '#ffb14a'); } } if (e.t < 0) { e.st = 'ri'; e.t = 2; Som.play('laugh'); } }
+    if (e.st === 'gira') { e.weak = .45; e.wob = (e.wob || 0) + dt * 3; go(e, a + Math.sin(e.wob) * 1.1, 238, dt); if (Math.random() < .6) part(e.x, e.y, 1, ['#c9a56b', '#7a9a4a', '#e8dcc0'], { spd: 130, up: 160, size: 6 }); if (d < 40 && hurt(7, e.x, e.y)) { e.t = Math.min(e.t, .25); const k = Object.keys(G.p.inv).filter(k => !KEEP(k)); if (k.length) { const q = pick(k), n = Math.min(3, G.p.inv[q]); take(q, n); (e.loot = e.loot || []).push([q, n]); UI.msg('O Saci roubou ' + n + ' ' + ITEMS[q].n + '!', '#ffb14a'); } } if (e.t < 0) { e.st = 'ri'; e.t = 2; Som.play('laugh'); } }
     else if (e.st === 'ri') { step(e, 0, 0, dt); if (e.t < 1 && !e.thr) { e.thr = 1; fan(e, 'brasa', a, e.hp < e.maxhp / 2 ? 5 : 3, .28, 330, 7); Som.play('fire'); } if (e.t < 0) { e.st = 'gira'; e.t = rnd(2.4, 3.6); e.thr = 0; } }
   },
   curupira(e, dt, d, a) {
@@ -85,7 +85,7 @@ const BOSS = {
   },
   boiuna(e, dt, d, a) {
     if (!e.segs) { e.segs = Array.from({ length: 30 }, () => ({ x: e.x, y: e.y })); e.ha = 0; } const L = World.places.boiuna, ph = e.hp < e.maxhp * .35 ? 2 : e.hp < e.maxhp * .7 ? 1 : 0; e.t -= dt; e.cd -= dt; e.fly = 1; e.weak = 1;
-    if (ph > (e.ph || 0)) { e.ph = ph; Som.play('roar'); G.shake = 14; UI.msg(ph === 1 ? 'As águas se revoltam!' : 'A Boiúna está furiosa!', '#ffb14a'); for (let i = 0; i < 2 + ph; i++) { const q = rnd(0, TAU); mk('piranha', L.x + Math.cos(q) * 260, L.y + Math.sin(q) * 260, { minion: 1 }); } const n = World.land(114, 38, .6); mk('jacare', n.x, n.y, { minion: 1, angry: 99 }); }
+    if (ph > (e.ph || 0)) { e.ph = ph; Som.play('roar'); G.shake = 14; UI.msg(ph === 1 ? 'As águas se revoltam!' : 'A Boiúna está furiosa!', '#ffb14a'); for (let i = 0; i < 2 + ph; i++) { const q = rnd(0, TAU); mk('piranha', L.x + Math.cos(q) * 260, L.y + Math.sin(q) * 260, { minion: 1 }); } const n = World.land(World.places.altar.x / T + 6, World.places.altar.y / T + 7, .6); mk('jacare', n.x, n.y, { minion: 1, angry: 99 }); }
     if (!e.st) { e.st = 'nada'; e.t = 4; }
     if (e.st === 'nada') { const pa = Math.atan2(G.p.y - L.y, G.p.x - L.x) + Math.sin(G.t * .55) * 1, R = 7.6 * T, tx = L.x + Math.cos(pa) * R, ty = L.y + Math.sin(pa) * R; e.ha += clamp(angDiff(e.ha, Math.atan2(ty - e.y, tx - e.x)), -2.7 * dt, 2.7 * dt); go(e, e.ha, 210 + ph * 35, dt); if (e.cd < 0) { e.cd = 1.45 - ph * .3; const k = Math.random(); if (k < .5) fan(e, 'agua', a, 5 + ph * 2, .19, 360, 13, { r: 11, t: 2.8 }); else if (k < .75) for (let i = 0; i < 5 + ph * 2; i++) zone('aviso', G.p.x + (i ? rnd(-190, 190) : 0), G.p.y + (i ? rnd(-150, 150) : 0), 46, .95, { dmg: 16 }); else zone('onda', e.x, e.y, 30, 2.1, { spd: 300, dmg: 15 }); Som.play('splash'); } if (e.t < 0) { if (Math.random() < .55) { e.st = 'mira'; e.t = .8; Som.play('roar'); } else { e.st = 'espiral'; e.t = 2.4; e.sp = a; } } }
     else if (e.st === 'mira') { e.ra = a; step(e, 0, 0, dt); e.ha = a; if (e.t < 0) { e.st = 'bote'; e.t = clamp((d + 60) / 640, .4, 1.1); } }
@@ -107,7 +107,7 @@ function updEnts(dt) {
   G.ents = G.ents.filter(e => !e.dead);
 }
 function spawnTick(dt) {
-  if (World.map === 'rata') return rataTick(dt);
+  if (World.map === 'rata') return rataTick(dt); if (Tuto.on()) return;
   const p = G.p, P = World.places, nt = nightAmt();
   if ((G.spT = (G.spT || 0) - dt) < 0) {
     G.spT = 1.1; const amb = G.ents.filter(e => !e.boss && !e.camp && !e.minion).length;
@@ -120,7 +120,7 @@ function spawnTick(dt) {
         if (t === 'onca' && G.day === 1 && nt < .5) t = 'capivara'; for (let i = 0; i < n; i++) mk(t, x + rnd(-40, 40) * (n > 1), y + rnd(-40, 40) * (n > 1));
       }
     }
-    for (const k of ['garimpo1', 'garimpo2', 'garimpo3']) if (hyp(p.x - P[k].x, p.y - P[k].y) < 1000 && !(G.day - (G.camps[k] || -9) < 3) && !G.ents.some(e => e.camp === k)) for (let i = 0; i < 4; i++) mk('garimpeiro', P[k].x + rnd(-120, 120), P[k].y + rnd(60, 130), { camp: k, v: i });
+    for (const k of CAMPS) if (hyp(p.x - P[k].x, p.y - P[k].y) < 1000 && !(G.day - (G.camps[k] || -9) < 3) && !G.ents.some(e => e.camp === k)) for (let i = 0; i < 4; i++) mk('garimpeiro', P[k].x + rnd(-120, 120), P[k].y + rnd(60, 130), { camp: k, v: i });
     if (!G.boss) for (const k of LORD) if (!G.done[k] && World.near(p.x, p.y, k, k === 'iara' ? 11 : 9.5)) { const L = LEGENDS[k]; if (L.night && nt < .5) { if (G.warn !== k) { G.warn = k; UI.msg('Este lugar está quieto... ' + L.n + ' só aparece à noite. Descanse numa rede ou fogueira.', '#cfd8ff'); } } else startBoss(k, P[k].x, P[k].y + (k === 'mapinguari' ? 20 : k === 'curupira' ? 40 : 0)); }
   }
   if (G.ira >= 100) { G.ira = 35; Som.play('whistle'); UI.msg('A floresta está com raiva! Você derrubou árvores demais.', '#ff6b6b'); for (let i = 0; i < 4; i++) { const a = rnd(0, TAU), x = p.x + Math.cos(a) * 520, y = p.y + Math.sin(a) * 520; if (World.waterAt(x, y) < 0) mk(i ? 'queixada' : 'onca', x, y, { angry: 60 }); } }
