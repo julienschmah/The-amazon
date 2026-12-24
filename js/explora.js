@@ -19,7 +19,7 @@ const Explora = {
   },
   benca: { serra: ['Pele de pedra', 'Você recebe 6% menos dano.'], nevoa: ['Olho de vaga-lume', 'O encanto volta 20% mais rápido.'], varzea: ['Passo de garça', 'Lama e água rasa não atrasam você.'], lavrado: ['Vento do lavrado', 'Correr gasta 20% menos fôlego.'], flores: ['Mel da vida', 'A vida volta 40% mais rápido.'], castanhal: ['Braço de castanheiro', 'Você derruba árvores e quebra pedras 40% mais rápido.'] }
 };
-const marco = k => !!(G.opened && G.opened['mc_' + k]) && !noNilo();
+const marco = k => !!(G.opened && G.opened['mc_' + k]) && !deFora();
 Object.assign(USE, {
   mirante: { r: 62, t: o => G.opened[o.id] ? null : 'Subir no mirante', f(o) { G.opened[o.id] = 1; Explora.revela(o.x, o.y, 58); gainXP(50); Som.play('nivel'); UI.fade('Lá de cima dá para ver longe'); UI.msg('O mapa em volta foi revelado.', '#9ff0c0'); save(); } },
   marco: { r: 74, t: o => G.opened[o.id] ? null : 'Tocar o marco', f(o) { G.opened[o.id] = 1; gainXP(120); Som.play('win'); part(o.x, o.y, 50, ['#8dffa8', '#fff', '#ffe28a'], { glow: 1, up: 220, spd: 160 }); const b = Explora.benca[o.k], n = Object.keys(REGIOES).filter(marco).length; $('#premio h2').textContent = 'Marco: ' + REGIOES[o.k].n; $('#premio p').textContent = b[0] + ': ' + b[1] + '\n\nBênçãos encontradas: ' + n + ' de 6.' + (n === 6 ? ' Todas! Você ganhou mais 30 de vida máxima.' : ''); calcStats(); UI.prize('cristal'); save(); } },
@@ -33,7 +33,7 @@ Object.assign(USE, {
   bola: { r: 40, t: () => 'Chutar a bola', f(o) { const p = G.p, a = Math.atan2(o.y - p.y, o.x - p.x); o.vx = Math.cos(a) * 420; o.vy = Math.sin(a) * 420; Som.play('hit'); } }
 });
 // enche a cabaça, ou a moringa quando se está no Egito, sem repetir até dar certo: lá a água tem outro nome
-function encheAgua() { const i = G.p.inv, k = noNilo() ? 'aguan' : 'agua'; i[k] = Math.max(5, i[k] || 0); UI.dirty = true; }
+function encheAgua() { const i = G.p.inv, k = naGrecia() ? 'aguag' : noNilo() ? 'aguan' : 'agua'; i[k] = Math.max(5, i[k] || 0); UI.dirty = true; }
 function bebe(o) { const p = G.p; if (p.wcd > G.t) return; p.wcd = G.t + .7; p.sede = Math.min(100, p.sede + 34); encheAgua(); if (p.inv.regador && (p.rega || 0) < 12) { p.rega = 12; text(p.x, p.y - 50, 'Regador cheio', '#a8e6ff'); } text(p.x, p.y - 34, 'Cabaças cheias', '#a8e6ff'); Som.play('drink'); G.tf.agua = 1; part(o.x, o.y, 6, '#a8e6ff'); }
 // chão sem capim nos lugares novos
 { const b = World.bare; World.bare = function (x, y) { if (b.call(this, x, y)) return true; if (this.map !== 'mata') return false; for (const [k, r] of [['queda', 6], ['vila', 12], ['geo1', 7], ['geo2', 7], ['seringal', 4], ['vovo', 4]]) { const p = this.places[k]; if (p && hyp(x - p.x, y - p.y) < r * T) return true; } return !!(this.pisos && this.pisos.has((y / T | 0) * N + (x / T | 0))); }; }

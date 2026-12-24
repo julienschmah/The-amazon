@@ -11,6 +11,8 @@ Sua mãe, a pesquisadora Luara, sumiu procurando Ratanabá. Colha, cace, fabriqu
 - Você começa sem nada. A história abre com a queda de um teco-teco na mata, com avião, nuvens e floresta em três dimensões, e um tutorial de 14 passos ensina a fazer armas, armadura e comida.
 - Segunda fase, o Egito Antigo: quando a Amazônia fica em paz, um barco resgata você e atravessa o tempo até a época em que as pirâmides estavam subindo. Cinco obras com capatazes para libertar, nove deuses com coleira de ouro (Sobek, Bastet, Tot, Anúbis, Hórus, Ísis, Osíris, Set e Rá) e Cleópatra no fim.
 - O Egito começa do zero: nível 0, mochila vazia, e só materiais, receitas, comidas, armas e armaduras de lá. As coisas da Amazônia ficam guardadas no barco e voltam com você.
+- Terceira fase, a Grécia Antiga: depois de Cleópatra, Jasão espera no cais do Egito com a nau Argo. Treze deuses acorrentados por Cronos (Hermes, Dioniso, Deméter, Ártemis, Apolo, Hefesto, Ares, Afrodite, Atena, Poseidon, Hades, Hera e Zeus), cada um com morada, clima, chegada e golpes próprios, e o próprio Cronos no fim.
+- A Grécia também começa do zero, com 51 receitas novas, cinco magias gregas e cinco feras das lendas: Minotauro, Medusa, Hidra, Leão de Nemeia e Ciclope. Héstia, Pã e outros divinos ajudam pelo caminho.
 - Na Amazônia, três mapas: uma floresta de 960 por 960 blocos, com seis regiões próprias, dois rios, cachoeira, vila ribeirinha, trilhas e abrigos, a cidade perdida de Ratanabá e um lugar secreto, que nenhum mapa mostra. Dizem que a cachoeira grande esconde mais do que água.
 - Construção livre: paredes, portas, janelas, telhado, móveis e casas prontas, em qualquer lugar da mata.
 - Fazenda: seis plantações, rega, adubo, galinhas, cabras, capivaras e abelhas.
@@ -18,7 +20,7 @@ Sua mãe, a pesquisadora Luara, sumiu procurando Ratanabá. Colha, cace, fabriqu
 - Vila Boa Esperança: pedidos, trocas, pesca e futebol.
 - Centenas de lugares pequenos para descobrir por toda a mata, de 31 tipos: malocas, torres, pedras com lendas, carrancas que fazem charadas, uma locomotiva perdida, mesas da Caipora, mastros de desafio e mais. Os pontos lilases no mapa pequeno mostram os que estão perto.
 - 12 encontros pelo caminho: redemoinho de Saci, Mãe-do-ouro, estouro de manada, correição de formigas, bichos feridos, corrida de vaga-lumes e outros.
-- **O Outro Lado**: um segundo mundo por baixo de cada mapa. Na Amazônia é o Encante, no Egito é o Duat. Lá ficam 16 lembranças animadas, 116 tesouros de luz, sombras que caçam você e um bicho de luz que mostra o caminho.
+- **O Outro Lado**: um segundo mundo por baixo de cada mapa. Na Amazônia é o Encante, no Egito é o Duat, na Grécia são os campos de Asfódelo. Lá ficam 22 lembranças animadas, 116 tesouros de luz, sombras que caçam você e um bicho de luz que mostra o caminho.
 - **A Grande Pirâmide por dentro**: liberte a obra, entre pela porta e procure três penas de Maat. Os enigmas só se resolvem olhando pelo Duat. Na câmara do rei espera Ammit, a Devoradora.
 - **Heka**: no Egito as cinco magias são outras (Olho de Rá, Boca de areia, Sopro do ankh, Escaravelhos de ouro e Obeliscos do céu).
 - **Cada lenda tem a sua chegada**: o vapor fantasma da Boiúna, os olhos do Boitatá no escuro, o chapéu do Boto na água e mais nove.

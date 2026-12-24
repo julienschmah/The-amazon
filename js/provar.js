@@ -1,17 +1,19 @@
 'use strict';
-// TEMPORÁRIO: botão na pausa para experimentar o Egito sem vencer a Amazônia. Para tirar, apague este arquivo e a linha dele no index.html
+// TEMPORÁRIO: botões na pausa para experimentar o Egito e a Grécia sem vencer os mapas anteriores. Para tirar, apague este arquivo e a linha dele no index.html
 const Provar = {
-  K: 'amazonia-teste-egito2', on: false, vai: false,
-  abre() { // o jogo de verdade é salvo antes, e o teste grava numa cópia separada
-    save(); const real = loadSave(), novo = !loadSave(this.K); if (!real) return UI.msg('Não consegui salvar o seu jogo, então não abri o teste.', '#ff9d7a');
+  L: { egito: 'amazonia-teste-egito2', grecia: 'amazonia-teste-grecia' }, K: '', on: false, vai: false,
+  abre(m) { // o jogo de verdade é salvo antes, e cada teste grava numa cópia separada
+    save(); const real = loadSave(), K = this.L[m], novo = !loadSave(K); if (!real) return UI.msg('Não consegui salvar o seu jogo, então não abri o teste.', '#ff9d7a');
     if (novo) {
-      const s = real, p = s.p; s.tut = 99; s.map = 'mata'; for (const k of [...LORD, ...RLORD, 'arata', 'boiuna']) s.done[k] = 1;
+      const s = real, p = s.p; s.tut = 99; s.map = 'mata'; for (const k of [...LORD, ...RLORD, 'arata', 'boiuna', ...(m === 'grecia' ? [...DEUSES, 'cleopatra'] : [])]) s.done[k] = 1;
+      if (m === 'grecia') { s.opened = s.opened || {}; for (const k in s.opened) if (/^gr_/.test(k)) delete s.opened[k]; for (const k of [...OLIMPO, 'cronos']) delete s.done[k]; s.opened.eg_veio = 1; }
       p.x = World.map === 'mata' ? p.x : 0; if (!p.x) { p.x = s.home.x; p.y = s.home.y; }
-      try { localStorage.setItem(this.K, JSON.stringify(s)); } catch (e) { return UI.msg('Falta espaço no navegador para abrir o teste. Seu jogo está salvo.', '#ff9d7a'); }
+      try { localStorage.setItem(K, JSON.stringify(s)); } catch (e) { return UI.msg('Falta espaço no navegador para abrir o teste. Seu jogo está salvo.', '#ff9d7a'); }
     }
-    Menu.carrega(() => { this.vai = true; try { start(true); } finally { this.vai = false; } G.p.hp = G.p.maxhp; G.p.mana = G.p.maxmana; if (World.map !== 'egito') { World.map === 'mata' && !G.opened.eg_veio ? Barco.resgate() : Barco.vai(); } setTimeout(() => UI.msg('Modo de teste. Seu jogo da Amazônia está guardado. Para voltar, use a pausa.', '#8fd8ff'), 1500); });
+    Menu.carrega(() => { this.vai = true; this.K = K; try { start(true); } finally { this.vai = false; } G.p.hp = G.p.maxhp; G.p.mana = G.p.maxmana; if (World.map !== m) { if (m === 'grecia') G.opened.gr_veio ? Argo.embarca() : Argo.ida(); else World.map === 'mata' && !G.opened.eg_veio ? Barco.resgate() : Barco.vai(); } setTimeout(() => UI.msg('Modo de teste. Seu jogo de verdade está guardado. Para voltar, use a pausa.', '#8fd8ff'), 1500); });
   },
   sai() { save(); Menu.carrega(() => { start(true); UI.msg('Você voltou ao seu jogo de verdade.', '#8fd8ff'); }); }
 };
 { const s = start; start = function (...a) { Provar.on = Provar.vai; CHAVE = Provar.on ? Provar.K : SAVE; return s.apply(this, a); }; const v = Barco.volta; Barco.volta = function () { Provar.on ? Provar.sai() : v.call(this); }; }
-{ const b = document.createElement('button'); b.id = 'provarB'; b.onclick = () => Provar.on ? Provar.sai() : Provar.abre(); $('#pausa .col').appendChild(b); const sh = UI.show; UI.show = function (n) { sh.call(this, n); if (n === 'pausa') { b.textContent = Provar.on ? 'Voltar à Amazônia' : 'Ver o Egito (teste)'; b.hidden = !Provar.on && !!(G.opened && G.opened.eg_veio); } }; }
+{ const B = {}; for (const m of ['egito', 'grecia']) { const b = B[m] = document.createElement('button'); b.id = 'provar_' + m; b.onclick = () => Provar.on ? Provar.sai() : Provar.abre(m); $('#pausa .col').appendChild(b); }
+  const sh = UI.show; UI.show = function (n) { sh.call(this, n); if (n !== 'pausa') return; B.egito.textContent = Provar.on ? 'Voltar ao meu jogo' : 'Ver o Egito (teste)'; B.egito.hidden = !Provar.on && !!(G.opened && G.opened.eg_veio); B.grecia.textContent = 'Ver a Grécia (teste)'; B.grecia.hidden = Provar.on || !!(G.opened && G.opened.gr_veio); }; }
