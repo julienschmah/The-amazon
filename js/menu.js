@@ -42,7 +42,7 @@ const Menu = {
 };
 const novoJogo = () => { Som.init(); localStorage.removeItem(SAVE); Menu.carrega(() => start(false)); };
 $('#novo').onclick = () => { Som.init(); loadSave() ? UI.show('confirma') : novoJogo(); }; $('#continuar').onclick = () => { Som.init(); Menu.carrega(() => start(true)); };
-$('#confSim').onclick = novoJogo; for (const b of $$('[data-menu]')) b.addEventListener('click', () => UI.show('titulo')); $('#comoB').onclick = () => UI.show('como'); $('#opcB').onclick = () => { Som.init(); UI.show('opcoes'); };
+$('#confSim').onclick = novoJogo; for (const b of $$('[data-menu]')) b.addEventListener('click', () => UI.show('titulo')); $('#comoB').onclick = () => UI.show('como'); $('#opcB').onclick = () => { Som.init(); UI.show('opcoes'); }; $('#verAbre').onclick = () => { Som.init(); Queda.play(() => UI.show('titulo')); }; // só mostra: não mexe no jogo salvo
 $('#sair').onclick = () => { save(); Menu.open(); }; $('#tutoPula').onclick = () => Tuto.skip();
 { // os botões de opções existem no menu e na pausa
   const graf = () => $$('.grafB').forEach(b => { b.textContent = 'Gráficos: ' + (Gfx.hq ? 'altos' : 'leves'); }), som = () => $$('.somB').forEach(b => { b.textContent = Som.mute ? 'Som: desligado' : 'Som: ligado'; }), tela = () => $$('.telaB').forEach(b => { b.textContent = document.fullscreenElement ? 'Sair da tela cheia' : 'Tela cheia'; });
