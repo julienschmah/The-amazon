@@ -16,7 +16,10 @@ Sua mãe, a pesquisadora Luara, sumiu procurando Ratanabá. Colha, cace, fabriqu
 - Fazenda: seis plantações, rega, adubo, galinhas, cabras, capivaras e abelhas.
 - Bancada, forno e fogão, com ferramentas de ferro e pratos que dão força.
 - Vila Boa Esperança: pedidos, trocas, pesca e futebol.
-- 33 bichos, muitos deles amigáveis. Dá para montar numa anta e adotar um caramelo.
+- Centenas de lugares pequenos para descobrir por toda a mata, de 31 tipos: malocas, torres, pedras com lendas, carrancas que fazem charadas, uma locomotiva perdida, mesas da Caipora, mastros de desafio e mais. Os pontos lilases no mapa pequeno mostram os que estão perto.
+- 12 encontros pelo caminho: redemoinho de Saci, Mãe-do-ouro, estouro de manada, correição de formigas, bichos feridos, corrida de vaga-lumes e outros.
+- 11 inimigos com ataques só deles, como Capelobo, Corpo-seco, visagens, gavião-real, tocandiras e caçadores de peles.
+- Mais 33 bichos, muitos deles amigáveis. Dá para montar numa anta e adotar um caramelo.
 - Eventos raros: tempestade, tornado, terremoto e queimada. A mata avisa antes, e dá tempo de achar abrigo.
 - Uma invasão alienígena, com nave caída e um comandante ligado a Ratanabá.
 - Itens caem no chão e brilham conforme a raridade. Cada chefe deixa um item único.
