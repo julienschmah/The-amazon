@@ -21,6 +21,7 @@ Sua mãe, a pesquisadora Luara, sumiu procurando Ratanabá. Colha, cace, fabriqu
 - **O Outro Lado**: um segundo mundo por baixo de cada mapa. Na Amazônia é o Encante, no Egito é o Duat. Lá ficam 16 lembranças animadas, 116 tesouros de luz, sombras que caçam você e um bicho de luz que mostra o caminho.
 - **A Grande Pirâmide por dentro**: liberte a obra, entre pela porta e procure três penas de Maat. Os enigmas só se resolvem olhando pelo Duat. Na câmara do rei espera Ammit, a Devoradora.
 - **Heka**: no Egito as cinco magias são outras (Olho de Rá, Boca de areia, Sopro do ankh, Escaravelhos de ouro e Obeliscos do céu).
+- **Cada lenda tem a sua chegada**: o vapor fantasma da Boiúna, os olhos do Boitatá no escuro, o chapéu do Boto na água e mais nove.
 - Trilha sonora tocada na hora: muda com o lugar, o dia e a noite, e cada chefe tem a sua música, que cresce conforme ele perde vida.
 - 11 inimigos com ataques só deles, como Capelobo, Corpo-seco, visagens, gavião-real, tocandiras e caçadores de peles.
 - Mais 33 bichos, muitos deles amigáveis. Dá para montar numa anta e adotar um caramelo.
