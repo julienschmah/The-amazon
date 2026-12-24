@@ -32,7 +32,9 @@ Object.assign(USE, {
   pocov: { r: 58, t: () => 'Beber do poço', f(o) { bebe(o); } },
   bola: { r: 40, t: () => 'Chutar a bola', f(o) { const p = G.p, a = Math.atan2(o.y - p.y, o.x - p.x); o.vx = Math.cos(a) * 420; o.vy = Math.sin(a) * 420; Som.play('hit'); } }
 });
-function bebe(o) { const p = G.p; if (p.wcd > G.t) return; p.wcd = G.t + .7; p.sede = Math.min(100, p.sede + 34); while ((p.inv.agua || 0) < 5) give('agua', 1); if (p.inv.regador && (p.rega || 0) < 12) { p.rega = 12; text(p.x, p.y - 50, 'Regador cheio', '#a8e6ff'); } text(p.x, p.y - 34, 'Cabaças cheias', '#a8e6ff'); Som.play('drink'); G.tf.agua = 1; part(o.x, o.y, 6, '#a8e6ff'); }
+// enche a cabaça, ou a moringa quando se está no Egito, sem repetir até dar certo: lá a água tem outro nome
+function encheAgua() { const i = G.p.inv, k = noNilo() ? 'aguan' : 'agua'; i[k] = Math.max(5, i[k] || 0); UI.dirty = true; }
+function bebe(o) { const p = G.p; if (p.wcd > G.t) return; p.wcd = G.t + .7; p.sede = Math.min(100, p.sede + 34); encheAgua(); if (p.inv.regador && (p.rega || 0) < 12) { p.rega = 12; text(p.x, p.y - 50, 'Regador cheio', '#a8e6ff'); } text(p.x, p.y - 34, 'Cabaças cheias', '#a8e6ff'); Som.play('drink'); G.tf.agua = 1; part(o.x, o.y, 6, '#a8e6ff'); }
 // chão sem capim nos lugares novos
 { const b = World.bare; World.bare = function (x, y) { if (b.call(this, x, y)) return true; if (this.map !== 'mata') return false; for (const [k, r] of [['queda', 6], ['vila', 12], ['geo1', 7], ['geo2', 7], ['seringal', 4], ['vovo', 4]]) { const p = this.places[k]; if (p && hyp(x - p.x, y - p.y) < r * T) return true; } return !!(this.pisos && this.pisos.has((y / T | 0) * N + (x / T | 0))); }; }
 // bênçãos dos marcos

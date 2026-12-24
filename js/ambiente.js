@@ -69,7 +69,7 @@ const Vivos = {
       else if (k === 3) { q('mastaba', -2.6, -1, { v }); q('mastaba', 2.4, .4, { v: v + 1 }); q('canopos', 0, 2); q('jarro', -4, 2, { v }); L(x, y, 5); }
       else if (k === 4) { q('estisis', 0, 0, { v: 0 }); for (const s of [-1, 1]) { q('braseiroe', s * 2, .6); q('colunae', s * 3.4, -.6, { v: 2 }); } L(x, y, 4.4); }
       else if (k === 5) { q('hipoosso', 0, 0, { s: .8 }); q('arvmorta', 3.2, -.8, { v }); L(x, y, 4); }
-      else { q('sicomoro', 0, 0, { v }); q('canteiro', 2, 1.4, { v }); q('vasoflor', -2, 1); L(x, y, 3.4); }
+      else { q('sicomoro', 0, 0, { v }); q('floreira', 2, 1.4, { v }); q('vasoflor', -2, 1); L(x, y, 3.4); }
     }
   },
   tenta(p) {

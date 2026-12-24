@@ -183,9 +183,16 @@ const World = {
     const k = cy * 100 + cx, c = this.chunks.get(k); if (c) { this.chunks.delete(k); this.chunks.set(k, c); return c; }
     let J = this.job; if (J && J.k === k) this.job = null; else J = this.begin(cx, cy); this.rows(J, 999); return this.finish(J);
   },
+  // desenha antes as peças do cenário que estão para aparecer: várias na chegada, depois uma de cada vez
+  pecas(x0, y0, x1, y1) {
+    const novo = this.pm !== this.objs, m = novo ? 1700 : 1000; if (!novo && (this.aq = (this.aq || 0) + 1) % 4) return false; this.pm = this.objs; const L = new Map(), mx = (x0 + x1) / 2, my = (y0 + y1) / 2;
+    this.query(x0 - m, y0 - m, x1 + m, y1 + m, o => { const k = o.type + o.v; if (Spr.cache[k]) return; const d = hyp(o.x - mx, o.y - my), q = L.get(k); if (!q || d < q[0]) L.set(k, [d, o]); }); if (!L.size) return false;
+    const F = [...L.values()].sort((a, b) => a[0] - b[0]), t = performance.now(); for (const [, o] of F) { Spr.get(o.type, o.v); if (!novo || performance.now() - t > 600) break; } return true;
+  },
   ahead(x0, y0, x1, y1) { // prepara os vizinhos da tela
-    if (this.job) { if (this.rows(this.job, 40)) { const J = this.job; this.job = null; if (!this.chunks.has(J.k)) this.finish(J); } return; }
-    const M = Math.ceil(WS / CH) - 1, a = Math.max(0, (x0 - 380) / CH | 0), b = Math.min(M, (x1 + 380) / CH | 0), c = Math.max(0, (y0 - 380) / CH | 0), d = Math.min(M, (y1 + 380) / CH | 0); for (let j = c; j <= d; j++) for (let i = a; i <= b; i++) if (!this.chunks.has(j * 100 + i)) { this.job = this.begin(i, j); return; }
+    if (this.pecas(x0, y0, x1, y1)) return;
+    if (this.job) { const t0 = performance.now(); let ok = false; do ok = this.rows(this.job, 4); while (!ok && performance.now() - t0 < 9); if (ok) { const J = this.job; this.job = null; if (!this.chunks.has(J.k)) this.finish(J); } return; }
+    const M = Math.ceil(WS / CH) - 1, m = 700, a = Math.max(0, (x0 - m) / CH | 0), b = Math.min(M, (x1 + m) / CH | 0), c = Math.max(0, (y0 - m) / CH | 0), d = Math.min(M, (y1 + m) / CH | 0), mx = (x0 + x1) / 2 / CH - .5, my = (y0 + y1) / 2 / CH - .5; let P = null, pd = 1e9; for (let j = c; j <= d; j++) for (let i = a; i <= b; i++) if (!this.chunks.has(j * 100 + i)) { const q = hyp(i - mx, j - my); if (q < pd) { pd = q; P = [i, j]; } } if (P) { this.job = this.begin(P[0], P[1]); return; } // o mais perto primeiro
   }
 };
 const CHAO = [['boitata', 12, 50, 40, 38], ['mula', 11, 74, 60, 50], ['mapinguari', 12, 92, 90, 84], ['garimpo1', 7, 168, 116, 66], ['garimpo2', 7, 168, 116, 66], ['garimpo3', 7, 168, 116, 66], ['garimpo4', 7, 168, 116, 66], ['casa', 6, 156, 120, 72], ['altar', 5, 122, 124, 104], ['matinta', 7, 52, 46, 58], ['curupira', 7, 54, 48, 34], ['cuca', 9, 60, 52, 66], ['boto', 7, 176, 142, 92], ['garimpo5', 7, 168, 116, 66], ['garimpo6', 7, 168, 116, 66], ...POUSOS.map(q => [q[0], 3.4, 140, 108, 66]), ...LUGARES.filter(q => q[4]).map(q => [q[0], q[3], ...q[4]])];
