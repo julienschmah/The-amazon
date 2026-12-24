@@ -19,6 +19,8 @@ Sua mãe, a pesquisadora Luara, sumiu procurando Ratanabá. Colha, cace, fabriqu
 - Centenas de lugares pequenos para descobrir por toda a mata, de 31 tipos: malocas, torres, pedras com lendas, carrancas que fazem charadas, uma locomotiva perdida, mesas da Caipora, mastros de desafio e mais. Os pontos lilases no mapa pequeno mostram os que estão perto.
 - 12 encontros pelo caminho: redemoinho de Saci, Mãe-do-ouro, estouro de manada, correição de formigas, bichos feridos, corrida de vaga-lumes e outros.
 - **O Outro Lado**: um segundo mundo por baixo de cada mapa. Na Amazônia é o Encante, no Egito é o Duat. Lá ficam 16 lembranças animadas, 116 tesouros de luz, sombras que caçam você e um bicho de luz que mostra o caminho.
+- **A Grande Pirâmide por dentro**: liberte a obra, entre pela porta e procure três penas de Maat. Os enigmas só se resolvem olhando pelo Duat. Na câmara do rei espera Ammit, a Devoradora.
+- **Heka**: no Egito as cinco magias são outras (Olho de Rá, Boca de areia, Sopro do ankh, Escaravelhos de ouro e Obeliscos do céu).
 - Trilha sonora tocada na hora: muda com o lugar, o dia e a noite, e cada chefe tem a sua música, que cresce conforme ele perde vida.
 - 11 inimigos com ataques só deles, como Capelobo, Corpo-seco, visagens, gavião-real, tocandiras e caçadores de peles.
 - Mais 33 bichos, muitos deles amigáveis. Dá para montar numa anta e adotar um caramelo.
