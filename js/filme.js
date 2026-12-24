@@ -14,7 +14,7 @@ Object.assign(Queda, {
   OURO: { cor: [3, 1.5, .62], zen: [.035, .1, .33], hor: [.74, .33, .2], amb: [.15, .19, .33], nu: [420, 900, .46, 1.3], nev: .0002 }, // sol baixo, de frente para a câmera
   // ---------- projeção ----------
   medida(c) { // faixa larga de cinema no computador e no celular deitado; mais alta com o celular em pé
-    const w = innerWidth, h = innerHeight, asp = lerp(1.185, 2.35, smooth(.9, 1.6, w / h)); let fw = w, fh = w / asp; if (fh > h) { fh = h; fw = h * asp; }
+    const w = Tela.w, h = Tela.h, asp = lerp(1.185, 2.35, smooth(.9, 1.6, w / h)); let fw = w, fh = w / asp; if (fh > h) { fh = h; fw = h * asp; }
     const d = Math.min(devicePixelRatio || 1, 1.5, Math.sqrt(1.3e6 / (fw * fh))) * (this.red || 1), W = Math.round(fw * d), H = Math.round(fh * d); if (c.width !== W || c.height !== H) { c.width = W; c.height = H; }
     const k = [fw, fh, w, h].join(); if (this.md0 !== k) { this.md0 = k; for (const e of [c, $('#quedaLt')]) Object.assign(e.style, { left: (w - fw) / 2 + 'px', top: (h - fh) / 2 + 'px', width: fw + 'px', height: fh + 'px' }); }
   },

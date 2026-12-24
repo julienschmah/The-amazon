@@ -1,0 +1,24 @@
+{
+ "name": "Muiraquitã: Lendas da Amazônia",
+ "short_name": "Muiraquitã",
+ "lang": "pt-BR",
+ "start_url": "./",
+ "scope": "./",
+ "display": "fullscreen",
+ "orientation": "landscape",
+ "background_color": "#0d2418",
+ "theme_color": "#0d2418",
+ "icons": [
+  {
+   "src": "img/icone-180.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  },
+  {
+   "src": "img/icone-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}

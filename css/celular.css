@@ -1,0 +1,56 @@
+/* Celular. As classes vêm de js/tela.js: tq = toque, deit = deitado, empe = em pé, girado = a página gira sozinha */
+body{--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}:root{--esq:70px;--tuto:0px}
+body.girado{--sl:env(safe-area-inset-top,0px);--sr:env(safe-area-inset-bottom,0px);--st:env(safe-area-inset-right,0px);--sb:env(safe-area-inset-left,0px);position:fixed;left:0;top:0;width:calc(var(--vw)*100);height:calc(var(--vh)*100);transform-origin:0 0;transform:translateX(calc(var(--vh)*100)) rotate(90deg)}
+body.girado *{touch-action:none}
+body.tq{-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}body.tq.jogando #jogo{cursor:default}
+#toque{position:fixed;inset:0;pointer-events:none}#zona{display:none;position:fixed;left:0;top:0;bottom:0;width:42%;touch-action:none}body.tq.jogando #zona{display:block}body.tq #hud{z-index:1}body.tq #toque{z-index:2}body.tq #obra{z-index:3}body.tq .tela{z-index:4}body.tq #queda,body.tq #cena,body.tq #carrega{z-index:6}body.tq #intro{z-index:3}body.tq #fade{z-index:7}
+
+/* alavanca e botões de ação */
+#alavanca{position:absolute;left:calc(var(--sl) + 16px);bottom:calc(var(--sb) + 14px);width:124px;height:124px;border-radius:50%;background:rgba(8,22,14,.42);border:3px solid #f3ead255;opacity:.8}#alavanca.on{opacity:1;border-color:#ffd44799}#alavanca i{position:absolute;left:34px;top:34px;width:50px;height:50px;border-radius:50%;background:var(--am);opacity:.9}
+#toque button{pointer-events:auto;touch-action:none;color:var(--cl);padding:0;border:2px solid #f3ead277;text-shadow:0 1px 3px #000a}
+#toque>button{position:absolute;border-radius:50%;width:66px;height:66px;font-size:13px;background:rgba(13,36,24,.84);right:calc(var(--sr) + var(--rx));bottom:calc(var(--sb) + var(--base) + var(--ry))}#toque>button:active{transform:scale(.94);background:rgba(40,92,62,.94)}
+#toque{--base:14px}#toque [data-t=fogo]{--rx:14px;--ry:0px;width:90px;height:90px;font-size:16px;background:rgba(190,50,36,.9)}#toque [data-t=fogo]:active{background:#e0563c}#toque [data-t=usar]{--rx:112px;--ry:-4px}#toque [data-t=dash]{--rx:88px;--ry:74px}
+#toque .luz{background:rgba(120,92,14,.95);border-color:var(--am);box-shadow:0 0 0 4px #ffd44744}
+#menuT{position:absolute;display:flex;gap:5px}#menuT button{position:relative;display:grid;justify-items:center;align-content:center;gap:1px;width:46px;height:44px;border-radius:10px;background:rgba(8,22,14,.8);border:2px solid #3f6b48;font-size:10px;line-height:1.1;font-weight:400}#menuT button:active{background:#235238}#menuT svg{width:20px;height:20px;fill:none;stroke:var(--am);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}#menuT [data-n]:after{content:attr(data-n);position:absolute;right:-5px;top:-6px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:var(--am);color:#1a1408;font:700 12px/18px "Trebuchet MS",sans-serif;text-shadow:none}
+
+/* painel do herói, relógio e minimapa */
+body.tq #esq{left:calc(var(--sl) + 10px);top:calc(var(--st) + 8px);width:164px}body.tq #barras{grid-template-columns:1fr 1fr;gap:3px}body.tq .bar{height:18px}body.tq .bar.p{height:16px}body.tq .bar:first-child,body.tq .bar:nth-child(6){grid-column:1/-1}body.tq .bar b{line-height:18px;font-size:12px;padding:0 7px}body.tq .bar.p b{line-height:16px;font-size:11px;padding:0 6px}body.tq #xp{margin-top:4px;height:5px}body.tq #nivel{display:none}
+body.tq #mini{right:calc(var(--sr) + 10px);top:calc(var(--st) + 8px);width:92px}body.tq #minimapa{width:92px;height:92px;border-width:3px;pointer-events:auto}body.tq #mui{gap:0;margin-top:3px}body.tq #mui img{width:13px;height:13px}
+body.tq #topo{transform:none;width:auto;max-width:none;padding:4px 10px 5px;background:rgba(8,20,16,.66)}body.tq #relogio{font-size:14px;line-height:1.3}body.tq #missao{font-size:12px;line-height:1.25}body.tq #caderno{display:none}
+/* faixa de baixo: armas à esquerda, comida e remédio à direita */
+body.tq #armas{pointer-events:auto;touch-action:none;transform:none;gap:5px;bottom:calc(var(--sb) + 8px);overflow-x:auto;scrollbar-width:none;border-radius:10px}body.tq #armas::-webkit-scrollbar{display:none}body.tq #rapidos{gap:5px;bottom:calc(var(--sb) + 8px)}
+body.tq #hud .sl{flex:none;width:44px;height:44px;touch-action:none;background:rgba(8,22,14,.84);border-color:#5b8a64}body.tq #hud .sl img{width:32px;height:32px;margin:4px}body.tq #hud .sl u{display:none}body.tq #hud .sl em{right:3px;bottom:0;font-size:12px}body.tq #hud .sl.on{border-color:var(--am);background:rgba(70,60,20,.92)}body.tq #hud .sl.nao{opacity:1;border-color:#3f6b48}body.tq #hud .sl.nao img{opacity:.4}body.tq #hud .sl.nao em{color:#ffb3a3}
+body.tq #magias{gap:5px;top:auto;left:auto;right:calc(var(--sr) + 14px)}body.tq #magias .sem{opacity:.6}
+/* cartões e mensagens */
+body.tq #tuto,body.tq #evento{left:calc(var(--sl) + 10px);width:236px;padding:6px 11px 7px;font-size:13px}body.tq #tuto{pointer-events:auto}body.tq #tuto small{font-size:11px;line-height:1.2;display:block}body.tq #tuto b,body.tq #evento b{font-size:15px;padding-right:16px;margin:0}body.tq #tuto p,body.tq #evento p{line-height:1.32;margin:2px 0 3px}body.tq #tuto div div{margin-top:4px}body.tq #tuto span{padding:1px 8px 1px 4px}body.tq #tutoPula{min-height:0;display:block;padding:6px 20px 5px 0;font-size:12px}
+body.tq #tuto:after{content:"";position:absolute;right:12px;top:14px;width:7px;height:7px;border:solid #b8d0a8;border-width:0 2px 2px 0;transform:rotate(45deg)}body.tq #tuto.aberto:after{transform:rotate(225deg);top:18px}body.tq #tuto:not(.aberto) p,body.tq #tuto:not(.aberto) #tutoPula{display:none}
+body.tq #msgs{transform:none;width:auto;gap:4px}body.tq #msgs div{font-size:13px;line-height:1.3;padding:5px 12px}body.tq #msgs div:nth-last-child(n+3){display:none}
+body.tq #chefe{transform:none;width:auto;bottom:auto}body.tq #chefe b{font-size:15px}body.tq #chefe i{font-size:12px}body.tq #chefe div{height:11px;margin-top:2px}
+
+/* deitado */
+body.tq.deit #topo{left:calc(var(--sl) + 184px);right:calc(var(--sr) + 368px);top:calc(var(--st) + 8px)}body.tq.deit #menuT{right:calc(var(--sr) + 110px);top:calc(var(--st) + 8px)}
+body.tq.deit #tuto,body.tq.deit #evento{top:calc(var(--st) + 10px + var(--esq))}
+body.tq.deit #msgs,body.tq.deit #chefe{left:calc(var(--sl) + 256px);right:calc(var(--sr) + 118px);top:calc(var(--st) + 62px)}body.tq.deit #chefe:not([hidden])~#msgs{margin-top:42px}
+body.tq.deit #armas{left:calc(var(--sl) + 156px);max-width:calc(var(--vw)*100 - var(--sl) - var(--sr) - 156px - 190px - 150px)}body.tq.deit #rapidos{right:calc(var(--sr) + 190px)}body.tq.deit #magias{bottom:calc(var(--sb) + 162px)}
+body.tq.deit.baixo #tuto.aberto{width:290px}body.tq.deit.estreito #menuT{gap:4px}body.tq.deit.estreito #menuT button{width:42px;font-size:9.5px}body.tq.deit.estreito #topo{right:calc(var(--sr) + 344px);left:calc(var(--sl) + 180px);padding:4px 6px 5px}body.tq.deit.estreito #relogio{font-size:12.5px;white-space:nowrap}body.tq.deit.estreito #missao{font-size:11.5px}body.tq.deit #tuto.aberto~#msgs{left:calc(var(--sl) + 308px)}
+body.tq.deit #chefe:not([hidden])~#msgs div:nth-last-child(n+2){display:none}body.tq.deit #intro{top:26%}
+
+/* em pé */
+body.tq.empe #topo{left:calc(var(--sl) + 10px);right:calc(var(--sr) + 112px);top:calc(var(--st) + 10px + var(--esq))}body.tq.empe #menuT{left:calc(var(--sl) + 10px);top:calc(var(--st) + 138px)}
+body.tq.empe #tuto,body.tq.empe #evento{top:calc(var(--st) + 190px);width:min(280px,calc(var(--vw)*76))}body.tq.empe #tuto.aberto{width:calc(var(--vw)*100 - 20px)}body.tq.empe #msgs{left:10px;right:10px;top:calc(50% + 38px)}
+body.tq.empe #chefe{left:14px;right:14px;top:calc(var(--st) + 188px)}body.tq.empe #chefe:not([hidden])~#tuto,body.tq.empe #chefe:not([hidden])~#evento{margin-top:42px}
+body.empe #toque{--base:66px}body.empe #alavanca{bottom:calc(var(--sb) + 66px)}
+body.tq.empe #armas{left:calc(var(--sl) + 10px);max-width:calc(var(--vw)*100 - 176px)}body.tq.empe #rapidos{right:calc(var(--sr) + 10px)}body.tq.empe #magias{bottom:calc(var(--sb) + 218px)}
+
+/* telas cheias: mochila, mapa, habilidades, conversas */
+body.tq .tela{padding:calc(var(--st) + 8px) calc(var(--sr) + 10px) calc(var(--sb) + 8px) calc(var(--sl) + 10px)}body.tq #queda{padding:0}body.tq .painel .cx{max-height:calc(var(--vh)*100 - var(--st) - var(--sb) - 16px);padding:0 14px 14px;overscroll-behavior:contain}body.tq .painel header{position:sticky;top:0;z-index:2;background:#0d2418;margin:0 -14px 8px;padding:9px 14px}body.tq .cx h2{font-size:21px}body.tq button{min-height:38px}body.tq .no,body.tq #menuT button{min-height:0}
+body.tq #titulo{padding:calc(var(--st) + 8px) calc(var(--sr) + 24px) calc(var(--sb) + 14px) calc(var(--sl) + 26px)}body.tq.empe #titulo{padding-bottom:calc(var(--vh)*9)}
+body.tq.baixo .cx{padding:12px 18px}body.tq.baixo .painel .cx{padding:0 14px 12px}body.tq.baixo .cx p{margin-bottom:10px;font-size:15px;line-height:1.4}body.tq.baixo .tela:not(.painel):not(#titulo) .cx{max-width:min(680px,100%);max-height:calc(var(--vh)*100 - var(--st) - var(--sb) - 16px);overflow:auto}body.tq.baixo #pausa .col,body.tq.baixo #opcoes .col{grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}body.tq.baixo #premio canvas{width:72px;height:72px}
+body.tq.deit .duas{grid-template-columns:1fr 1.15fr;gap:16px}body.tq.deit #arvores{grid-template-columns:repeat(3,1fr)!important;gap:8px}body.tq.deit .arv{padding:8px}body.tq.deit #hbInfo{flex-direction:row;align-items:center!important}body.tq.deit #mapa .cx{width:auto;max-width:100%;display:grid;grid-template-columns:auto minmax(150px,230px);grid-template-rows:auto 1fr;gap:10px 14px;padding:12px}body.tq.deit #mapa header{position:static;grid-column:2;grid-row:1;flex-direction:column;align-items:flex-start;margin:0;padding:0}body.tq.deit #mapao{grid-row:1/3;width:calc(var(--vh)*100 - var(--st) - var(--sb) - 46px)}body.tq.deit #mapa .leg{text-align:left}
+body.tq .tcl{display:none}body:not(.tq) .cel{display:none}body.tq .teclas{display:none}
+body.tq #abas{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;touch-action:pan-x;padding-bottom:2px}body.tq #abas button{flex:none}
+/* construção */
+body.tq #obra{bottom:auto;top:calc(var(--st) + 8px);padding:6px 8px;width:min(560px,calc(var(--vw)*94))}body.tq #obra .oc{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;touch-action:pan-x}body.tq #obra .op{margin:5px 0 3px;scrollbar-width:none}body.tq #obra button{flex:none;padding:4px 9px;font-size:12px;min-height:34px}body.tq #obra .op button{width:46px;height:46px}body.tq .op img{width:34px;height:34px}body.tq #obra p{font-size:12px;min-height:0}
+body.obrando.tq #topo,body.obrando.tq #mini,body.obrando.tq #esq,body.obrando.tq #menuT,body.obrando.tq #tuto{visibility:hidden}body.obrando.tq.jogando #zona{top:auto;width:calc(var(--sl) + 156px);height:calc(var(--sb) + 210px)}body.obrando.tq #msgs{top:calc(var(--st) + 150px)!important}
+/* convite para deitar o celular */
+#girar .fone{display:block;width:44px;height:78px;margin:4px auto 16px;border:4px solid var(--cl);border-radius:9px;animation:deita 2.6s ease-in-out infinite}@keyframes deita{0%,22%{transform:none}60%,100%{transform:rotate(-90deg)}}#girar .col{margin:0}@media(prefers-reduced-motion:reduce){#girar .fone{animation:none;transform:rotate(-90deg)}}

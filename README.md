@@ -49,7 +49,7 @@ Ratanabá é uma lenda moderna, sem comprovação científica. O jogo trata a ci
 | M | Mapa |
 | H | Construir |
 
-No celular, os controles aparecem na tela.
+No celular, os controles aparecem na tela, e o melhor é jogar deitado. Se a rotação do aparelho estiver travada, o próprio jogo gira a tela (muda em Opções ou Pausa). O polegar esquerdo anda em qualquer ponto da parte esquerda, e os botões ficam à direita.
 
 ## Rodar no computador
 
