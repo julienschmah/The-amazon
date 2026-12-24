@@ -18,6 +18,8 @@ Sua mãe, a pesquisadora Luara, sumiu procurando Ratanabá. Colha, cace, fabriqu
 - Vila Boa Esperança: pedidos, trocas, pesca e futebol.
 - Centenas de lugares pequenos para descobrir por toda a mata, de 31 tipos: malocas, torres, pedras com lendas, carrancas que fazem charadas, uma locomotiva perdida, mesas da Caipora, mastros de desafio e mais. Os pontos lilases no mapa pequeno mostram os que estão perto.
 - 12 encontros pelo caminho: redemoinho de Saci, Mãe-do-ouro, estouro de manada, correição de formigas, bichos feridos, corrida de vaga-lumes e outros.
+- **O Outro Lado**: um segundo mundo por baixo de cada mapa. Na Amazônia é o Encante, no Egito é o Duat. Lá ficam 16 lembranças animadas, 116 tesouros de luz, sombras que caçam você e um bicho de luz que mostra o caminho.
+- Trilha sonora tocada na hora: muda com o lugar, o dia e a noite, e cada chefe tem a sua música, que cresce conforme ele perde vida.
 - 11 inimigos com ataques só deles, como Capelobo, Corpo-seco, visagens, gavião-real, tocandiras e caçadores de peles.
 - Mais 33 bichos, muitos deles amigáveis. Dá para montar numa anta e adotar um caramelo.
 - Eventos raros: tempestade, tornado, terremoto e queimada. A mata avisa antes, e dá tempo de achar abrigo.
@@ -52,6 +54,7 @@ Ratanabá é uma lenda moderna, sem comprovação científica. O jogo trata a ci
 | C | Mochila e fabricação |
 | M | Mapa |
 | H | Construir |
+| T | Atravessar para o Outro Lado |
 
 No celular, os controles aparecem na tela, e o melhor é jogar deitado. Se a rotação do aparelho estiver travada, o próprio jogo gira a tela (muda em Opções ou Pausa). O polegar esquerdo anda em qualquer ponto da parte esquerda, e os botões ficam à direita.
 
