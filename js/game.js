@@ -1,7 +1,7 @@
 'use strict';
 const cv = document.getElementById('jogo'), g = cv.getContext('2d'), lc = mkCanvas(10, 10), lg = lc.getContext('2d');
 const keys = {}, mouse = { x: 0, y: 0, down: false }, touch = { on: false, mx: 0, my: 0, fire: false };
-const SAVE = 'amazonia-save-v1';
+const SAVE = 'amazonia-save-v1'; let CHAVE = SAVE; // CHAVE: onde o jogo aberto agora é gravado
 G.regrow = []; G.amb = []; G.fires = [];
 function resize() { const d = Math.min(window.devicePixelRatio || 1, 1.5, Math.max(.75, Math.sqrt(1.9e6 / (Tela.w * Tela.h)))); G.W = cv.width = Math.round(Tela.w * d); G.H = cv.height = Math.round(Tela.h * d); G.dpr = d; G.z = Math.sqrt(G.W * G.H / (1300 * 730)) * (touch.on && Math.min(Tela.w, Tela.h) < 600 ? 1.14 : 1); G.view = { w: G.W / G.z, h: G.H / G.z }; lc.width = Math.ceil(G.W / 4); lc.height = Math.ceil(G.H / 4); Gfx.size(); }
 addEventListener('resize', resize);
@@ -9,11 +9,11 @@ addEventListener('resize', resize);
 function save() {
   if (G.mode === 'dead' || !G.p || !G.fogs) return; const p = G.p; keepMap(); const f = m => G.fogs[m] ? Array.from(G.fogs[m]).join('') : '';
   const s = { v: 6, cid: 5, base: Base.salva(), vila: Vila.salva(), ev: Ev.salva(), chao: G.chao, nave: G.nave, tes: G.tes, tut: G.tut, map: World.map, p: { x: p.x, y: p.y, hp: p.hp, maxhp: p.maxhp, fome: p.fome, sede: p.sede, inv: p.inv, w: p.w, lvl: p.lvl, xp: p.xp, pts: p.pts, sk: p.sk, mana: p.mana }, home: G.home, clock: G.clock, day: G.day, revDay: G.revDay, ira: G.ira, done: G.done, camps: G.camps, opened: G.opened, stats: G.stats, fogs: { mata: f('mata'), rata: f('rata'), gruta: f('gruta'), egito: f('egito') }, sts: G.sts };
-  try { localStorage.setItem(SAVE, JSON.stringify(s)); } catch (e) { }
+  try { localStorage.setItem(CHAVE, JSON.stringify(s)); } catch (e) { }
 }
-function loadSave() { try { return JSON.parse(localStorage.getItem(SAVE)); } catch (e) { return null; } }
+function loadSave(k = SAVE) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
 function start(cont) {
-  const s = cont && loadSave(), velho = s && (s.v || 1) < 4, medio = s && !velho && (s.v || 1) < 6; if (medio) Explora.migra(s); World.generate('mata'); Object.assign(G, { ents: [], shots: [], zones: [], parts: [], texts: [], drops: [], regrow: [], done: {}, camps: {}, opened: {}, clock: .08, day: 1, revDay: 0, ira: 0, rain: 0, raining: false, rainT: s ? 90 : 420, boss: null, placing: null, eco: null, warn: '', stats: { kills: 0, deaths: 0 }, fogs: {}, sts: {}, tut: 0, tf: {}, chao: {}, nave: null, tes: [] }); Ev.zera(); Delirio.zera();
+  const s = cont && loadSave(CHAVE), velho = s && (s.v || 1) < 4, medio = s && !velho && (s.v || 1) < 6; if (medio) Explora.migra(s); World.generate('mata'); Object.assign(G, { ents: [], shots: [], zones: [], parts: [], texts: [], drops: [], regrow: [], done: {}, camps: {}, opened: {}, clock: .08, day: 1, revDay: 0, ira: 0, rain: 0, raining: false, rainT: s ? 90 : 420, boss: null, placing: null, eco: null, warn: '', stats: { kills: 0, deaths: 0 }, fogs: {}, sts: {}, tut: 0, tf: {}, chao: {}, nave: null, tes: [] }); Ev.zera(); Delirio.zera();
   const p = G.p = newPlayer(); G.home = { x: p.x, y: p.y, map: 'mata' };
   if (s) {
     Object.assign(p, s.p); p.hp = Math.max(30, p.hp); Object.assign(G, { home: s.home, clock: s.clock, day: s.day, revDay: s.revDay, ira: s.ira, done: s.done, camps: s.camps, opened: s.opened, stats: s.stats, sts: s.sts || { mata: s.st || [] }, chao: s.chao || {}, nave: s.nave || null, tes: s.tes || [] }); Ev.carrega(s.ev); G.home.map = G.home.map || 'mata';
