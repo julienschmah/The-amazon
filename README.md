@@ -17,6 +17,7 @@ Sua mãe, a pesquisadora Luara, sumiu procurando Ratanabá. Colha, cace, fabriqu
 - Construção livre: paredes, portas, janelas, telhado, móveis e casas prontas, em qualquer lugar da mata.
 - Fazenda: seis plantações, rega, adubo, galinhas, cabras, capivaras e abelhas.
 - Bancada, forno e fogão, com ferramentas de ferro e pratos que dão força.
+- Tochas que se gastam: cada uma dura três minutos na mão. Só a tocha de vagalumes, apanhados à noite, nunca apaga.
 - Vila Boa Esperança: pedidos, trocas, pesca e futebol.
 - Centenas de lugares pequenos para descobrir por toda a mata, de 31 tipos: malocas, torres, pedras com lendas, carrancas que fazem charadas, uma locomotiva perdida, mesas da Caipora, mastros de desafio e mais. Os pontos lilases no mapa pequeno mostram os que estão perto.
 - 12 encontros pelo caminho: redemoinho de Saci, Mãe-do-ouro, estouro de manada, correição de formigas, bichos feridos, corrida de vaga-lumes e outros.
