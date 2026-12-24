@@ -1,12 +1,12 @@
 'use strict';
 // TEMPORÁRIO: botão na pausa para experimentar o Egito sem vencer a Amazônia. Para tirar, apague este arquivo e a linha dele no index.html
 const Provar = {
-  K: 'amazonia-teste-egito', on: false, vai: false,
+  K: 'amazonia-teste-egito2', on: false, vai: false,
   abre() { // o jogo de verdade é salvo antes, e o teste grava numa cópia separada
     save(); const real = loadSave(), novo = !loadSave(this.K); if (!real) return UI.msg('Não consegui salvar o seu jogo, então não abri o teste.', '#ff9d7a');
     if (novo) {
-      const s = real, p = s.p, sobe = Math.max(0, 26 - p.lvl); s.tut = 99; s.map = 'mata'; for (const k of [...LORD, ...RLORD, 'arata', 'boiuna']) s.done[k] = 1; p.lvl += sobe; p.pts = (p.pts || 0) + sobe; if (sobe) p.xp = 0;
-      for (const [k, n] of [['lamina', 1], ['armadura', 1], ['elmo', 1], ['tamara', 10], ['pao', 6]]) p.inv[k] = Math.max(p.inv[k] || 0, n); p.w = 'lamina'; p.x = World.map === 'mata' ? p.x : 0; if (!p.x) { p.x = s.home.x; p.y = s.home.y; }
+      const s = real, p = s.p; s.tut = 99; s.map = 'mata'; for (const k of [...LORD, ...RLORD, 'arata', 'boiuna']) s.done[k] = 1;
+      p.x = World.map === 'mata' ? p.x : 0; if (!p.x) { p.x = s.home.x; p.y = s.home.y; }
       try { localStorage.setItem(this.K, JSON.stringify(s)); } catch (e) { return UI.msg('Falta espaço no navegador para abrir o teste. Seu jogo está salvo.', '#ff9d7a'); }
     }
     Menu.carrega(() => { this.vai = true; try { start(true); } finally { this.vai = false; } G.p.hp = G.p.maxhp; G.p.mana = G.p.maxmana; if (World.map !== 'egito') { World.map === 'mata' && !G.opened.eg_veio ? Barco.resgate() : Barco.vai(); } setTimeout(() => UI.msg('Modo de teste. Seu jogo da Amazônia está guardado. Para voltar, use a pausa.', '#8fd8ff'), 1500); });

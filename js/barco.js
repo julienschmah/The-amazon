@@ -12,7 +12,7 @@ const Barco = {
   vai() { Som.play('splash'); Hist.travel('egito', true); UI.fade('O Nilo'); },
   volta() { Som.play('splash'); Hist.travel('mata', true); UI.fade('A praia de Dona Jaci'); },
   resgate() {
-    G.p.monta = null; const p = G.p; this.filme(this.IDA, () => { G.opened.eg_veio = 1; p.hp = p.maxhp; p.mana = p.maxmana; p.fome = Math.max(p.fome, 70); p.sede = Math.max(p.sede, 70); p.poison = 0; Hist.travel('egito', true); G.clock = .06; UI.fade('Egito'); gainXP(300); save(); setTimeout(() => { if (Egito.em()) { UI.bossIntro({ n: 'Egito Antigo', sub: 'O tempo das pirâmides' }); Som.play('egito'); } }, 1500); });
+    G.p.monta = null; const p = G.p; this.filme(this.IDA, () => { G.opened.eg_veio = 1; p.hp = p.maxhp; p.mana = p.maxmana; p.fome = Math.max(p.fome, 70); p.sede = Math.max(p.sede, 70); p.poison = 0; Hist.travel('egito', true); G.clock = .06; UI.fade('Egito'); save(); setTimeout(() => { if (Egito.em()) { UI.bossIntro({ n: 'Egito Antigo', sub: 'O tempo das pirâmides' }); Som.play('egito'); } }, 1500); });
   },
   // ---------- projetor: planos com tempo certo, faixas pretas e legenda ----------
   filme(L, fim) {

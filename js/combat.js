@@ -2,6 +2,7 @@
 // Estado do jogo, dano, projéteis, zonas e partículas
 const G = { mode: 'title', ents: [], shots: [], zones: [], parts: [], texts: [], drops: [], done: {}, camps: {}, opened: {}, t: 0, clock: .08, day: 1, ira: 0, rain: 0, rainT: 60, shake: 0, boss: null, cam: { x: 0, y: 0 }, view: { w: 1280, h: 720 }, W: 1280, H: 720, fog: null, stats: { kills: 0, deaths: 0 } };
 const has = k => !!G.done[k];
+const noNilo = () => World.map === 'egito', poder = k => has(k) && !noNilo(); // os poderes da Amazônia não atravessam o rio do tempo
 const nightAmt = () => { if (World.map === 'gruta') return 1; const c = G.clock; return c < .62 ? 1 - smooth(0, .06, c) : smooth(.62, .7, c); };
 function newPlayer() { return { x: World.places.queda.x - 60, y: World.places.queda.y + 95, r: 13, hp: 100, maxhp: 100, fome: 80, sede: 70, folego: 100, inv: {}, w: 'punhos', cd: 0, aim: 0, walk: 0, inv_t: 0, dash: 0, dx: 0, dy: 0, swing: 0, poison: 0, conf: 0, slow: 0, flash: 0, lvl: 1, xp: 0, pts: 0, sk: {}, mana: 50, maxmana: 50, scd: {}, kx: 0, ky: 0, f: 1 }; }
 function text(x, y, s, col = '#fff', big) { G.texts.push({ x: x + rnd(-8, 8), y, s, col, t: big ? 1.8 : 1, big }); }
@@ -12,20 +13,20 @@ const drop = (k, n, x, y, o) => Chao.solta(k, n, x, y, o); // tudo cai no chão;
 function shoot(o, type, x, y, a, spd, dmg, ex = {}) { G.shots.push(Object.assign({ o, type, x, y, vx: Math.cos(a) * spd, vy: Math.sin(a) * spd, dmg, t: 1.6, r: 7, a }, ex)); }
 function zone(type, x, y, r, t, ex = {}) { G.zones.push(Object.assign({ type, x, y, r, t, l: t, tick: 0 }, ex)); }
 function hurt(dmg, sx, sy, ex = {}) {
-  const p = G.p; if (G.mode !== 'play' || p.inv_t > 0 && !ex.dot || p.dash > 0 && !ex.dot) return false; if (!ex.dot) dmg *= 1 + .022 * (p.lvl - 1);
+  const p = G.p; if (G.mode !== 'play' || p.inv_t > 0 && !ex.dot || p.dash > 0 && !ex.dot) return false; if (!ex.dot) dmg *= 1 + .022 * Math.max(0, p.lvl - 1);
   if (!ex.dot) dmg *= defMul(); if (!ex.dot && dmg > 14 && p.monta && Math.random() < .3) desce(); p.hp -= dmg; p.flash = .16;
   if (!ex.dot) { p.inv_t = .45; G.shake = Math.min(12, 4 + dmg * .25); Som.play('hurt'); part(p.x, p.y, 7, '#c8323c', { size: 4 }); text(p.x, p.y - 62, '-' + Math.round(dmg), '#ff6b6b'); if (sx !== undefined) { const a = Math.atan2(p.y - sy, p.x - sx), k = ex.kb || 200; p.kx = Math.cos(a) * k; p.ky = Math.sin(a) * k; } }
   if (ex.poison) p.poison = Math.max(p.poison, ex.poison); if (ex.slow) p.slow = Math.max(p.slow, ex.slow);
   if (p.hp <= 0) die(); return true;
 }
-function die() { const p = G.p; if (sk('m6') && G.revDay !== G.day) { G.revDay = G.day; p.hp = p.maxhp * .4; p.inv_t = 2; p.poison = 0; Som.play('nivel'); part(p.x, p.y, 50, ['#6af0b4', '#fff'], { spd: 220, up: 220, life: 1.2, glow: 1 }); UI.msg('O muiraquitã salvou você!', '#6af0b4'); return; } p.hp = 0; G.mode = 'dead'; G.stats.deaths++; Som.play('dead'); UI.dead(); }
+function die() { const p = G.p; if (sk('m6') && G.revDay !== G.day) { G.revDay = G.day; p.hp = p.maxhp * .4; p.inv_t = 2; p.poison = 0; Som.play('nivel'); part(p.x, p.y, 50, ['#6af0b4', '#fff'], { spd: 220, up: 220, life: 1.2, glow: 1 }); UI.msg(noNilo() ? 'O ankh salvou você!' : 'O muiraquitã salvou você!', '#6af0b4'); return; } p.hp = 0; G.mode = 'dead'; G.stats.deaths++; Som.play('dead'); UI.dead(); }
 function hitEnt(e, dmg, a, ex = {}) {
   if (e.aoBater && !e.dead) return e.aoBater(dmg, a, ex);
   if (e.dead || e.immune) { if (e.immune && !ex.dot) text(e.x, e.y - (e.tall || 30) - 20, e.imsg || 'Longe demais!', '#cfd8ff'); return; }
-  if (has('mula') && !ex.dot) dmg *= 1.3; if (e.weak) dmg *= e.weak; dmg *= rnd(.9, 1.1);
+  if (poder('mula') && !ex.dot) dmg *= 1.3; if (e.weak) dmg *= e.weak; dmg *= rnd(.9, 1.1);
   e.hp -= dmg; e.flash = .1; e.angry = 14; text(e.x, e.y - (e.tall || 26) - 14, Math.max(1, Math.round(dmg)), ex.dot ? '#ffb14a' : e.weak > 1 ? '#ffe14d' : '#fff');
   if (!ex.dot) { Som.play('hit'); part(e.x, e.y, 5, e.boss ? ['#ffe28a', '#fff', '#ff9d4d'] : '#a8252f', { size: 4, z: 24 }); const k = e.boss ? 0 : (ex.kb || 130); e.kx = Math.cos(a) * k; e.ky = Math.sin(a) * k; if (e.herd) for (const o of G.ents) if (o.type === e.type && hyp(o.x - e.x, o.y - e.y) < 420) o.angry = 14; }
-  if (ex.poison) { e.pois = Math.max(e.pois || 0, ex.poison); } if (ex.fire || has('boitata') && !ex.dot) e.burn = Math.max(e.burn || 0, ex.fire || 2.5);
+  if (ex.poison) { e.pois = Math.max(e.pois || 0, ex.poison); } if (ex.fire || poder('boitata') && !ex.dot) e.burn = Math.max(e.burn || 0, ex.fire || 2.5);
   if (e.hp <= 0) e.falso ? Delirio.poof(e) : killEnt(e);
 }
 function killEnt(e) {

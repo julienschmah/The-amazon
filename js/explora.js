@@ -19,7 +19,7 @@ const Explora = {
   },
   benca: { serra: ['Pele de pedra', 'Você recebe 6% menos dano.'], nevoa: ['Olho de vaga-lume', 'O encanto volta 20% mais rápido.'], varzea: ['Passo de garça', 'Lama e água rasa não atrasam você.'], lavrado: ['Vento do lavrado', 'Correr gasta 20% menos fôlego.'], flores: ['Mel da vida', 'A vida volta 40% mais rápido.'], castanhal: ['Braço de castanheiro', 'Você derruba árvores e quebra pedras 40% mais rápido.'] }
 };
-const marco = k => !!(G.opened && G.opened['mc_' + k]);
+const marco = k => !!(G.opened && G.opened['mc_' + k]) && !noNilo();
 Object.assign(USE, {
   mirante: { r: 62, t: o => G.opened[o.id] ? null : 'Subir no mirante', f(o) { G.opened[o.id] = 1; Explora.revela(o.x, o.y, 58); gainXP(50); Som.play('nivel'); UI.fade('Lá de cima dá para ver longe'); UI.msg('O mapa em volta foi revelado.', '#9ff0c0'); save(); } },
   marco: { r: 74, t: o => G.opened[o.id] ? null : 'Tocar o marco', f(o) { G.opened[o.id] = 1; gainXP(120); Som.play('win'); part(o.x, o.y, 50, ['#8dffa8', '#fff', '#ffe28a'], { glow: 1, up: 220, spd: 160 }); const b = Explora.benca[o.k], n = Object.keys(REGIOES).filter(marco).length; $('#premio h2').textContent = 'Marco: ' + REGIOES[o.k].n; $('#premio p').textContent = b[0] + ': ' + b[1] + '\n\nBênçãos encontradas: ' + n + ' de 6.' + (n === 6 ? ' Todas! Você ganhou mais 30 de vida máxima.' : ''); calcStats(); UI.prize('cristal'); save(); } },

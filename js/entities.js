@@ -1,7 +1,7 @@
 'use strict';
 function mk(type, x, y, o = {}) {
   const def = LEGENDS[type] || ANIMALS[type], e = Object.assign({ type, def, x, y, hx: x, hy: y, r: def.r, hp: def.hp, maxhp: def.hp, f: 1, t: rnd(0, 2), st: '', an: rnd(0, 9), kx: 0, ky: 0, cd: rnd(.5, 1.5), angry: 0, a: rnd(0, TAU), wx: 0, wy: 0, lx: x, ly: y }, o);
-  e.hp = e.maxhp = def.hp * foeMul(); if (LEGENDS[type]) e.boss = true; if (def.snake) e.segs = Array.from({ length: def.snake }, () => ({ x, y })); if (type === 'queixada') e.herd = 1; G.ents.push(e); return e;
+  e.hp = e.maxhp = def.hp * foeMul() * (LEGENDS[type] && noNilo() ? Zero.vida(type) : 1); if (LEGENDS[type]) e.boss = true; if (def.snake) e.segs = Array.from({ length: def.snake }, () => ({ x, y })); if (type === 'queixada') e.herd = 1; G.ents.push(e); return e;
 }
 function step(e, vx, vy, dt, o = {}) {
   if (e.pois > 0) { vx *= .6; vy *= .6; } const ox = e.x, oy = e.y; e.x += (vx + e.kx) * dt; e.y += (vy + e.ky) * dt; e.kx *= Math.exp(-7 * dt); e.ky *= Math.exp(-7 * dt);
@@ -14,7 +14,7 @@ function wander(e, dt, v = .3) { e.t -= dt; if (e.t < 0) { e.t = rnd(1.2, 4); e.
 function fan(e, type, a, n, sp, v, dmg, ex) { for (let i = 0; i < n; i++) shoot('e', type, e.x, e.y, a + (i - (n - 1) / 2) * sp, v, dmg, Object.assign({ t: 2.4 }, ex)); }
 function bater(e, d, a, ex) { if (e.falso) { if (d < e.r + G.p.r + 5) Delirio.poof(e); return; } if (d < e.r + G.p.r + 5) hurt(e.def.dmg || a, e.x, e.y, ex); }
 // fogueiras espantam os bichos
-function scared(e) { let f = null; World.query(e.x - 190, e.y - 190, e.x + 190, e.y + 190, o => { if (o.type === 'fogueira' && hyp(o.x - e.x, o.y - e.y) < 185) f = o; }); return f; }
+function scared(e) { let f = null; World.query(e.x - 190, e.y - 190, e.x + 190, e.y + 190, o => { if ((o.type === 'fogueira' || o.type === 'braseirof') && hyp(o.x - e.x, o.y - e.y) < 185) f = o; }); return f; }
 const AI = {
   flee(e, dt, d, a) { if (e.tuto && Tuto.on()) { const h = World.places.casa, q = hyp(e.x - h.x, e.y - h.y - 120); if (q > 560) return go(e, Math.atan2(h.y + 120 - e.y, h.x - e.x) + Math.sin(e.an) * .5, e.def.spd * 1.1, dt); if (d < 170) return go(e, a + Math.PI + Math.sin(e.an) * .4, e.def.spd * .95, dt); } if (d < 170 || e.angry > 0) go(e, a + Math.PI + Math.sin(e.an) * .4, e.def.spd * 1.35, dt); else wander(e, dt); },
   fish(e, dt, d, a) { if (d < 130) go(e, a + Math.PI, e.def.spd * 1.7, dt); else wander(e, dt, .6); },
@@ -22,7 +22,7 @@ const AI = {
   chase(e, dt, d, a) { if (d < 330 || e.angry > 0) { go(e, a + Math.sin(e.an * 2) * .5, e.def.spd, dt); bater(e, d, 0, { poison: e.def.poison }); } else wander(e, dt); },
   charge(e, dt, d, a) { if (e.angry <= 0) { if (d < 90) e.angry = 7; return wander(e, dt); } if (e.st === 'run') { go(e, e.ra, 330, dt); bater(e, d); if ((e.cd -= dt) < 0) { e.st = ''; e.cd = rnd(.7, 1.4); } } else { go(e, a, d > 220 ? e.def.spd : 40, dt); if ((e.cd -= dt) < 0 && d < 260) { e.st = 'run'; e.ra = a; e.cd = .85; } } },
   onca(e, dt, d, a) {
-    const calm = e.type === 'onca' && has('curupira') && e.angry <= 0; if (calm || d > 480 && e.angry <= 0) return wander(e, dt);
+    const calm = e.type === 'onca' && poder('curupira') && e.angry <= 0; if (calm || d > 480 && e.angry <= 0) return wander(e, dt);
     if (e.st === 'crouch') { step(e, 0, 0, dt); if ((e.cd -= dt) < 0) { e.st = 'leap'; e.ra = a; e.cd = .42; Som.play('roar'); } }
     else if (e.st === 'leap') { go(e, e.ra, 620, dt); e.z = Math.sin(clamp(e.cd / .42, 0, 1) * Math.PI) * 24; bater(e, d, 0, { kb: 280 }); if ((e.cd -= dt) < 0) { e.st = 'back'; e.z = 0; e.cd = rnd(1, 1.8); e.sd = pick([-1, 1]); } }
     else if (e.st === 'back') { go(e, a + (d < 200 ? 2 : 1.3) * e.sd, e.def.spd, dt); if ((e.cd -= dt) < 0) e.st = ''; }
@@ -30,7 +30,7 @@ const AI = {
   },
   jacare(e, dt, d, a) { if (e.st === 'bite') { go(e, e.ra, 400, dt, { free: 0 }); bater(e, d, 0, { kb: 260 }); if ((e.cd -= dt) < 0) { e.st = ''; e.cd = 1.7; } return; } e.cd -= dt; if (d < 330 && World.waterAt(G.p.x, G.p.y) > -4 || e.angry > 0) { go(e, a, e.def.spd, dt); if (d < 135 && e.cd < 0) { e.st = 'bite'; e.ra = a; e.cd = .4; Som.play('splash'); } } else wander(e, dt, .4); },
   sucuri(e, dt, d, a) { if (d < 280 || e.angry > 0) { go(e, a + Math.sin(e.an * 1.4) * .7, d < 100 ? 140 : e.def.spd, dt); if (d < e.r + 18) hurt(9, e.x, e.y, { slow: 1.3, kb: 20 }); } else wander(e, dt, .5); },
-  piranha(e, dt, d, a) { if (!has('iara') && d < 340 && World.waterAt(G.p.x, G.p.y) > .7) { go(e, a + Math.sin(e.an * 3) * .5, e.def.spd, dt); bater(e, d, 0, { kb: 60 }); } else if (has('iara') && d < 160) go(e, a + Math.PI, 200, dt); else wander(e, dt, .5); },
+  piranha(e, dt, d, a) { if (!poder('iara') && d < 340 && World.waterAt(G.p.x, G.p.y) > .7) { go(e, a + Math.sin(e.an * 3) * .5, e.def.spd, dt); bater(e, d, 0, { kb: 60 }); } else if (poder('iara') && d < 160) go(e, a + Math.PI, 200, dt); else wander(e, dt, .5); },
   gun(e, dt, d, a) {
     if (d > 560 && e.angry <= 0) return wander(e, dt, .35); e.f = Math.cos(a) > 0 ? 1 : -1; e.aim = a; e.cd -= dt;
     if (e.st === 'aim') { step(e, 0, 0, dt); if (e.cd < 0) { shoot('e', 'bala', e.x, e.y, a + rnd(-.07, .07), 560, 13); Som.play('shot'); part(e.x + Math.cos(a) * 28, e.y, 4, '#ffe28a', { glow: 1, life: .25 }); e.st = ''; e.cd = rnd(1.2, 2.2); e.sd = pick([-1, 1]); } }

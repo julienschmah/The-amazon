@@ -73,7 +73,7 @@ function detail(g, cx, cy) {
 let pePx = null;
 function pegada() { if (pePx) return pePx; const mk = col => { const c = mkCanvas(72, 48), g = c.getContext('2d'); g.scale(2, 2); g.translate(16, 12); g.fillStyle = col; ell(g, -8, 0, 5, 4.2, col); ell(g, -1, 1.4, 6, 2.9, col); ell(g, 5, .4, 5.6, 5, col); [[12.6, -4.4, 2.5], [13.6, -1, 1.9], [13.3, 1.8, 1.7], [12.3, 4.2, 1.5], [10.6, 6.2, 1.3]].forEach(q => ell(g, q[0], q[1], q[2], q[2] * .86, col)); return c; }; return pePx = [mk('#120c0a'), mk('#ffb04a'), mk('#a58a68')]; }
 function drawPrints(g, x0, y0, x1, y1) { // marcas no barro que acendem em onda, do começo da trilha até a toca
-  if (!World.prints.length) return; const P = pegada(), p = G.p, quiet = has('curupira'); for (const q of World.prints) {
+  if (!World.prints.length) return; const P = pegada(), p = G.p, quiet = poder('curupira'); for (const q of World.prints) {
     if (q.x < x0 - 20 || q.x > x1 + 20 || q.y < y0 - 20 || q.y > y1 + 20) continue; g.save(); g.translate(q.x, q.y); g.rotate(q.a); g.scale(1, q.sd); g.globalAlpha = .5; g.drawImage(P[2], -20, -14, 46, 32); g.globalAlpha = .92; g.drawImage(P[0], -20, -15.5, 46, 31);
     if (!quiet) { const w = Math.max(0, Math.sin(G.t * 2.2 - q.i * .16)) ** 3, d = p ? smooth(430, 120, hyp(q.x - p.x, q.y - p.y)) : 0; g.globalAlpha = .25 + (.25 + .5 * w) * (.4 + .6 * d); g.drawImage(P[1], -18, -14, 42, 28); if (w > .05 && glowSpr) { g.globalCompositeOperation = 'lighter'; g.globalAlpha = w * .55; g.drawImage(warmSpr || glowSpr, -46, -38, 92, 76); g.globalCompositeOperation = 'source-over'; } } g.restore();
   }
