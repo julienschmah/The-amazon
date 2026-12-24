@@ -2,7 +2,7 @@
 // Estado do jogo, dano, projéteis, zonas e partículas
 const G = { mode: 'title', ents: [], shots: [], zones: [], parts: [], texts: [], drops: [], done: {}, camps: {}, opened: {}, t: 0, clock: .08, day: 1, ira: 0, rain: 0, rainT: 60, shake: 0, boss: null, cam: { x: 0, y: 0 }, view: { w: 1280, h: 720 }, W: 1280, H: 720, fog: null, stats: { kills: 0, deaths: 0 } };
 const has = k => !!G.done[k];
-const nightAmt = () => { const c = G.clock; return c < .62 ? 1 - smooth(0, .06, c) : smooth(.62, .7, c); };
+const nightAmt = () => { if (World.map === 'gruta') return 1; const c = G.clock; return c < .62 ? 1 - smooth(0, .06, c) : smooth(.62, .7, c); };
 function newPlayer() { return { x: World.places.queda.x - 60, y: World.places.queda.y + 95, r: 13, hp: 100, maxhp: 100, fome: 80, sede: 70, folego: 100, inv: {}, w: 'punhos', cd: 0, aim: 0, walk: 0, inv_t: 0, dash: 0, dx: 0, dy: 0, swing: 0, poison: 0, conf: 0, slow: 0, flash: 0, lvl: 1, xp: 0, pts: 0, sk: {}, mana: 50, maxmana: 50, scd: {}, kx: 0, ky: 0, f: 1 }; }
 function text(x, y, s, col = '#fff', big) { G.texts.push({ x: x + rnd(-8, 8), y, s, col, t: big ? 1.8 : 1, big }); }
 function part(x, y, n, col, o = {}) { if (G.parts.length > 700) return; for (let i = 0; i < n; i++) { const a = rnd(0, TAU), v = rnd(.2, 1) * (o.spd || 90); G.parts.push({ x, y, z: o.z === undefined ? 20 : o.z, vx: Math.cos(a) * v, vy: Math.sin(a) * v * .6, vz: rnd(0, o.up === undefined ? 90 : o.up), g: o.g === undefined ? 230 : o.g, t: rnd(.3, 1) * (o.life || .7), l: o.life || .7, s: rnd(.5, 1) * (o.size || 5), col: Array.isArray(col) ? pick(col) : col, glow: o.glow }); } }

@@ -4,12 +4,12 @@ Object.assign(ODEF, {
   pedraserra: { r: 40, build: 1 }, pinha: { r: 13, hp: 60, wood: 4, tall: 1 }, minerio: { r: 20, hp: 95, stone: 2, da: 'ferro', n: 3 }, capimserra: {}, orquidea: {}, quartzo: { pickup: 'cristal', n: 1, name: 'Pegar cristal' },
   arvluz: { r: 14, hp: 70, wood: 3, tall: 1 }, feto: { r: 9, hp: 35, wood: 1, tall: 1 }, florluz: {}, raizalta: { r: 15, hp: 65, wood: 3, tall: 1 }, cacaueiro: { r: 10, hp: 45, wood: 2, tall: 1, fruit: 'cacau', n: 2 }, barro: { pickup: 'argila', n: 3, name: 'Cavar argila' }, taioba: { pickup: 'taioba', n: 1, name: 'Colher taioba' },
   cajueiro: { r: 12, hp: 50, wood: 3, tall: 1, fruit: 'caju', n: 2 }, ipe: { r: 13, hp: 60, wood: 4, tall: 1 }, capimalto: {}, algodoeiro: { pickup: 'algodao', n: 2, name: 'Colher algodão' }, florcampo: {}, colmeiam: { r: 12, hp: 60, wood: 2, tall: 1 }, girassolm: {}, gigante: { r: 46, hp: 1e9, tall: 1, big: 1 }, seringueira: { r: 11, hp: 60, wood: 3, tall: 1 },
-  aviao: { r: 0, build: 1, caixa: [[-150, -44, 170, -4], [-28, -86, 34, 26]] }, destroco: { r: 16, build: 1 }, mala: { r: 12, build: 1 }, casinha: { r: 0, build: 1, caixa: [[-84, -62, 84, -4]] }, barraca: { r: 0, build: 1, caixa: [[-50, -30, 50, -4]] }, pocov: { r: 26, build: 1 }, varal: { r: 0, build: 1 }, mesona: { r: 0, build: 1, caixa: [[-46, -22, 46, 0]] }, canoav: { r: 22, build: 1 }, bandeirola: { build: 1 }, gol: { r: 0, build: 1, caixa: [[-46, -6, -38, 2], [38, -6, 46, 2]] }, cercav: { r: 0, build: 1, caixa: [[-90, -8, 90, 0]] },
+  aviao: { r: 0, build: 1, caixa: [[-186, -113, -81, -65], [-113, -75, 27, -30], [14, -57, 130, -3], [-132, -30, -46, 44]] }, destroco: { r: 16, build: 1 }, mala: { r: 12, build: 1 }, casinha: { r: 0, build: 1, caixa: [[-84, -62, 84, -4]] }, barraca: { r: 0, build: 1, caixa: [[-50, -30, 50, -4]] }, pocov: { r: 26, build: 1 }, varal: { r: 0, build: 1 }, mesona: { r: 0, build: 1, caixa: [[-46, -22, 46, 0]] }, canoav: { r: 22, build: 1 }, bandeirola: { build: 1 }, gol: { r: 0, build: 1, caixa: [[-46, -6, -38, 2], [38, -6, 46, 2]] }, cercav: { r: 0, build: 1, caixa: [[-90, -8, 90, 0]] },
   zefa: { r: 14, build: 1 }, raimundo: { r: 14, build: 1 }, tonho: { r: 14, build: 1 }, moleque: { r: 11, build: 1 }, bola: {}, cachoeira: { r: 0, build: 1, caixa: [[-260, -70, 260, -6]] }, mirante: { r: 0, build: 1, caixa: [[-34, -22, 34, 0]] }, pedrageo: { r: 20, build: 1 }, marco: { r: 26, build: 1 }
 });
 Object.assign(SIZES, {
   pedraserra: [150, 220, 190], pinha: [170, 280, 262], minerio: [100, 90, 64], capimserra: [70, 60, 46], orquidea: [60, 70, 58], quartzo: [60, 60, 46], arvluz: [220, 260, 238], feto: [190, 190, 168], florluz: [60, 80, 68], raizalta: [230, 280, 256], cacaueiro: [170, 190, 172], barro: [90, 60, 36], taioba: [100, 80, 64],
-  cajueiro: [220, 190, 168], ipe: [230, 260, 238], capimalto: [90, 90, 78], algodoeiro: [90, 100, 86], florcampo: [80, 56, 42], colmeiam: [170, 240, 222], girassolm: [80, 120, 108], gigante: [420, 520, 478], seringueira: [180, 260, 240], aviao: [470, 260, 176], destroco: [130, 90, 62], mala: [60, 60, 44],
+  cajueiro: [220, 190, 168], ipe: [230, 260, 238], capimalto: [90, 90, 78], algodoeiro: [90, 100, 86], florcampo: [80, 56, 42], colmeiam: [170, 240, 222], girassolm: [80, 120, 108], gigante: [420, 520, 478], seringueira: [180, 260, 240], aviao: [480, 280, 196], destroco: [130, 90, 62], mala: [60, 60, 44],
   casinha: [260, 230, 186], barraca: [170, 160, 132], pocov: [110, 130, 104], varal: [200, 110, 92], mesona: [140, 90, 62], canoav: [170, 80, 50], bandeirola: [460, 130, 116], gol: [130, 110, 96], cercav: [210, 60, 46], zefa: [70, 100, 88], raimundo: [80, 110, 96], tonho: [80, 100, 88], moleque: [60, 80, 68], bola: [30, 30, 22], cachoeira: [620, 420, 372], mirante: [190, 300, 276], pedrageo: [80, 120, 102], marco: [140, 170, 146]
 });
 Object.assign(OY, { cachoeira: -30, pocov: -8 });
@@ -95,3 +95,18 @@ Object.assign(DYN, {
   cachoeira(g) { for (const [x, w, y0] of [[-46, 78, -296], [48, 34, -250], [-104, 22, -224]]) { g.save(); g.beginPath(); g.rect(x - 8, y0, w + 16, -y0 + 12); g.clip(); for (let i = 0; i < w / 3.4; i++) { const h = hash2(i, x, 5), L = -y0, q = (G.t * (1.1 + h * .5) + h * 7) % 1, X = x + hash2(i, x, 6) * w; limb(g, X, y0 + q * L - 40, X + (X - x - w / 2) * .06, y0 + q * L + 14, 1.4 + h * 2, h > .5 ? 'rgba(255,255,255,.75)' : 'rgba(120,196,214,.6)'); } g.restore(); } for (let i = 0; i < 22; i++) { const q = (G.t * .5 + i / 22) % 1, x = -110 + hash2(i, 1, 9) * 200; g.globalAlpha = (1 - q) * .4; ell(g, x + Math.sin(G.t + i) * 10, 10 - q * 60, 16 + q * 30, 10 + q * 20, '#f2fcff'); } g.globalAlpha = 1; },
   bandeirola() { }
 });
+
+// avião caído: retrato tirado do mesmo avião em três dimensões da abertura (js/voo.js). Enquanto a imagem não chega, vale o desenho antigo
+{
+  const velho = ART.aviao, foto = new Image(); foto.onload = () => { foto.ok = 1; delete Spr.cache.aviao0; }; foto.src = 'img/aviao.webp';
+  ART.aviao = function (g, v, R) {
+    if (!foto.ok) return velho(g, v, R); g.save(); g.scale(1.35, 1.35);
+    // sulco aberto na terra, sombra e a terra empurrada pelo nariz
+    ell(g, -10, -22, 158, 40, 'rgba(12,16,8,.34)', .3); for (let i = 0; i < 90; i++) { const u = R(), x = -138 + u * 246, y = -84 + u * 86 + (R() - .5) * 34; ell(g, x, y, 10 + R() * 18, 4 + R() * 6, ['#5e4028', '#6d4e34', '#4a321e', '#7d5c3e'][R() * 4 | 0], .3); } ell(g, -76, 34, 46, 13, 'rgba(12,16,8,.36)');
+    g.drawImage(foto, -235, -176, 470, 260);
+    for (let i = 0; i < 46; i++) { const u = R(), a = -.5 + u * 2.3, x = 74 + Math.cos(a) * (30 + R() * 16), y = -8 + Math.sin(a) * (13 + R() * 9), r = 6 + R() * 9; ell(g, x, y + 2, r, r * .62, '#3a2818'); ell(g, x, y, r * .9, r * .5, ['#6d4e34', '#80603f', '#5a3f28'][i % 3]); } for (let i = 0; i < 22; i++) { const x = -108 + R() * 62, y = 36 + R() * 11, r = 5 + R() * 7; ell(g, x, y, r, r * .55, ['#6d4e34', '#5a3f28', '#80603f'][i % 3]); }
+    for (let i = 0; i < 70; i++) { const q = i % 3, x = q ? (q > 1 ? 40 + R() * 90 : -116 + R() * 80) : -150 + R() * 230, y = q ? (q > 1 ? -4 + R() * 24 : 32 + R() * 18) : -80 + (x + 150) * .3 + R() * 24; if (!q && R() < .5) continue; leafy(g, x, y, 5 + R() * 6, 2.4 + R() * 2, R() * TAU, ['#3f7d34', '#5f9c3c', '#8a6a34', '#a8b04a'][i % 4]); }
+    // cipó e folhas que vieram junto na queda
+    for (const [a, b, c, d, e, f] of [[-20, -68, -2, -40, -34, -20], [6, -70, 24, -58, 14, -34], [-104, -108, -112, -84, -122, -72]]) { curve(g, [a, b, c, d, e, f], 2, '#2c4a22'); for (let i = 0; i < 7; i++) { const u = i / 6, x = (1 - u) * (1 - u) * a + 2 * u * (1 - u) * c + u * u * e, y = (1 - u) * (1 - u) * b + 2 * u * (1 - u) * d + u * u * f; leafy(g, x + (i % 2 ? 4 : -4), y + 2, 6, 2.8, i * 1.7, i % 2 ? '#4f8a38' : '#6fa844'); } } g.restore();
+  };
+}

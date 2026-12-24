@@ -12,7 +12,7 @@ const Gfx = {
   plant() { this.tufts = new Uint8Array(N * N).fill(255); }, // calculado só quando o bloco aparece na tela
   tufo(x, y) { const px = (x + .5) * T, py = (y + .5) * T, w = World.waterAt(px, py); let v = 0; if (w <= -1.7 && !World.bare(px, py)) { const d = fbm(x * .13, y * .13, 44); v = d > .42 ? (1 + (hash2(x, y, 5) * 2.6 | 0) * (d > .5)) | (World.gloomAt(px, py) > .35 ? 8 : 0) : 0; } return this.tufts[y * N + x] = v; },
   waterLayer(g, x0, y0, vw, vh) {
-    const rata = World.map === 'rata', nt = nightAmt(); g.fillStyle = rata ? '#0f6f74' : '#17707c'; g.fillRect(x0, y0, vw, vh); if (!this.hq) return; const p = this.pat || (this.pat = g.createPattern(this.water, 'repeat')); g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = p;
+    const rata = World.map === 'rata', nt = nightAmt(); g.fillStyle = rata ? '#0f6f74' : World.map === 'gruta' ? '#0d5a6a' : '#17707c'; g.fillRect(x0, y0, vw, vh); if (!this.hq) return; const p = this.pat || (this.pat = g.createPattern(this.water, 'repeat')); g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = p;
     for (const [s, vx, vy, al] of [[1.5, 9, 5, .5], [.95, -7, 8, .35]]) { g.save(); g.globalAlpha = al * (1 - nt * .4); const ox = G.t * vx + Math.sin(G.t * .4) * 9, oy = G.t * vy; g.translate(ox, oy); g.scale(s, s * .72); g.fillRect((x0 - ox) / s, (y0 - oy) / (s * .72), vw / s, vh / (s * .72)); g.restore(); } g.restore(); this.mirror(g, x0, y0, vw, vh, nt);
   },
   // árvores e casas refletidas: o chão é pintado depois e cobre o que não é água

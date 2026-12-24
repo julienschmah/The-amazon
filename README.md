@@ -8,8 +8,8 @@ Sua mãe, a pesquisadora Luara, sumiu procurando Ratanabá. Colha, cace, fabriqu
 
 ## O que tem no jogo
 
-- Você começa sem nada. A história abre com a queda de um avião na mata, e um tutorial de 14 passos ensina a fazer armas, armadura e comida.
-- Dois mapas: uma floresta de 960 por 960 blocos, com seis regiões próprias, dois rios, cachoeira, vila ribeirinha, trilhas e abrigos, e a cidade perdida de Ratanabá.
+- Você começa sem nada. A história abre com a queda de um teco-teco na mata, com avião, nuvens e floresta em três dimensões, e um tutorial de 14 passos ensina a fazer armas, armadura e comida.
+- Três mapas: uma floresta de 960 por 960 blocos, com seis regiões próprias, dois rios, cachoeira, vila ribeirinha, trilhas e abrigos, a cidade perdida de Ratanabá e um lugar secreto, que nenhum mapa mostra. Dizem que a cachoeira grande esconde mais do que água.
 - Construção livre: paredes, portas, janelas, telhado, móveis e casas prontas, em qualquer lugar da mata.
 - Fazenda: seis plantações, rega, adubo, galinhas, cabras, capivaras e abelhas.
 - Bancada, forno e fogão, com ferramentas de ferro e pratos que dão força.
@@ -21,7 +21,7 @@ Sua mãe, a pesquisadora Luara, sumiu procurando Ratanabá. Colha, cace, fabriqu
 - Cogumelos e frutas que fazem delirar: mostram segredos, mas cobram depois.
 - Pegadas invertidas que levam à toca do Curupira: os dedos apontam para o lado contrário.
 - Armaduras em quatro partes: cabeça, peito, braço e pés.
-- 16 chefes, cada um com ataques próprios. Além dos guardiões: Anaconda, Boto, Cuca, Jacaré-açu Ancião e o Comandante Zyr.
+- 17 chefes, cada um com ataques próprios. Além dos guardiões: Anaconda, Boto, Cuca, Jacaré-açu Ancião e o Comandante Zyr.
 - Ratanabá por dentro: cinco bairros, praças de mosaico, pontes, fontes que curam, moradores feitos de luz, quatro braseiros e um cofre com a Máscara do Sol.
 - Os três chefes da cidade lutam cada um do seu jeito. O Barão usa gancho, trilhos, dinamite e broca por baixo da terra. Itaguaçu ergue pilares, solta a própria mão e rola feito bola. Aratá queima partes do mosaico, cega quem não se esconde na sombra e cria sóis falsos.
 - Níveis até o 30 e três árvores com 18 habilidades: Força, Mata e Encantaria.

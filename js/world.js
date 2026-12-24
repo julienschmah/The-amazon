@@ -35,7 +35,7 @@ const World = {
   waterAt(px, py) { return this.sample(this.grid, px, py); }, // >0 água, <0 terra (em blocos)
   trailAt(px, py) { return this.trail ? this.sample(this.trail, px, py) : 0; },
   gloomAt(px, py) { // 0 = mata clara, 1 = escuridão de dia
-    if (this.map === 'rata') return 0; const tx = px / T, ty = py / T; let m = 0, n = null;
+    if (this.map !== 'mata') return 0; const tx = px / T, ty = py / T; let m = 0, n = null;
     for (const [k, r, s] of GLOOMS) { const p = this.places[k]; if (!p) continue; const dx = tx - p.x / T, dy = ty - p.y / T, d2 = dx * dx + dy * dy; if (d2 > (r + 6) * (r + 6)) continue; if (n === null) n = (noise(tx * .13, ty * .13, 61) - .5) * 11; const q = s * smooth(r, r * .66, Math.sqrt(d2) + n); if (q > m) m = q; } return m;
   },
   land(tx, ty, min = 2.2) { // terra firme mais próxima
@@ -63,12 +63,12 @@ const World = {
   stamp(P, R, k) { const n = this.GN; for (const [x, y] of P) for (let j = Math.max(0, Math.ceil((y - R) * 2)); j <= Math.min(n - 1, (y + R) * 2); j++) for (let i = Math.max(0, Math.ceil((x - R) * 2)); i <= Math.min(n - 1, (x + R) * 2); i++) { const v = k * smooth(R, R * .35, hyp(i / 2 - x, j / 2 - y)), q = j * n + i; if (v > this.trail[q]) this.trail[q] = v; } },
   generate(map = 'mata') { this.gerando = true; this.monta(map); this.gerando = false; this.objs = this.objs.filter(o => !o.gone); },
   monta(map) {
-    this.map = map; this.setSize(map === 'rata' ? RN : MATA); this.trail = null; this.prints = []; this.grutas = []; this.job = null;
+    this.map = map; this.setSize(map === 'rata' ? RN : map === 'gruta' ? UN : MATA); this.trail = null; this.prints = []; this.grutas = []; this.job = null;
     const n = this.GN; this.grid = map === 'mata' && this.agua0 ? null : new Float32Array(n * n); this.objs = []; this.cells = Array.from({ length: GC * GC }, () => []); this.chunks.clear();
     if (map === 'mata' && this.agua0) this.grid = this.agua0; // a água nunca muda: guarda para a volta de Ratanabá
-    else { const g = this.grid, q = map === 'rata' ? rataWater : (x, y) => this.calcWater(x, y), p = map === 'rata' ? 1 : 2; for (let j = 0; j < n; j += p) for (let i = 0; i < n; i += p) g[j * n + i] = q(i / 2, j / 2);
+    else { const g = this.grid, q = map === 'rata' ? rataWater : map === 'gruta' ? (x, y) => Gruta.agua(x, y) : (x, y) => this.calcWater(x, y), p = map === 'mata' ? 2 : 1; for (let j = 0; j < n; j += p) for (let i = 0; i < n; i += p) g[j * n + i] = q(i / 2, j / 2);
       if (p === 2) { for (let j = 0; j < n; j += 2) for (let i = 1; i < n; i += 2) g[j * n + i] = (g[j * n + i - 1] + g[j * n + i + 1]) / 2; for (let j = 1; j < n; j += 2) for (let i = 0; i < n; i++) g[j * n + i] = (g[(j - 1) * n + i] + g[(j + 1) * n + i]) / 2; this.agua0 = g; } }
-    const P = this.places = {}; if (map === 'rata') return this.genRata(); this.trail = new Float32Array(n * n);
+    const P = this.places = {}; if (map === 'rata') return this.genRata(); if (map === 'gruta') return Gruta.gera(this); this.trail = new Float32Array(n * n);
     P.casa = this.land(237 + OFF, this.riverY(237 + OFF) + 10, 3); P.saci = this.land(307 + OFF, 264 + OFF, 3); P.curupira = this.land(163 + OFF, 342 + OFF, 3); P.boitata = this.land(422 + OFF, 365 + OFF, 3);
     P.matinta = this.land(64 + OFF, 426 + OFF, 3); P.mula = this.land(240 + OFF, 429 + OFF, 3); P.mapinguari = this.land(67 + OFF, 70 + OFF, 3);
     P.iara = { x: (58 + OFF) * T, y: this.riverY(58 + OFF) * T }; P.boiuna = { x: (390 + OFF) * T, y: (96 + OFF) * T }; P.altar = this.land(374 + OFF, 98 + OFF, 2.5);
@@ -153,7 +153,7 @@ const World = {
   chaoPerto(px, py) { const q = 32 * T, k = (py / q | 0) * 99 + (px / q | 0); if (this.ck !== k || this.cp !== this.places) { this.ck = k; this.cp = this.places; const cx = ((px / q | 0) + .5) * q, cy = ((py / q | 0) + .5) * q; this.cl = CHAO.filter(([n, R]) => { const p = this.places[n]; return p && Math.abs(p.x - cx) < q / 2 + R * 1.2 * T && Math.abs(p.y - cy) < q / 2 + R * 1.2 * T; }); } return this.cl; },
   // cor do chão num ponto
   ground(px, py, out) {
-    if (this.map === 'rata') return rataGround(px, py, out);
+    if (this.map === 'rata') return rataGround(px, py, out); if (this.map === 'gruta') return Gruta.ground(px, py, out);
     const w = this.waterAt(px, py), tx = px / T, ty = py / T, n = noise(tx * 1.7, ty * 1.7, 5), m = noise(tx * .35, ty * .35, 6), f = hash2(px | 0, py | 0, 2); let r, g, b;
     const ww = w + (n - .5) * .5, gl = this.gloomAt(px, py);
     if (ww > 0) {
