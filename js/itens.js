@@ -43,7 +43,7 @@ const Chao = {
 };
 // a barra mostra até dez armas; as mais simples somem primeiro, mas seguem na mochila
 const naMao = () => { const L = WLIST.filter(k => G.p.inv[k]); for (const k of ['tacape', 'estilingue', 'lanca', 'facao', 'espingarda', 'zarabatana', 'tocha']) if (L.length > 10 && G.p.w !== k && L.includes(k)) L.splice(L.indexOf(k), 1); return L.slice(0, 10); };
-const ligeiro = () => (tem('ferradura') ? .12 : tem('botas') ? .06 : 0) + (worn('cabeca') === 'gorro' ? .06 : 0);
+let ligeiro = () => (tem('ferradura') ? .12 : tem('botas') ? .06 : 0) + (worn('cabeca') === 'gorro' ? .06 : 0);
 Object.assign(ICON, {
   gorro(g) { lis(g, [5, 30, 7, 18, 15, 8, 5, 5, 3, 12, 6, 3, 20, 2, 33, 14, 36, 29], deg(g, 2, 30, '#ff6a5a', '#e0202e', '#8a0d18')); lis(g, [3, 28, 20, 25, 38, 28, 37, 35, 20, 36, 4, 35], '#b3141f'); ell(g, 14, 13, 5, 3, 'rgba(255,220,200,.4)', -.6); },
   lancafogo(g) { limb(g, 5, 36, 25, 15, 3.4, '#4a3220'); limb(g, 6, 34, 24, 15, 1, '#a07a50'); poly(g, [21, 14, 36, 3, 27, 19], '#ff8a2a'); poly(g, [24, 14, 36, 3, 26, 16], '#ffe28a'); drawFire(g, 30, 16, .5, .4); for (let i = 0; i < 3; i++) leafy(g, 18 - i * 2, 20 + i * 2, 6, 2.2, 1, ['#e0402f', '#ffd447', '#2f8fe0'][i]); },

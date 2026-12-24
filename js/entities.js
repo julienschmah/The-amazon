@@ -102,7 +102,7 @@ function updEnts(dt) {
     if (e.dead) continue; const dx = p.x - e.x, dy = p.y - e.y, d = hyp(dx, dy), a = Math.atan2(dy, dx); e.tall = TALL[e.type] || 22; e.flash -= dt; e.angry -= dt;
     if (e.pois > 0) { e.pois -= dt; e.dk = (e.dk || 0) - dt; if (e.dk < 0) { e.dk = 1; hitEnt(e, 7, 0, { dot: 1 }); part(e.x, e.y, 3, '#7ee04a'); } } if (e.burn > 0) { e.burn -= dt; if (Math.random() < .3) part(e.x, e.y, 1, '#ff8a2a', { g: -60, glow: 1 }); e.bk = (e.bk || 0) - dt; if (e.bk < 0) { e.bk = .6; hitEnt(e, 4, 0, { dot: 1 }); } } if (e.dead) continue;
     if (e.root > 0) { e.root -= dt; if (!e.boss) { step(e, 0, 0, dt); continue; } } if (e.boss) { BOSS[e.type](e, e.root > 0 ? dt * .55 : dt, d, a); const L = World.places[e.type], ld = hyp(e.x - L.x, e.y - L.y); if (ld > 15 * T) { e.x = L.x + (e.x - L.x) / ld * 15 * T; e.y = L.y + (e.y - L.y) / ld * 15 * T; } if (hyp(p.x - L.x, p.y - L.y) > 27 * T) { e.dead = true; G.boss = null; G.zones = []; UI.msg(e.def.n + ' voltou para o seu lugar.', '#cfd8ff'); } }
-    else { const f = ['onca', 'aranha', 'queixada', 'sucuri', 'jacare'].includes(e.type) && !e.minion && scared(e); if (f && e.st !== 'leap') { e.angry = 0; go(e, Math.atan2(e.y - f.y, e.x - f.x), e.def.spd, dt); } else AI[e.def.ai](e, dt, d, a); if (e.segs) chain(e.segs, e.x, e.y, 11); if (d > 1700 && !e.camp) e.dead = true; }
+    else if (e.cr) { Criacao.ai(e, dt, d, a); } else { const f = ['onca', 'oncapreta', 'aranha', 'queixada', 'sucuri', 'jacare'].includes(e.type) && !e.minion && scared(e); if (f && e.st !== 'leap') { e.angry = 0; go(e, Math.atan2(e.y - f.y, e.x - f.x), e.def.spd, dt); } else AI[e.def.ai](e, dt, d, a); if (e.segs) chain(e.segs, e.x, e.y, 11); if (d > 1700 && !e.camp) e.dead = true; }
   }
   G.ents = G.ents.filter(e => !e.dead);
 }
@@ -110,14 +110,11 @@ function spawnTick(dt) {
   if (World.map === 'rata') return rataTick(dt); if (Tuto.on()) return;
   const p = G.p, P = World.places, nt = nightAmt();
   if ((G.spT = (G.spT || 0) - dt) < 0) {
-    G.spT = 1.1; const amb = G.ents.filter(e => !e.boss && !e.camp && !e.minion).length;
-    if (amb < 11 + nt * 5 && !G.boss) {
+    G.spT = .8; const amb = G.ents.filter(e => !e.boss && !e.camp && !e.minion && !e.cr).length;
+    if (amb < (Gfx.hq ? 20 : 14) && !G.boss) {
       const a = rnd(0, TAU), r = rnd(760, 1050), x = p.x + Math.cos(a) * r, y = p.y + Math.sin(a) * r;
-      if (x > 200 && y > 200 && x < WS - 200 && y < WS - 200 && !World.near(x, y, 'casa', 9)) {
-        const w = World.waterAt(x, y), q = Math.random(); let t = null, n = 1;
-        if (w > 1.2) { if (q < .5) { t = 'piranha'; n = rndi(3, 5); } else if (q < .85) t = 'pirarucu'; else t = 'jacare'; } else if (w > -3.4) { t = q < .38 ? 'capivara' : q < .62 ? 'jacare' : q < .8 ? 'sucuri' : 'sapo'; if (t === 'capivara') n = 3; }
-        else if (nt > .5) t = q < .36 ? 'onca' : q < .72 ? 'aranha' : q < .84 ? 'sucuri' : 'sapo'; else { t = q < .3 ? 'capivara' : q < .56 ? 'queixada' : q < .78 ? 'sapo' : q < .9 ? 'onca' : 'aranha'; if (t === 'queixada') n = rndi(2, 4); if (t === 'capivara') n = 2; }
-        if (t === 'onca' && G.day === 1 && nt < .5) t = 'capivara'; for (let i = 0; i < n; i++) mk(t, x + rnd(-40, 40) * (n > 1), y + rnd(-40, 40) * (n > 1));
+      if (x > 200 && y > 200 && x < WS - 200 && y < WS - 200 && !World.near(x, y, 'casa', 9) && !World.near(x, y, 'vila', 15) && !Base.perto(x, y, 8 * T)) {
+        let [t, n] = Bichos.sorteia(x, y, nt); if (t === 'onca' && G.day === 1 && nt < .5) t = 'capivara'; for (let i = 0; i < n; i++) mk(t, x + rnd(-60, 60) * (n > 1), y + rnd(-50, 50) * (n > 1));
       }
     }
     for (const k of CAMPS) if (hyp(p.x - P[k].x, p.y - P[k].y) < 1000 && !(G.day - (G.camps[k] || -9) < 3) && !G.ents.some(e => e.camp === k)) for (let i = 0; i < 4; i++) mk('garimpeiro', P[k].x + rnd(-120, 120), P[k].y + rnd(60, 130), { camp: k, v: i });
@@ -175,11 +172,17 @@ const DRAW = {
   }
 };
 function text1(g, s, x, y, c, z = 14) { g.font = 'bold ' + z + 'px "Trebuchet MS",sans-serif'; g.textAlign = 'center'; g.lineWidth = 4; g.strokeStyle = 'rgba(10,20,14,.8)'; g.lineJoin = 'round'; g.strokeText(s, x, y); g.fillStyle = c; g.fillText(s, x, y); }
+// bicho comum: a imagem pronta é guardada e refeita a cada três quadros, para caber muito bicho na tela
+let fgN = 0; function figuraLeve(g, e, B) {
+  const z = G.z, w = B[0] * 2, h = B[1] + 34, W = Math.ceil(w * z), H = Math.ceil(h * z), y = e.y - (e.z || 0), q = G.quadro || 0; let c = e._c; if (e._k === undefined) e._k = fgN++ % 3;
+  if (!c || e._z !== z || e._fl !== e.f || e.flash > 0 || e._fs || q % 3 === e._k || q - e._q > 3) { if (!c || c.width !== W || c.height !== H) { c = e._c = mkCanvas(W, H); } const r = c.getContext('2d'); r.setTransform(1, 0, 0, 1, 0, 0); r.clearRect(0, 0, W, H); r.setTransform(z, 0, 0, z, -(e.x - B[0]) * z, -(y - B[1]) * z); Gfx.figure(r, e.x, y, B[0], B[1], q => { q.save(); q.translate(e.x, y); q.scale(e.f, 1); DRAW[e.type](q, e); q.restore(); }, { flash: e.flash > 0, tint: e.root > 0 ? 'rgba(80,200,90,.3)' : e.def.tint, line: 'rgba(22,10,14,.92)' }); e._z = z; e._fl = e.f; e._fs = e.flash > 0; e._q = q; }
+  g.drawImage(c, e.x - B[0], y - B[1], w, h);
+}
 function drawEnt(g, e) {
-  g.save(); g.translate(e.x, e.y); const w = World.waterAt(e.x, e.y); if (w < .5 && !e.segs || e.fly && !e.segs) ell(g, 0, 1, e.r * 1.15, e.r * .45, 'rgba(8,18,12,.32)');
+  g.save(); g.translate(e.x, e.y); const w = World.waterAt(e.x, e.y); if (!e.vazio && (w < .5 && !e.segs || e.fly && !e.segs)) ell(g, 0, 1, e.r * 1.15, e.r * .45, 'rgba(8,18,12,.32)');
   if (e.z) g.translate(0, -e.z); if (e.boss && e.weak > 1) { g.strokeStyle = 'rgba(255,225,77,' + (.45 + Math.sin(G.t * 12) * .3) + ')'; g.lineWidth = 3; g.beginPath(); g.ellipse(0, 0, e.r * 1.6, e.r * .7, 0, 0, TAU); g.stroke(); }
   const LB = Lendas.B[e.type], LC = Lendas.C[e.type]; if (Lendas.A[e.type]) { g.save(); Lendas.A[e.type](g, e); g.restore(); }
-  if (LC) { g.restore(); LC(g, e); } else if (LB) { g.restore(); const z = e.z || 0; Gfx.figure(g, e.x, e.y - z, LB[0], LB[1], q => { q.save(); q.translate(e.x, e.y - z); q.scale(e.f, 1); DRAW[e.type](q, e); q.restore(); }, { flash: e.flash > 0, tint: e.root > 0 ? 'rgba(80,200,90,.3)' : e.def.tint, line: 'rgba(22,10,14,.92)' }); }
+  if (LC) { g.restore(); LC(g, e); } else if (LB && !e.boss && Gfx.hq && ANIMALS[e.type]) { g.restore(); figuraLeve(g, e, LB); } else if (LB) { g.restore(); const z = e.z || 0; Gfx.figure(g, e.x, e.y - z, LB[0], LB[1], q => { q.save(); q.translate(e.x, e.y - z); q.scale(e.f, 1); DRAW[e.type](q, e); q.restore(); }, { flash: e.flash > 0, tint: e.root > 0 ? 'rgba(80,200,90,.3)' : e.def.tint, line: 'rgba(22,10,14,.92)' }); }
   else if (e.segs) { if (e.f < 0) { const s = e.segs; e.segs = s.map(q => ({ x: 2 * e.x - q.x, y: q.y })); g.scale(-1, 1); DRAW[e.type](g, e); e.segs = s; } else DRAW[e.type](g, e); g.restore(); } else { g.restore(); const H = e.tall || 22, big = e.r > 24; Gfx.figure(g, e.x, e.y - (e.z || 0), big ? 130 : 82, H + (big ? 90 : 60), q => { q.save(); q.translate(e.x, e.y - (e.z || 0)); q.scale(e.f, 1); DRAW[e.type](q, e); q.restore(); }, { flash: e.flash > 0, tint: e.root > 0 ? 'rgba(80,200,90,.3)' : e.def.tint, line: e.boss ? 'rgba(48,20,8,.9)' : undefined }); }
   if (e.flash > 0 && (e.segs || !Gfx.hq)) { g.save(); g.globalCompositeOperation = 'lighter'; ell(g, e.x, e.y - (e.tall || 20) * .5 - (e.z || 0), e.r * 1.2, (e.tall || 20) * .65, 'rgba(255,255,255,.32)'); g.restore(); }
   if (Lendas.F[e.type]) { g.save(); g.translate(e.x, e.y - (e.z || 0)); Lendas.F[e.type](g, e); g.restore(); }

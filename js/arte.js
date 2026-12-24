@@ -56,7 +56,7 @@ const Selos = {
 function detail(g, cx, cy) {
   if (!Selos.list) Selos.init(); const R = rng((cy * 100 + cx) * 77 + 5), X = cx * CH, Y = cy * CH; g.imageSmoothingEnabled = true;
   if (World.map === 'rata') {
-    for (let i = 0; i < 760; i++) { const x = R() * CH, y = R() * CH, w = World.waterAt(X + x, Y + y), t = R(), s = .75 + R() * .5; if (w > -.2) continue; if (paved((X + x) / T, (Y + y) / T)) { if (t < .13) Selos.put(g, 'musgo', x, y, s * .7, 0, R); else if (t < .19) Selos.put(g, 'trinca', x, y, s * .6, 0, R); else if (t < .24) Selos.put(g, 'seca', x, y, s, R() * 6, R); continue; } if (w > -1.2) { if (t < .2) Selos.put(g, 'pedras', x, y, s, 0, R); continue; } Selos.put(g, t < .42 ? 'capim' : t < .58 ? 'seca' : t < .7 ? 'musgo' : t < .8 ? 'verde' : t < .88 ? 'samb' : t < .95 ? 'flor' : 'pedras', x, y, s, 0, R); } return;
+    Piso.chao(g, X, Y); for (let i = 0; i < 820; i++) { const x = R() * CH, y = R() * CH, w = World.waterAt(X + x, Y + y), t = R(), s = .75 + R() * .5; if (w > -.2) continue; if (paved((X + x) / T, (Y + y) / T)) { if (t < .07) Selos.put(g, 'musgo', x, y, s * .6, 0, R); else if (t < .1) Selos.put(g, 'capim', x, y, s * .6, 0, R); else if (t < .15) Selos.put(g, 'seca', x, y, s, R() * 6, R); continue; } if (w > -1.2) { if (t < .2) Selos.put(g, 'pedras', x, y, s, 0, R); continue; } Selos.put(g, t < .42 ? 'capim' : t < .58 ? 'seca' : t < .7 ? 'musgo' : t < .8 ? 'verde' : t < .88 ? 'samb' : t < .95 ? 'flor' : 'pedras', x, y, s, 0, R); } return;
   }
   const arid = [['boitata', 11], ['mula', 9], ['mapinguari', 11], ...CAMPS.map(k => [k, 6])].map(([k, r]) => [World.places[k], r * T]).filter(([p, r]) => p && p.x > X - r && p.x < X + CH + r && p.y > Y - r && p.y < Y + CH + r);
   for (let i = 0; i < 1050; i++) {

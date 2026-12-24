@@ -14,7 +14,7 @@ const ITEMS = {
 // só a melhor peça de cada parte do corpo conta
 const ARMOR = { fibra: ['peito', .12], armadura: ['peito', .3], couraca: ['peito', .4], elmo: ['cabeca', .07], escudo: ['braco', .09], botas: ['pes', .05] };
 const worn = (slot, inv = G.p.inv) => Object.keys(ARMOR).filter(k => ARMOR[k][0] === slot && inv[k]).sort((a, b) => ARMOR[b][1] - ARMOR[a][1])[0];
-const defMul = () => ['peito', 'cabeca', 'braco', 'pes'].reduce((m, s) => { const k = worn(s); return k ? m * (1 - ARMOR[k][1]) : m; }, G.p.inv.coracaopedra ? .9 : 1);
+let defMul = () => ['peito', 'cabeca', 'braco', 'pes'].reduce((m, s) => { const k = worn(s); return k ? m * (1 - ARMOR[k][1]) : m; }, G.p.inv.coracaopedra ? .9 : 1);
 const KEEP = k => ITEMS[k].w || ITEMS[k].keep; // não se perde ao cair nem é roubado
 const WEAPONS = {
   punhos: { dmg: 6, reach: 46, cd: .34, arc: 1, chop: 0, mine: 0 }, tacape: { dmg: 12, reach: 60, cd: .42, arc: 1.05, chop: 5, mine: 5 }, machado: { dmg: 15, reach: 60, cd: .46, arc: .9, chop: 21, mine: 19 },

@@ -8,8 +8,13 @@ Sua mãe, a pesquisadora Luara, sumiu procurando Ratanabá. Colha, cace, fabriqu
 
 ## O que tem no jogo
 
-- Você começa sem nada. Um tutorial de 13 passos ensina a fazer armas, armadura e comida.
-- Dois mapas: uma floresta enorme (480 por 480 blocos), com trilhas, abrigos, rochedos, espinheiros, lama e áreas sombrias, e a cidade perdida de Ratanabá.
+- Você começa sem nada. A história abre com a queda de um avião na mata, e um tutorial de 14 passos ensina a fazer armas, armadura e comida.
+- Dois mapas: uma floresta de 960 por 960 blocos, com seis regiões próprias, dois rios, cachoeira, vila ribeirinha, trilhas e abrigos, e a cidade perdida de Ratanabá.
+- Construção livre: paredes, portas, janelas, telhado, móveis e casas prontas, em qualquer lugar da mata.
+- Fazenda: seis plantações, rega, adubo, galinhas, cabras, capivaras e abelhas.
+- Bancada, forno e fogão, com ferramentas de ferro e pratos que dão força.
+- Vila Boa Esperança: pedidos, trocas, pesca e futebol.
+- 33 bichos, muitos deles amigáveis. Dá para montar numa anta e adotar um caramelo.
 - Eventos raros: tempestade, tornado, terremoto e queimada. A mata avisa antes, e dá tempo de achar abrigo.
 - Uma invasão alienígena, com nave caída e um comandante ligado a Ratanabá.
 - Itens caem no chão e brilham conforme a raridade. Cada chefe deixa um item único.
@@ -17,6 +22,8 @@ Sua mãe, a pesquisadora Luara, sumiu procurando Ratanabá. Colha, cace, fabriqu
 - Pegadas invertidas que levam à toca do Curupira: os dedos apontam para o lado contrário.
 - Armaduras em quatro partes: cabeça, peito, braço e pés.
 - 16 chefes, cada um com ataques próprios. Além dos guardiões: Anaconda, Boto, Cuca, Jacaré-açu Ancião e o Comandante Zyr.
+- Ratanabá por dentro: cinco bairros, praças de mosaico, pontes, fontes que curam, moradores feitos de luz, quatro braseiros e um cofre com a Máscara do Sol.
+- Os três chefes da cidade lutam cada um do seu jeito. O Barão usa gancho, trilhos, dinamite e broca por baixo da terra. Itaguaçu ergue pilares, solta a própria mão e rola feito bola. Aratá queima partes do mosaico, cega quem não se esconde na sombra e cria sóis falsos.
 - Níveis até o 30 e três árvores com 18 habilidades: Força, Mata e Encantaria.
 - Cinco magias: Chama do Boitatá, Cipó vivo, Canto da Iara, Vaga-lumes e Raio de Tupã.
 - Cenas ilustradas e um diário com oito páginas para achar.
@@ -39,6 +46,7 @@ Ratanabá é uma lenda moderna, sem comprovação científica. O jogo trata a ci
 | J | Diário |
 | C | Mochila e fabricação |
 | M | Mapa |
+| H | Construir |
 
 No celular, os controles aparecem na tela.
 
