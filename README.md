@@ -40,6 +40,8 @@ Sua mãe, a pesquisadora Luara, sumiu procurando Ratanabá. Colha, cace, fabriqu
 - Níveis até o 30 e três árvores com 18 habilidades: Força, Mata e Encantaria.
 - **Poderes dos chefes**: os 47 chefes dos três mapas deixam, cada um, um item e um poder só dele. São três por vez (Y, U, N ou botões redondos; L troca), e cada mapa tem os seus.
 - Cinco magias: Bola de fogo, Cipó vivo, Canto das águas, Vaga-lumes e Raio de Tupã.
+- 34 conquistas dentro do jogo, três jogos salvos separados e três dificuldades (História, Aventura e Lenda).
+- Ajustes de volume, tamanho dos textos, clarões, tremor da câmera, nitidez, vibração e teclas.
 - Cenas ilustradas e um diário com oito páginas para achar.
 
 Ratanabá é uma lenda moderna, sem comprovação científica. O jogo trata a cidade como lenda.
@@ -62,9 +64,22 @@ Ratanabá é uma lenda moderna, sem comprovação científica. O jogo trata a ci
 | M | Mapa |
 | H | Construir |
 | T | Atravessar para o Outro Lado |
+| Y, U, N | Poderes dos chefes (L troca) |
+
+As teclas podem ser trocadas em Opções, Ajustes. O jogo também funciona inteiro com controle: as ações aparecem na tela quando ele é usado, e segurar LT mostra os atalhos.
 
 No celular, os controles aparecem na tela, e o melhor é jogar deitado. Se a rotação do aparelho estiver travada, o próprio jogo gira a tela (muda em Opções ou Pausa). O polegar esquerdo anda em qualquer ponto da parte esquerda, e os botões ficam à direita.
 
 ## Rodar no computador
 
 Abra o arquivo `index.html` no navegador. O progresso fica salvo no próprio navegador.
+
+## Versão de computador (Steam e Epic)
+
+Fica na pasta `desktop`. É o mesmo jogo dentro de um programa próprio, sem os botões de teste e com "Sair do jogo" no menu. O progresso fica em `%APPDATA%/Muiraquita/salvos`.
+
+1. Instale o Node.js e, dentro de `desktop`, rode `npm install`.
+2. `npm run testar` abre o jogo. `npm run windows` monta a pasta `desktop/saida/Muiraquita-win32-x64`, que é a que vai para as lojas.
+3. A ligação com a Steam é opcional e ainda não foi testada com a loja: precisa do número do aplicativo em `loja.json` e do SDK da Steam em `desktop/steamworks_sdk`.
+
+A letra do título é a Cinzel Decorative, de Natanael Gama, com licença OFL (`fontes/OFL.txt`).

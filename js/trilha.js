@@ -4,7 +4,7 @@ const Trilha = {
   // ---------- mesa de som ----------
   liga() {
     const c = Som.ctx; if (!c) return false; if (this.m) { this.m.gain.cancelScheduledValues(c.currentTime); this.m.gain.setTargetAtTime(.88, c.currentTime, .05); return true; }
-    const m = this.m = c.createGain(), k = c.createDynamicsCompressor(); m.gain.value = .88; k.threshold.value = -16; k.ratio.value = 5; k.attack.value = .006; k.release.value = .3; m.connect(k).connect(Som.out);
+    const m = this.m = c.createGain(), k = c.createDynamicsCompressor(); m.gain.value = .88; k.threshold.value = -16; k.ratio.value = 5; k.attack.value = .006; k.release.value = .3; m.connect(k).connect(Som.mus);
     const n = c.sampleRate * 3.4 | 0, b = c.createBuffer(2, n, c.sampleRate); for (let q = 0; q < 2; q++) { const d = b.getChannelData(q); let y = 0; for (let i = 0; i < n; i++) { const u = i / n; y += ((Math.random() * 2 - 1) - y) * (.75 - u * .6); d[i] = y * Math.pow(1 - u, 2.6) * (i < 900 ? i / 900 : 1); } } // sala grande
     const v = this.v = c.createConvolver(), g = c.createGain(); v.buffer = b; g.gain.value = .85; v.connect(g).connect(m); return true;
   },

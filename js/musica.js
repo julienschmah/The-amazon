@@ -4,7 +4,7 @@ const Musica = Object.assign(Object.create(Trilha), {
   m: null, v: null, b: null, off: false, ctxo: '', fim: 0, n: 0, passo: null,
   ESC: { maior: [0, 2, 4, 7, 9], lidio: [0, 2, 4, 6, 7, 9, 11], menor: [0, 3, 5, 7, 10], dorico: [0, 2, 3, 5, 7, 9, 10], frigio: [0, 1, 4, 5, 7, 8, 10], hijaz: [0, 1, 3, 5, 7, 8, 11], negro: [0, 1, 3, 6, 7, 8, 11] },
   liga() {
-    const c = Som.ctx; if (!c) return false; if (this.m) return true; const m = this.m = c.createGain(), k = c.createDynamicsCompressor(); m.gain.value = .5; k.threshold.value = -20; k.ratio.value = 4; m.connect(k).connect(Som.out);
+    const c = Som.ctx; if (!c) return false; if (this.m) return true; const m = this.m = c.createGain(), k = c.createDynamicsCompressor(); m.gain.value = .5; k.threshold.value = -20; k.ratio.value = 4; m.connect(k).connect(Som.mus);
     const n = c.sampleRate * 1.8 | 0, b = c.createBuffer(2, n, c.sampleRate); for (let q = 0; q < 2; q++) { const d = b.getChannelData(q); let y = 0; for (let i = 0; i < n; i++) { const u = i / n; y += ((Math.random() * 2 - 1) - y) * (.7 - u * .55); d[i] = y * Math.pow(1 - u, 2.4) * (i < 500 ? i / 500 : 1); } } const v = this.v = c.createConvolver(), g = c.createGain(); v.buffer = b; g.gain.value = 1; v.connect(g).connect(m); return true;
   },
   // nota número i da escala, com oitavas

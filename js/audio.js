@@ -3,12 +3,14 @@ const Som = {
   ctx: null, mute: false, next: 0, beat: 0, nb: 0,
   init() {
     if (this.ctx) { this.ctx.resume(); return; } const C = window.AudioContext || window.webkitAudioContext; if (!C) return;
-    const c = this.ctx = new C(); this.out = c.createGain(); this.out.gain.value = this.mute ? 0 : .5; this.out.connect(c.destination);
+    const c = this.ctx = new C(); this.mesa = c.createGain(); this.mesa.connect(c.destination); this.out = c.createGain(); this.out.connect(this.mesa); this.mus = c.createGain(); this.mus.connect(this.mesa); this.volume();
     const b = this.nbuf = c.createBuffer(1, c.sampleRate * 2, c.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
     const loop = (f, q, type) => { const s = c.createBufferSource(), fl = c.createBiquadFilter(), g = c.createGain(); s.buffer = b; s.loop = true; fl.type = type; fl.frequency.value = f; fl.Q.value = q; g.gain.value = 0; s.connect(fl).connect(g).connect(this.out); s.start(); return g; };
     this.wind = loop(320, .4, 'lowpass'); this.water = loop(900, .6, 'bandpass'); this.rain = loop(2600, .3, 'highpass');
   },
-  toggle() { this.mute = !this.mute; if (this.out) this.out.gain.value = this.mute ? 0 : .5; return this.mute; },
+  toggle() { this.mute = !this.mute; this.volume(); try { localStorage.setItem('amazonia-mudo', this.mute ? '1' : '0'); } catch (e) { } return this.mute; },
+  vol: [1, 1, 1], // geral, música, efeitos
+  volume(...v) { if (v.length) this.vol = v; if (!this.mesa) return; const [g, m, e] = this.vol; this.mesa.gain.value = this.mute ? 0 : .5 * g * g; this.mus.gain.value = m * m; this.out.gain.value = e * e; },
   tone(f, f2, d, v = .2, type = 'sine', at = 0) { if (!this.ctx) return; const c = this.ctx, t = c.currentTime + at, o = c.createOscillator(), g = c.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(Math.max(20, f2), t + d); g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(v, t + Math.min(.02, d * .2)); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(g).connect(this.out); o.start(t); o.stop(t + d + .02); },
   noise(f, d, v = .3, type = 'lowpass', at = 0) { if (!this.ctx) return; const c = this.ctx, t = c.currentTime + at, s = c.createBufferSource(), fl = c.createBiquadFilter(), g = c.createGain(); s.buffer = this.nbuf; fl.type = type; fl.frequency.value = f; g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + d); s.connect(fl).connect(g).connect(this.out); s.start(t, Math.random()); s.stop(t + d); },
   play(k) {
@@ -29,3 +31,4 @@ const Som = {
     if (boss && (this.nb -= dt) < 0) { this.nb = .2; const p = this.beat++ % 16; if ([0, 3, 6, 8, 11, 14].includes(p)) this.tone(100, 40, .2, .32); if (p % 4 === 2) this.noise(2200, .05, .1, 'highpass'); if ([4, 12, 15].includes(p)) this.tone(210, 130, .11, .16, 'triangle'); }
   }
 };
+try { Som.mute = localStorage.getItem('amazonia-mudo') === '1'; } catch (e) { }

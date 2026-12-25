@@ -1,0 +1,17 @@
+/* ajustes, conquistas, jogos salvos e foco do controle */
+#ajustes .duas{align-items:start}.aj{display:flex;align-items:center;gap:12px;margin:0 0 9px;font-size:15px}.aj span{flex:1 1 40%}.aj input{flex:1 1 45%;min-width:90px;height:26px;accent-color:var(--am);cursor:pointer}.aj b{width:50px;text-align:right}.ajp{font-size:14px;margin:0 0 6px!important}#ajAv{color:#ffb14a}#ajAv:empty{display:none}
+.ajd{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px}.ajd button{padding:9px 6px}.ajd .on{background:var(--am);color:#1a1408;border-bottom-color:#b88a12}#ajT{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}.ajt{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 10px;font-size:13px;font-weight:400;text-align:left}.ajt.on{outline:3px solid var(--am)}
+#cqN{margin-left:auto;font-weight:700}#cqL{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}#cqL .nao img{filter:grayscale(1)}#cqL .dc{align-items:center}
+#conqA{position:fixed;right:18px;top:270px;z-index:8;display:flex;gap:12px;align-items:center;background:rgba(10,30,20,.95);border:2px solid var(--am);border-radius:12px;padding:9px 18px 9px 11px;transform:translateX(130%);visibility:hidden;transition:transform .35s,visibility .35s;pointer-events:none}#conqA.on{transform:none;visibility:visible}#conqA img{width:46px;height:46px}#conqA small{display:block;color:var(--vd)}#conqA b{font-size:17px}
+#jgL{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}.jg{background:#123021;border:2px solid var(--ln);border-radius:12px;padding:14px 12px;display:flex;flex-direction:column}.jg.on{border-color:var(--am)}.jg>b{color:var(--am);font-size:18px}.jg p{margin:6px 0 12px;flex:1;font-size:15px}.jg.vazio p{color:#b8c8a8}.jg div{display:grid;gap:7px}.jg button{padding:8px 10px}.jg small{color:#ffb14a}#jgAv:empty{display:none}#jgAv{color:#ffb14a}
+body.estreito #jgL,body.estreito #ajT{grid-template-columns:1fr}
+/* no controle o item escolhido precisa saltar aos olhos, e a seta do mouse some */
+body.pad{cursor:none}body.pad button,body.pad input{cursor:none}body.pad :is(button,input):focus,.foco :is(button,input):focus{outline:4px solid #fff;outline-offset:2px;box-shadow:0 0 0 8px #54e0a066}body.pad .mn nav button:focus{background:rgba(20,74,56,.88);border-color:var(--vd);padding-left:32px}
+body.pad .sl u,body.pad #dons .dn u{font-size:9.5px;font-weight:700;left:3px;white-space:nowrap;letter-spacing:-.02em;z-index:2;color:#fff}#padMira{position:fixed;z-index:9;width:30px;height:30px;margin:-15px 0 0 -15px;border:3px solid #fff;border-radius:50%;box-shadow:0 0 0 2px #0008;pointer-events:none}
+#padAj{white-space:nowrap;position:fixed;left:50%;bottom:92px;transform:translateX(-50%);display:flex;gap:16px;background:rgba(8,22,14,.88);border-radius:10px;padding:6px 16px;font-size:14px;pointer-events:none;z-index:2}
+/* textos maiores */
+body.txt .tela:not(.painel) .cx{max-height:calc(var(--vh)*94/var(--txt));overflow:auto}body.txt #pausa .teclas{display:none}
+body.txt .cx,body.txt #tuto,body.txt #evento,body.txt #topo,body.txt #msgs,body.txt .film .lg,body.txt #barras{zoom:var(--txt)}body.txt .painel .cx{max-height:calc(var(--vh)*94/var(--txt))}
+body.baixo #conqA{top:12px;right:50%;transform:translate(50%,-160%)}body.baixo #conqA.on{transform:translate(50%,0)}
+body.baixo .mn nav{max-height:calc(var(--vh)*56);overflow:auto}
+body.pad #dons .dn u{left:0}
