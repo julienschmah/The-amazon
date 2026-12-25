@@ -43,6 +43,7 @@ Sua mãe, a pesquisadora Luara, sumiu procurando Ratanabá. Colha, cace, fabriqu
 - **Poderes dos chefes**: os 47 chefes dos três mapas deixam, cada um, um item e um poder só dele. São três por vez (Y, U, N ou botões redondos; L troca), e cada mapa tem os seus.
 - Cinco magias: Bola de fogo, Cipó vivo, Canto das águas, Vaga-lumes e Raio de Tupã.
 - 34 conquistas dentro do jogo, três jogos salvos separados e três dificuldades (História, Aventura e Lenda).
+- **Arenas de cinema**: cada chefe dos três mapas tem o seu clima, com círculo de luz no chão, partículas, raios, calor e sombras gigantes. A entrada, a troca de fase e a derrota têm câmera própria e câmera lenta. Em aparelho fraco o jogo diminui os efeitos sozinho, e a opção "Efeitos dos chefes" deixa tudo leve.
 - Ajustes de volume, tamanho dos textos, clarões, tremor da câmera, nitidez, vibração e teclas.
 - Cenas ilustradas e um diário com oito páginas para achar.
 
