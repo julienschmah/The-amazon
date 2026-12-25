@@ -39,7 +39,10 @@ Sua mãe, a pesquisadora Luara, sumiu procurando Ratanabá. Colha, cace, fabriqu
 - 27 chefes, cada um com ataques próprios. Além dos guardiões: Anaconda, Boto, Cuca, Jacaré-açu Ancião e o Comandante Zyr.
 - Ratanabá por dentro: cinco bairros, praças de mosaico, pontes, fontes que curam, moradores feitos de luz, quatro braseiros e um cofre com a Máscara do Sol.
 - Os três chefes da cidade lutam cada um do seu jeito. O Barão usa gancho, trilhos, dinamite e broca por baixo da terra. Itaguaçu ergue pilares, solta a própria mão e rola feito bola. Aratá queima partes do mosaico, cega quem não se esconde na sombra e cria sóis falsos.
-- Níveis até o 30 e três árvores com 18 habilidades: Força, Mata e Encantaria.
+- **Uma árvore por mapa**: Sumaúma na Amazônia (24 habilidades), Árvore de Ished no Egito (25) e Oliveira de Atena na Grécia (25), cada uma com três galhos próprios.
+- **Troféus que evoluem**: na aba Chefões, as essências melhoram em três graus o poder e o item de cada chefe vencido. No grau 3 eles despertam um efeito novo.
+- **28 criaturas novas**, com jeito próprio de lutar: jaguatirica, morcego-vampiro, besouro-titã, surucucu, grileiro, fogo-fátuo e mutum na mata; hienas, leoas, abutres, ushabtis, hipopótamos, ladrões de tumbas e outros no Egito; sátiros, grifos, sereias, empusas, autômatos de bronze e outros na Grécia. Líderes de bando deixam essência.
+- **Lugares vivos**: bandos que levantam voo quando você chega, peixes que saltam, vaga-lumes, luz que passa pela copa, areia que corre no vento, entardecer próprio e sons de cada mapa.
 - **Poderes dos chefes**: os 47 chefes dos três mapas deixam, cada um, um item e um poder só dele. São três por vez (Y, U, N ou botões redondos; L troca), e cada mapa tem os seus.
 - Cinco magias: Bola de fogo, Cipó vivo, Canto das águas, Vaga-lumes e Raio de Tupã.
 - 34 conquistas dentro do jogo, três jogos salvos separados e três dificuldades (História, Aventura e Lenda).

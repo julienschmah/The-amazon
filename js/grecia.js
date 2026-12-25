@@ -94,11 +94,10 @@ const Grecia = {
   tick(dt) {
     const p = G.p, P = World.places, b = G.boss; G.rainT = 60; G.raining = false; G.rain = 0; ChamaG.tick(dt, p, P, b); VidaG.tick(dt, p);
     FERAG.forEach(([k, , nome], i) => { if (this.livreM(i) || b || hyp(p.x - P[k].x, p.y - P[k].y) > 1000 || G.ents.some(e => e.fera === i)) return; mk(k, P[k].x, P[k].y - 40, { fera: i, camp: 'gr' + i }); if (this.av['m' + i] !== 1) { this.av['m' + i] = 1; UI.msg(nome + '. Alguma coisa enorme respira aqui perto.', '#ffcf8a'); Som.play('roar'); } });
-    if ((this.sp = (this.sp || 2) - dt) > 0 || b) return; this.sp = 1.5; if (G.ents.filter(e => !e.minion && !e.camp).length >= 12) return; const nt = nightAmt();
+    if ((this.sp = (this.sp || 2) - dt) > 0 || b) return; this.sp = .85; if (G.ents.filter(e => !e.minion && !e.camp).length >= Feras3.teto() + 1) return; const nt = nightAmt();
     for (let i = 0; i < 10; i++) {
       const a = rnd(0, TAU), r = rnd(760, 1000), x = p.x + Math.cos(a) * r, y = p.y + Math.sin(a) * r; if (x < 260 || y < 260 || x > WS - 260 || y > WS - 260) continue; const w = World.waterAt(x, y), tx = x / T, ty = y / T; if (this.pedra(x, y) > -1.2 || World.near(x, y, 'vila', 14) || World.near(x, y, 'porto', 11) || Object.keys(GLUG).some(k => World.near(x, y, k, 12.5)) || FERAG.some(f => World.near(x, y, f[0], 11))) continue;
-      if (w > 1) { mk('tainha', x, y); break; } if (w > -.4) continue; const q = Math.random(), ci = this.cinza(tx, ty) > .3, ar = World.near(x, y, 'ares', 36), al = ty < 120, bo = this.bosque(tx, ty) > .5;
-      const [t, n] = ci ? q < .6 ? ['espectrog', 2] : ['cobrag', 2] : ar ? q < .75 ? ['espartog2', 3] : ['lobog', 2] : nt > .5 ? q < .4 ? ['lobog', 3] : q < .7 ? ['espartog2', 2] : ['harpiag', 2] : al ? q < .35 ? ['harpiag', 2] : q < .65 ? ['cabrag', 3] : q < .85 ? ['lobog', 2] : ['centaurog', 1] : bo ? q < .3 ? ['javalig', 1] : q < .5 ? ['lobog', 2] : q < .65 ? ['centaurog', 1] : q < .85 ? ['cervog', 2] : ['lebreg', 2] : q < .3 ? ['ovelhag', 4] : q < .5 ? ['cabrag', 3] : q < .7 ? ['lebreg', 2] : q < .85 ? ['cobrag', 1] : ['javalig', 1]; for (let j = 0; j < n; j++) mk(t, x + rnd(-70, 70) * (n > 1), y + rnd(-60, 60) * (n > 1)); break;
+      if (w > -.4 && w <= 1) continue; const [t, n] = Feras3.grecia(w, this.cinza(tx, ty) > .3, World.near(x, y, 'ares', 36), nt, ty < 120, this.bosque(tx, ty) > .5); for (let j = 0; j < n; j++) mk(t, x + rnd(-70, 70) * (n > 1), y + rnd(-60, 60) * (n > 1)); break;
     }
   },
   vence(e) { // uma das cinco feras caiu

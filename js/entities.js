@@ -110,8 +110,8 @@ function spawnTick(dt) {
   if (World.map === 'rata') return rataTick(dt); if (Tuto.on()) return;
   const p = G.p, P = World.places, nt = nightAmt();
   if ((G.spT = (G.spT || 0) - dt) < 0) {
-    G.spT = .8; const amb = G.ents.filter(e => !e.boss && !e.camp && !e.minion && !e.cr).length;
-    if (amb < (Gfx.hq ? 20 : 14) && !G.boss) {
+    G.spT = .6; const amb = G.ents.filter(e => !e.boss && !e.camp && !e.minion && !e.cr).length;
+    if (amb < (Gfx.hq ? 30 : 19) && !G.boss) {
       const a = rnd(0, TAU), r = rnd(760, 1050), x = p.x + Math.cos(a) * r, y = p.y + Math.sin(a) * r;
       if (x > 200 && y > 200 && x < WS - 200 && y < WS - 200 && !World.near(x, y, 'casa', 9) && !World.near(x, y, 'vila', 15) && !Base.perto(x, y, 8 * T)) {
         let [t, n] = Bichos.sorteia(x, y, nt); if (t === 'onca' && G.day === 1 && nt < .5) t = 'capivara'; for (let i = 0; i < n; i++) mk(t, x + rnd(-60, 60) * (n > 1), y + rnd(-50, 50) * (n > 1));

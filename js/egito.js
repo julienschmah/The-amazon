@@ -99,11 +99,10 @@ const Egito = {
     if (!has('cleopatra') && (this.al -= dt) < 0) { this.al = rnd(3, 6); OBRAS.forEach(([k, , , n], i) => { if (!this.livre(i) && World.near(p.x, p.y, k, 18)) { if (this.ob !== i) { this.ob = i; UI.msg(n + ': os capatazes forçam o povo a trabalhar. Derrube todos eles!', '#ffcf8a'); } if (Math.random() < .5) Som.play('chicote'); } }); }
     OBRAS.forEach(([k, dx, dy], i) => { if (this.livre(i) || hyp(p.x - P[k].x, p.y - P[k].y - dy * 24) > 1100 || G.ents.some(e => e.camp === '@' + i) || b) return; for (let j = 0; j < (i ? 4 : 5); j++) mk('capataz', P[k].x + dx * T + rnd(-280, 280), P[k].y + dy * T * .6 + rnd(-40, 110), { camp: '@' + i, v: j }); });
     Chamado.tick(dt, p, P, b);
-    if ((this.sp = (this.sp || 2) - dt) > 0 || b) return; this.sp = 1.6; if (G.ents.filter(e => !e.minion && !e.camp).length >= 11) return; const nt = nightAmt();
+    if ((this.sp = (this.sp || 2) - dt) > 0 || b) return; this.sp = .9; if (G.ents.filter(e => !e.minion && !e.camp).length >= Feras3.teto()) return; const nt = nightAmt();
     for (let i = 0; i < 10; i++) {
       const a = rnd(0, TAU), r = rnd(760, 1000), x = p.x + Math.cos(a) * r, y = p.y + Math.sin(a) * r; if (x < 260 || y < 260 || x > WS - 260 || y > WS - 260) continue; const w = World.waterAt(x, y); if (this.pedra(x, y) > -1.2 || World.near(x, y, 'vila', 13) || World.near(x, y, 'cais', 11) || Object.keys(EP).some(k => World.near(x, y, k, 12.5))) continue;
-      if (w > 1) { mk(Math.random() < .45 ? 'crocnilo' : 'percan', x, y); break; } if (w > -.4) continue; const q = Math.random(), nec = World.near(x, y, 'anubis', 50) || World.near(x, y, 'completa', 26), fe = this.fertil(x / T, y / T, w) > .4;
-      const [t, n] = fe ? q < .4 ? ['gazela', 3] : q < .75 ? ['ibis', 3] : ['naja', 1] : nec || nt > .5 ? q < .5 ? ['mumia', 2] : q < .8 ? ['chacal', 2] : ['escaravelho', 4] : q < .3 ? ['escorpiao', 1] : q < .55 ? ['escaravelho', 4] : q < .75 ? ['chacal', 2] : q < .88 ? ['gazela', 3] : ['naja', 1]; for (let j = 0; j < n; j++) mk(t, x + rnd(-60, 60) * (n > 1), y + rnd(-50, 50) * (n > 1)); break;
+      if (w > -.4 && w <= 1) continue; const nec = World.near(x, y, 'anubis', 50) || World.near(x, y, 'completa', 26), fe = this.fertil(x / T, y / T, w) > .4, [t, n] = Feras3.egito(fe, nec, nt, w); for (let j = 0; j < n; j++) mk(t, x + rnd(-60, 60) * (n > 1), y + rnd(-50, 50) * (n > 1)); break;
     }
   },
   livre: i => i < 0 || !!(G.opened && G.opened['eg_l' + i]) || has('cleopatra'),
