@@ -1,6 +1,6 @@
 'use strict';
 // Heka: as cinco magias do Egito, com efeito próprio. Os botões são os mesmos, a magia é outra
-Object.assign(HABE.e1, { n: 'Olho de Rá', ic: 'olhora', d: r => `Magia: um raio de sol em linha reta que atravessa todos os inimigos e causa ${26 + r * 10} de dano. Gasta 14 de encanto.` });
+Object.assign(HABE.e1, { n: 'Raio de sol', ic: 'olhora', d: r => `Magia: um raio de sol em linha reta que atravessa todos os inimigos e causa ${26 + r * 10} de dano. Gasta 14 de encanto.` });
 Object.assign(HABE.e2, { n: 'Boca de areia', ic: 'bocareia', d: r => `Magia: um redemoinho de areia puxa os inimigos para o meio por ${(2.4 + r * .5).toFixed(1).replace('.', ',')} s. Gasta 22.` });
 Object.assign(HABE.e3, { n: 'Sopro do ankh', ic: 'soproank', d: r => `Magia: um ankh de luz fica 6 s no chão. Dentro do círculo você recupera ${30 + r * 14} de vida e nenhum tiro entra. Gasta 30.` });
 Object.assign(HABE.e4, { n: 'Escaravelhos de ouro', ic: 'escaouro', d: r => `Magia: ${4 + r} escaravelhos giram em volta de você e mergulham em quem chegar perto. Gasta 24.` });

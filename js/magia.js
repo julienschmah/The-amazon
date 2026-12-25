@@ -13,15 +13,15 @@ const SKILLS = [
   { id: 'm3', tr: 1, c: 0, l: 2, max: 2, n: 'Mãos de artesão', ic: 'flecha', req: ['m2'], d: r => `Fabricar munição rende ${r * 50}% a mais.` },
   { id: 'm5', tr: 1, c: 2, l: 2, max: 1, n: 'Passo da onça', ic: 'garra', req: ['m4'], d: () => 'Desviar através dos inimigos causa dano neles.' },
   { id: 'm6', tr: 1, c: 1, l: 3, max: 1, n: 'Segunda chance', ic: 'muiraquita', req: ['m3', 'm5'], d: () => 'Uma vez por dia, o muiraquitã salva você da morte com 40% da vida.' },
-  { id: 'e1', tr: 2, c: 1, l: 0, max: 3, n: 'Chama do Boitatá', ic: 'chama', sp: 'chama', d: r => `Magia: bola de fogo que explode e causa ${26 + r * 10} de dano. Gasta 14 de encanto.` },
+  { id: 'e1', tr: 2, c: 1, l: 0, max: 3, n: 'Bola de fogo', ic: 'chama', sp: 'chama', d: r => `Magia: bola de fogo que explode e causa ${26 + r * 10} de dano. Gasta 14 de encanto.` },
   { id: 'e2', tr: 2, c: 0, l: 1, max: 3, n: 'Cipó vivo', ic: 'raiz', sp: 'raiz', req: ['e1'], d: r => `Magia: raízes prendem os inimigos por ${(2 + r * .5).toFixed(1).replace('.', ',')} s. Chefes ficam lentos. Gasta 22.` },
-  { id: 'e3', tr: 2, c: 2, l: 1, max: 3, n: 'Canto da Iara', ic: 'canto', sp: 'canto', req: ['e1'], d: r => `Magia: cura ${25 + r * 12} de vida, empurra inimigos e apaga tiros. Gasta 30.` },
+  { id: 'e3', tr: 2, c: 2, l: 1, max: 3, n: 'Canto das águas', ic: 'canto', sp: 'canto', req: ['e1'], d: r => `Magia: cura ${25 + r * 12} de vida, empurra inimigos e apaga tiros. Gasta 30.` },
   { id: 'e4', tr: 2, c: 0, l: 2, max: 3, n: 'Vaga-lumes', ic: 'luzes', sp: 'luzes', req: ['e2'], d: r => `Magia: ${4 + r * 2} luzes perseguem os inimigos. Gasta 24.` },
   { id: 'e5', tr: 2, c: 2, l: 2, max: 3, n: 'Poço de encanto', ic: 'cristal', req: ['e3'], d: r => `+${r * 20} de encanto máximo e recarga ${r * 25}% mais rápida.` },
   { id: 'e6', tr: 2, c: 1, l: 3, max: 3, n: 'Raio de Tupã', ic: 'raio', sp: 'raio', req: ['e4', 'e5'], d: r => `Magia: ${3 + r * 2} raios caem perto da mira, com ${30 + r * 8} de dano cada. Gasta 40.` }
 ];
 const TREES = [['Força', 'O caminho da onça', '#ff8a5a'], ['Mata', 'O caminho do caçador', '#8fd860'], ['Encantaria', 'O caminho dos encantados', '#a58bff']];
-const SPELLS = { chama: { sk: 'e1', k: 'Z', cost: 14, cd: .55, n: 'Chama do Boitatá' }, raiz: { sk: 'e2', k: 'X', cost: 22, cd: 5, n: 'Cipó vivo' }, canto: { sk: 'e3', k: 'V', cost: 30, cd: 9, n: 'Canto da Iara' }, luzes: { sk: 'e4', k: 'B', cost: 24, cd: 4, n: 'Vaga-lumes' }, raio: { sk: 'e6', k: 'G', cost: 40, cd: 7, n: 'Raio de Tupã' } };
+const SPELLS = { chama: { sk: 'e1', k: 'Z', cost: 14, cd: .55, n: 'Bola de fogo' }, raiz: { sk: 'e2', k: 'X', cost: 22, cd: 5, n: 'Cipó vivo' }, canto: { sk: 'e3', k: 'V', cost: 30, cd: 9, n: 'Canto das águas' }, luzes: { sk: 'e4', k: 'B', cost: 24, cd: 4, n: 'Vaga-lumes' }, raio: { sk: 'e6', k: 'G', cost: 40, cd: 7, n: 'Raio de Tupã' } };
 const MAXLVL = 30, sk = id => (G.p && G.p.sk && G.p.sk[id]) || 0, need = l => 50 + 30 * l;
 function calcStats() { const p = G.p; p.maxhp = 100 + 4 * Math.max(0, p.lvl - 1) + (poder('mapinguari') ? 50 : 0) + 15 * sk('f2'); p.maxmana = 50 + 2 * Math.max(0, p.lvl - 1) + 20 * sk('e5'); p.hp = Math.min(p.hp, p.maxhp); p.mana = Math.min(p.mana, p.maxmana); }
 function gainXP(n, quiet) {

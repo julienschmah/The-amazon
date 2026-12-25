@@ -23,7 +23,7 @@ Sua mãe, a pesquisadora Luara, sumiu procurando Ratanabá. Colha, cace, fabriqu
 - 12 encontros pelo caminho: redemoinho de Saci, Mãe-do-ouro, estouro de manada, correição de formigas, bichos feridos, corrida de vaga-lumes e outros.
 - **O Outro Lado**: um segundo mundo por baixo de cada mapa. Na Amazônia é o Encante, no Egito é o Duat, na Grécia são os campos de Asfódelo. Lá ficam 22 lembranças animadas, 116 tesouros de luz, sombras que caçam você e um bicho de luz que mostra o caminho.
 - **A Grande Pirâmide por dentro**: liberte a obra, entre pela porta e procure três penas de Maat. Os enigmas só se resolvem olhando pelo Duat. Na câmara do rei espera Ammit, a Devoradora.
-- **Heka**: no Egito as cinco magias são outras (Olho de Rá, Boca de areia, Sopro do ankh, Escaravelhos de ouro e Obeliscos do céu).
+- **Heka**: no Egito as cinco magias são outras (Raio de sol, Boca de areia, Sopro do ankh, Escaravelhos de ouro e Obeliscos do céu).
 - **Cada lenda tem a sua chegada**: o vapor fantasma da Boiúna, os olhos do Boitatá no escuro, o chapéu do Boto na água e mais nove.
 - Trilha sonora tocada na hora: muda com o lugar, o dia e a noite, e cada chefe tem a sua música, que cresce conforme ele perde vida.
 - 11 inimigos com ataques só deles, como Capelobo, Corpo-seco, visagens, gavião-real, tocandiras e caçadores de peles.
@@ -38,7 +38,8 @@ Sua mãe, a pesquisadora Luara, sumiu procurando Ratanabá. Colha, cace, fabriqu
 - Ratanabá por dentro: cinco bairros, praças de mosaico, pontes, fontes que curam, moradores feitos de luz, quatro braseiros e um cofre com a Máscara do Sol.
 - Os três chefes da cidade lutam cada um do seu jeito. O Barão usa gancho, trilhos, dinamite e broca por baixo da terra. Itaguaçu ergue pilares, solta a própria mão e rola feito bola. Aratá queima partes do mosaico, cega quem não se esconde na sombra e cria sóis falsos.
 - Níveis até o 30 e três árvores com 18 habilidades: Força, Mata e Encantaria.
-- Cinco magias: Chama do Boitatá, Cipó vivo, Canto da Iara, Vaga-lumes e Raio de Tupã.
+- **Poderes dos chefes**: os 47 chefes dos três mapas deixam, cada um, um item e um poder só dele. São três por vez (Y, U, N ou botões redondos; L troca), e cada mapa tem os seus.
+- Cinco magias: Bola de fogo, Cipó vivo, Canto das águas, Vaga-lumes e Raio de Tupã.
 - Cenas ilustradas e um diário com oito páginas para achar.
 
 Ratanabá é uma lenda moderna, sem comprovação científica. O jogo trata a cidade como lenda.
