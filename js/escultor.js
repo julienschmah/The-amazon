@@ -36,7 +36,7 @@ float mpT(vec3 p){float d=1e4;for(int i=0;i<N;i++){vec4 a=T(i,0);d=min(d,sd(p,i)
 // coordenadas na pele: ao longo do osso e em volta dele
 vec2 uvp(vec3 q,int i){vec4 t=T(i,2);float R0=t.x<.5||t.x>3.5?max(T(i,0).w,T(i,4).w):max(T(i,1).y,.5);return vec2(q.x,atan(q.y,q.z)*R0);}
 float pelo(vec3 q,int i,float f){vec2 u=uvp(q,i);float s=T(i,2).w;return vn(vec3(u.x*.42/(.4+f*.22)+vn(vec3(u*.35,s))*1.6,u.y*1.5,s))*.65+vn(vec3(u.x*.9,u.y*3.1,s+9.))*.35;}
-vec4 vor(vec2 p){vec2 n=floor(p),f=fract(p);float d=9.,d2=9.,id=0.;vec2 g0=vec2(0);for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){vec2 g=vec2(x,y);float a=h1(vec3(n+g,1.7)),b=h1(vec3(n+g,5.3));vec2 r=g+vec2(a,b)*.7+.15-f;float e=dot(r,r);if(e<d){d2=d;d=e;id=a;g0=r;}else d2=min(d2,e);}return vec4(sqrt(d),sqrt(d2)-sqrt(d),id,atan(g0.y,g0.x));}
+vec4 vor(vec2 p){vec2 n=floor(p),f=fract(p);float d=9.,d2=9.,id=0.;vec2 g0=vec2(0);for(int j=min(0,N);j<9;j++){vec2 g=vec2(j%3-1,j/3-1);float a=h1(vec3(n+g,1.7)),b=h1(vec3(n+g,5.3));vec2 r=g+vec2(a,b)*.7+.15-f;float e=dot(r,r);if(e<d){d2=d;d=e;id=a;g0=r;}else d2=min(d2,e);}return vec4(sqrt(d),sqrt(d2)-sqrt(d),id,atan(g0.y,g0.x));}
 // marca: x quanto da cor da marca, y altura do relevo, z variação de claro e escuro
 vec3 marca(int m,vec3 q,int i){
   vec4 m0=R(m,0),m1=R(m,1);int t=int(m0.w+.5);float e=m1.w;vec2 u=uvp(q,i);float s=T(i,2).w;
@@ -70,8 +70,10 @@ void main(){
   vec3 p=vec3(xy,z1+2.);float md=1e3,d=0.;bool hit=false;
   for(int s=0;s<72;s++){d=mp(p);int i=nr;if(d<4.){float f=R(int(T(i,2).y+.5),2).w;if(f>0.)d-=(pelo(lo(p,i),i,f)-.4)*f;}md=min(md,d);if(d<.045){hit=true;break;}p.z-=max(d*.8,.04);if(p.z<z0-3.)break;}
   if(!hit){float a=1.-smoothstep(SO-PX*.6,SO+PX*.6,md);o=vec4(.045,.03,.04,1.)*a*.94;return;}
-  vec2 E=vec2(1,-1)*max(.16,PX*.45);vec3 n=normalize(E.xyy*mpD(p+E.xyy)+E.yyx*mpD(p+E.yyx)+E.yxy*mpD(p+E.yxy)+E.xxx*mpD(p+E.xxx));
-  vec3 E2=vec3(1.1,-1.1,0);vec3 ng=normalize(E2.xyy*mp(p+E2.xyy)+E2.yyx*mp(p+E2.yyx)+E2.yxy*mp(p+E2.yxy)+E2.xxx*mp(p+E2.xxx));
+  vec2 E=vec2(1,-1)*max(.16,PX*.45);int Z=min(0,N);vec3 n=vec3(0),ng=vec3(0);
+  // laços que a placa não consegue desenrolar: o preparo do programa cai de um minuto para poucos segundos
+  for(int k=Z;k<4;k++){vec3 e=k==0?vec3(1,-1,-1):k==1?vec3(-1,-1,1):k==2?vec3(-1,1,-1):vec3(1);n+=e*mpD(p+e*E.x);}n=normalize(n);
+  for(int k=Z;k<4;k++){vec3 e=k==0?vec3(1,-1,-1):k==1?vec3(-1,-1,1):k==2?vec3(-1,1,-1):vec3(1);ng+=e*mp(p+e*1.1);}ng=normalize(ng);
   mp(p);int ni=nr;
   // mistura dos materiais vizinhos
   vec3 al=vec3(0);vec4 sf=vec4(0),m4=vec4(0);float w=0.,fu=0.;float dn=sd(p,ni);
@@ -81,8 +83,8 @@ void main(){
     al+=co*x;sf+=g*x;m4+=h*x;fu+=c.w*x;w+=x;}
   al/=w;sf/=w;m4/=w;fu/=w;
   vec3 L=normalize(vec3(-.46,.74,.52)),V=vec3(0,0,1),H=normalize(L+V);
-  float ao=1.,sca=1.;for(int k=1;k<5;k++){float h=float(k)*1.15;ao-=max(0.,h-mp(p+ng*h))*.17*sca;sca*=.72;}ao=clamp(ao,.18,1.);
-  float sh=1.;{float t=1.6;for(int k=0;k<14;k++){float h=mpT(p+ng*.9+L*t);sh=min(sh,.5+h*2.2/t*1.6);t+=clamp(h,1.,7.);if(sh<.02||t>70.)break;}sh=clamp(sh,0.,1.);sh=sh*sh*(3.-2.*sh);}
+  float ao=1.,sca=1.;for(int k=Z+1;k<5;k++){float h=float(k)*1.15;ao-=max(0.,h-mp(p+ng*h))*.17*sca;sca*=.72;}ao=clamp(ao,.18,1.);
+  float sh=1.;{float t=1.6;for(int k=Z;k<14;k++){float h=mpT(p+ng*.9+L*t);sh=min(sh,.5+h*2.2/t*1.6);t+=clamp(h,1.,7.);if(sh<.02||t>70.)break;}sh=clamp(sh,0.,1.);sh=sh*sh*(3.-2.*sh);}
   float nl=dot(n,L),wr=fu>0.?.28:.1,di=clamp((nl+wr)/(1.+wr),0.,1.)*mix(.22,1.,sh),sk=.5+.5*dot(n,UP),fr=pow(1.-clamp(dot(ng,V),0.,1.),3.);
   vec3 c=al*(vec3(1.,.93,.8)*di*1.75+vec3(.42,.55,.78)*sk*.55*ao+vec3(.5,.36,.2)*(1.-sk)*.34*ao);
   float sp=pow(max(dot(n,H),0.),sf.y)*sf.x*(sf.y*.06+.6);vec3 spc=mix(vec3(1.,.95,.86),al*2.6+.12,sf.w);c+=spc*sp*mix(.3,1.,sh)*mix(.75,2.,clamp(sf.w+step(1.4,sf.x),0.,1.));
@@ -96,11 +98,18 @@ void main(){
   inicia() {
     if (this.ok !== undefined) return this.ok; this.ok = false; try {
       const c = this.cv = document.createElement('canvas'); c.width = c.height = this.L; const gl = this.gl = c.getContext('webgl2', { alpha: true, antialias: false, depth: false, premultipliedAlpha: true, preserveDrawingBuffer: true }); if (!gl) return false;
-      const sh = (t, s) => { const q = gl.createShader(t); gl.shaderSource(q, s); gl.compileShader(q); if (!gl.getShaderParameter(q, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(q)); return q; }, p = this.p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, this.VS)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, this.FS)); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(p));
+      const sh = (t, s) => { const q = gl.createShader(t); gl.shaderSource(q, s); gl.compileShader(q); return q; }, p = this.p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, this.VS)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, this.FS)); gl.linkProgram(p); this.par = gl.getExtension('KHR_parallel_shader_compile'); this.ok = 'meio';
+      if (!this.par) this.pronto();
+    } catch (e) { console.warn('Escultor desligado: ' + e.message); this.ok = false; } return this.ok;
+  },
+  // a placa prepara o programa em segundo plano; aqui só se pergunta se já acabou, sem parar o jogo
+  pronto() {
+    if (this.ok !== 'meio') return this.ok; const gl = this.gl, p = this.p, c = this.cv; if (this.par && !gl.isContextLost() && !gl.getProgramParameter(p, this.par.COMPLETION_STATUS_KHR)) return false; try {
+      if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(p) || 'programa');
       gl.useProgram(p); const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); const l = gl.getAttribLocation(p, 'a'); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 2, gl.FLOAT, false, 0, 0);
       this.u = {}; for (const n of ['J', 'P', 'M', 'N', 'UP', 'PX', 'SO']) this.u[n] = gl.getUniformLocation(p, n); gl.uniform1i(this.u.P, 0); gl.uniform1i(this.u.M, 1);
       this.tx = [0, 1].map(i => { const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t); for (const [a, v] of [[gl.TEXTURE_MIN_FILTER, gl.NEAREST], [gl.TEXTURE_MAG_FILTER, gl.NEAREST], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, a, v); return t; }); this.buf = new Float32Array(5 * 4 * this.MAXP);
-      c.addEventListener('webglcontextlost', e => { e.preventDefault(); this.ok = false; }); c.addEventListener('webglcontextrestored', () => { this.ok = undefined; this.sujo = 1; });
+      if (!c.ouve) { c.ouve = 1; c.addEventListener('webglcontextlost', e => { e.preventDefault(); this.ok = false; }); c.addEventListener('webglcontextrestored', () => { this.ok = undefined; this.sujo = 1;  }); }
       this.ok = true;
     } catch (e) { console.warn('Escultor desligado: ' + e.message); this.ok = false; } return this.ok;
   },
