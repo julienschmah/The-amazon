@@ -107,3 +107,18 @@ SHOTD.runagelo = (g, s) => { ell(g, -9, 0, 20, 8, 'rgba(120,210,255,.3)'); g.rot
     fogueiran: art('fogueiran', .5, 28), leiton: art('leiton', .32, 22), bancadan: art('bancadan', .44, 30), forjan: art('forjan', .34, 34)
   });
   for (const k of ['clavan', 'machadon', 'facan', 'tochan', 'arcon', 'espadan', 'picaretan']) ICON[k] = mao(k, .58); for (const k of ['lancan', 'machadodin', 'cajadon', 'tyrfing']) ICON[k] = mao(k, .46); ICON.fundan = ICON.fundag; for (const k of ['gorrola', 'elmoferro']) ICON[k] = cab(k); }
+// as armaduras do Norte no corpo do herói (ombro em -40, cintura em -14)
+Object.assign(VESTE, {
+  tunicala(g) { pregas(g, '#34465e', '#8fa6c2'); lis(g, [-5, -41, 5, -41, 3, -30, -2, -30], '#e8e0cc'); for (const s of [-1, 1]) limb(g, s * 5, -41, s * .8, -29, 1.8, '#c8963a'); for (let i = 0; i < 9; i++) poly(g, [-12 + i * 3, -15, -10.5 + i * 3, -18, -9 + i * 3, -15], i % 2 ? '#c8963a' : '#b8402c'); limb(g, -13, -19, 13, -19, 2, '#4a2e1c'); ell(g, 1, -19, 1.8, 1.7, '#e2b03c'); },
+  mantolobo(g, R) { peloH(g, R, ['#3a383f', '#8e8c94', '#5e5c66'], 150); for (const s of [-1, 1]) for (let i = 0; i < 6; i++) limb(g, s * (12 - i * 1.7), -41 + i * 1.6, s * (13 - i * 1.7), -36 + i * 1.8, 2, i % 2 ? '#c4c2c8' : '#7a7882'); limb(g, -13, -19, 13, -19, 2.4, '#4a2e1c'); ell(g, 0, -33, 2.4, 2.2, '#aab4c0'); ell(g, 0, -33, 1, 1, '#3a4252'); },
+  cotademalha(g) { for (let r = 0; r < 10; r++) for (let i = 0; i < 11; i++) { const x = -14 + i * 2.9 + r % 2 * 1.4, y = -40 + r * 2.7; g.strokeStyle = r % 2 ? '#d8e0ea' : '#7e8898'; g.lineWidth = .8; g.beginPath(); g.arc(x, y, 1.5, 0, 6.3); g.stroke(); } limb(g, -13, -19, 13, -19, 2.6, '#5a3820'); ell(g, 1, -19, 2, 1.9, '#c8ccd4'); curve(g, [-7, -41, 0, -36, 7, -41], 2, '#5a3820'); },
+  couracaurso(g, R) { for (let r = 0; r < 5; r++) for (let i = 0; i < 7; i++) { const x = -13 + i * 4.2, y = -36 + r * 4.6; poly(g, [x, y, x + 3.8, y, x + 3.8, y + 5, x, y + 5], '#33435e'); poly(g, [x + .4, y, x + 3.2, y, x + 3.2, y + 4.2, x + .4, y + 4.2], (i + r) % 2 ? '#9fb6d4' : '#7f98ba'); ell(g, x + 1.8, y + .9, .5, .5, '#e8f0fa'); } for (let i = 0; i < 46; i++) { const x = -13 + R() * 26, y = -42 + R() * 6; limb(g, x, y, x + (R() - .5) * 2, y + 3.4, 1, ['#fff', '#cfd6de', '#e8ecf0'][i % 3]); } limb(g, -13, -17, 13, -17, 2.2, '#4a2e1c'); },
+  couracajorm(g) { escamado(g, '#0c3c3c', '#36a090', '#c8fff0', 5.2); for (let i = 0; i < 5; i++) limb(g, -3.4, -36 + i * 4.8, 3.8, -36 + i * 4.8, 3, '#b8c890'); for (const s of [-1, 1]) poly(g, [s * 8, -42, s * 15, -46, s * 12, -36], '#e0d0a0'); ell(g, 0, -38, 2.2, 2.2, '#ffe14d'); limb(g, 0, -39.6, 0, -36.4, 1, '#14100e'); }
+});
+// sons que faltavam
+{ const falta = (k, f) => { if (!Som.ex[k]) Som.ex[k] = f; };
+  falta('quake', () => { Som.noise(140, 1.3, .7); Som.tone(52, 24, 1.2, .5); Som.tone(70, 30, .7, .3, 'triangle', .2); });
+  falta('corvo', () => [0, .24, .5].forEach(a => { Som.tone(620, 430, .15, .1, 'sawtooth', a); Som.noise(1700, .13, .1, 'bandpass', a); }));
+  falta('growl', () => { Som.tone(92, 62, .6, .24, 'sawtooth'); Som.noise(260, .6, .24); });
+  falta('ghost', () => { Som.tone(330, 520, .8, .08); Som.tone(334, 260, 1.1, .08, 'sine', .25); Som.noise(900, .9, .06, 'bandpass'); });
+  falta('boom', () => { Som.noise(320, .7, .8); Som.tone(95, 26, .6, .6); }); }
