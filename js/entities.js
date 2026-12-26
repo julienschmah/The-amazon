@@ -99,11 +99,12 @@ const TALL = { mapinguari: 118, boiuna: 80, mula: 70, saci: 52, curupira: 56, ia
 function updEnts(dt) {
   const p = G.p;
   for (const e of G.ents) {
-    if (e.dead) continue; const dx = p.x - e.x, dy = p.y - e.y, d = hyp(dx, dy), a = Math.atan2(dy, dx); e.tall = TALL[e.type] || 22; e.flash -= dt; e.angry -= dt;
+    if (e.dead) continue; if (Rede.on) { if (e.nr && !Rede.puxa(e, dt)) continue; Rede.cx = e.nr ? 'sombra' : e.boss ? 'chefe' : 'mob'; } const dx = p.x - e.x, dy = p.y - e.y, d = hyp(dx, dy), a = Math.atan2(dy, dx); e.tall = TALL[e.type] || 22; e.flash -= dt; e.angry -= dt;
     if (e.pois > 0) { e.pois -= dt; e.dk = (e.dk || 0) - dt; if (e.dk < 0) { e.dk = 1; hitEnt(e, 7, 0, { dot: 1 }); part(e.x, e.y, 3, '#7ee04a'); } } if (e.burn > 0) { e.burn -= dt; if (Math.random() < .3) part(e.x, e.y, 1, '#ff8a2a', { g: -60, glow: 1 }); e.bk = (e.bk || 0) - dt; if (e.bk < 0) { e.bk = .6; hitEnt(e, 4, 0, { dot: 1 }); } } if (e.dead) continue;
-    if (e.root > 0) { e.root -= dt; if (!e.boss) { step(e, 0, 0, dt); continue; } } if (e.boss) { BOSS[e.type](e, e.root > 0 ? dt * .55 : dt, d, a); const L = World.places[e.type], ld = hyp(e.x - L.x, e.y - L.y); if (ld > 15 * T) { e.x = L.x + (e.x - L.x) / ld * 15 * T; e.y = L.y + (e.y - L.y) / ld * 15 * T; } if (hyp(p.x - L.x, p.y - L.y) > 27 * T) { e.dead = true; G.boss = null; G.zones = []; UI.msg(e.def.n + ' voltou para o seu lugar.', '#cfd8ff'); } }
+    if (e.root > 0) { e.root -= dt; if (!e.boss) { step(e, 0, 0, dt); continue; } } if (e.nr) { Rede.ia(e, dt, d, a); continue; } if (e.boss) { BOSS[e.type](e, e.root > 0 ? dt * .55 : dt, d, a); const L = World.places[e.type], ld = hyp(e.x - L.x, e.y - L.y); if (ld > 15 * T) { e.x = L.x + (e.x - L.x) / ld * 15 * T; e.y = L.y + (e.y - L.y) / ld * 15 * T; } if (hyp(p.x - L.x, p.y - L.y) > 27 * T) { e.dead = true; G.boss = null; G.zones = []; UI.msg(e.def.n + ' voltou para o seu lugar.', '#cfd8ff'); } }
     else if (e.cr) { Criacao.ai(e, dt, d, a); } else { const f = ['onca', 'oncapreta', 'aranha', 'queixada', 'sucuri', 'jacare'].includes(e.type) && !e.minion && scared(e); if (f && e.st !== 'leap') { e.angry = 0; go(e, Math.atan2(e.y - f.y, e.x - f.x), e.def.spd, dt); } else AI[e.def.ai](e, dt, d, a); if (e.segs) chain(e.segs, e.x, e.y, 11); if (d > 1700 && !e.camp) e.dead = true; }
   }
+  Rede.cx = '';
   G.ents = G.ents.filter(e => !e.dead);
 }
 function spawnTick(dt) {

@@ -21,9 +21,13 @@ function hurt(dmg, sx, sy, ex = {}) {
 }
 function die() { const p = G.p; if (sk('m6') && G.revDay !== G.day) { G.revDay = G.day; p.hp = p.maxhp * .4; p.inv_t = 2; p.poison = 0; Som.play('nivel'); part(p.x, p.y, 50, ['#6af0b4', '#fff'], { spd: 220, up: 220, life: 1.2, glow: 1 }); UI.msg(naGrecia() ? 'A ambrosia salvou você!' : noNilo() ? 'O ankh salvou você!' : 'O muiraquitã salvou você!', '#6af0b4'); return; } p.hp = 0; G.mode = 'dead'; G.stats.deaths++; Som.play('dead'); UI.dead(); }
 function hitEnt(e, dmg, a, ex = {}) {
+  if (e.nr && e.nab && !e.dead) return Rede.golpe(e, dmg, a, ex); // bicho de outro aparelho que apara golpes: quem decide é o dono
   if (e.aoBater && !e.dead) return e.aoBater(dmg, a, ex);
   if (e.dead || e.immune) { if (e.immune && !ex.dot) text(e.x, e.y - (e.tall || 30) - 20, e.imsg || 'Longe demais!', '#cfd8ff'); return; }
   if (poder('mula') && !ex.dot) dmg *= 1.3; if (e.weak) dmg *= e.weak; dmg *= rnd(.9, 1.1);
+  e.nr ? Rede.golpe(e, dmg, a, ex) : feriu(e, dmg, a, ex);
+}
+function feriu(e, dmg, a, ex) { // o golpe já calculado chega no bicho
   e.hp -= dmg; e.flash = .1; e.angry = 14; text(e.x, e.y - (e.tall || 26) - 14, Math.max(1, Math.round(dmg)), ex.dot ? '#ffb14a' : e.weak > 1 ? '#ffe14d' : '#fff');
   if (!ex.dot) { Som.play('hit'); part(e.x, e.y, 5, e.boss ? ['#ffe28a', '#fff', '#ff9d4d'] : '#a8252f', { size: 4, z: 24 }); const k = e.boss ? 0 : (ex.kb || 130); e.kx = Math.cos(a) * k; e.ky = Math.sin(a) * k; if (e.herd) for (const o of G.ents) if (o.type === e.type && hyp(o.x - e.x, o.y - e.y) < 420) o.angry = 14; }
   if (ex.poison) { e.pois = Math.max(e.pois || 0, ex.poison); } if (ex.fire || poder('boitata') && !ex.dot) e.burn = Math.max(e.burn || 0, ex.fire || 2.5);

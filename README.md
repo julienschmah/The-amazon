@@ -53,6 +53,20 @@ Sua mãe, a pesquisadora Luara, sumiu procurando Ratanabá. Colha, cace, fabriqu
 
 Ratanabá é uma lenda moderna, sem comprovação científica. O jogo trata a cidade como lenda.
 
+## Jogar com amigos
+
+Até 4 jogadores no mesmo mundo, cada um no seu aparelho (computador ou celular).
+
+1. Quem chama abre o próprio jogo, entra na pausa e toca em **Jogar com amigos**, **Criar partida** e **Enviar convite**.
+2. O amigo abre o convite, ou toca em **Jogar com amigos** no menu e escreve o código de 6 letras.
+
+- Mobs, chefes, construções, baús, árvores derrubadas e horário são os mesmos para todos. Cada um tem a sua mochila, e a vitória, a experiência e o item do chefe valem para todos que estão perto.
+- Chefe fica mais resistente com mais gente por perto. Quem cai pode ser levantado por um amigo.
+- O amigo entra com a mesma força de quem chamou, e o jogo salvo dele não muda. Se voltar à mesma partida, continua com o herói que tinha.
+- Com amigos o jogo não pausa: a mochila aberta não para o mundo.
+- Os aparelhos se ligam direto um no outro (WebRTC). Para se acharem, usam quadros de recado públicos (MQTT), com tudo cifrado pelo código da partida. Algumas redes muito fechadas não deixam ligar; nesse caso, tentar no Wi-Fi.
+- Código: `js/fio.js` (ligação), `js/rede.js` (partida) e `css/rede.css`.
+
 ## Controles
 
 | Tecla | Ação |
