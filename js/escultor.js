@@ -2,7 +2,7 @@
 // Escultor em volume: cada bicho é um corpo de verdade em três dimensões (ossos, músculos, pelo, escama, pena, metal).
 // A placa de vídeo calcula cada quadro uma vez, com luz, sombra e contorno; o jogo guarda a imagem pronta e só desenha.
 const Vol = {
-  gl: null, ok: undefined, MAXP: 380, L: 640, mats: [], matId: {}, feitos: 0,
+  gl: null, ok: undefined, MAXP: 460, L: 640, mats: [], matId: {}, feitos: 0,
   // ---------- materiais ----------
   // c: cor de cima, b: barriga, q: cor da marca, p: tipo de marca, e: tamanho da marca, pelo: comprimento, br: brilho, li: liso, em: luz própria, met: metal, al: relevo, tr: transparência
   mat(o) {
