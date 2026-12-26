@@ -63,7 +63,7 @@ const Rede = {
       Fio.todos({ t: 'ola', nome: this.nome(), ent: this.ent, jg: true }); setTimeout(() => UI.msg('Você entrou na partida de ' + a.nome + '!', '#8dffa8'), 700);
     });
   },
-  tempo: m => m === 'egito' || m === 'tumba' ? 'egito' : m === 'grecia' ? 'grecia' : 'mata',
+  tempo: m => m === 'egito' || m === 'tumba' ? 'egito' : m === 'grecia' ? 'grecia' : m === 'norte' ? 'norte' : 'mata',
   // ---------- heróis dos amigos ----------
   novoA(id) { const a = Object.assign(newPlayer.call ? { r: 13, hp: 100, maxhp: 100, inv: {}, w: 'punhos', cd: 0, aim: 0, walk: 0, inv_t: 0, dash: 0, swing: 0, conf: 0, flash: 0, lvl: 1, sk: {}, f: 1, x: 0, y: 0 } : {}, { id, nome: 'Amigo', m: '', md: '', cor: 0, jg: false, ent: 0, n: -1, visto: 0, av: 1 }); const U = [...this.A.values()].map(b => b.cor); a.cor = this.CORES.findIndex((c, i) => i && !U.includes(i)); if (a.cor < 1) a.cor = 1; return a; },
   r_p(a, o) { // retrato do herói, 15 vezes por segundo, por um canal que pode perder pacote
@@ -209,7 +209,7 @@ const Rede = {
   fechaTela() { if (G.mode === 'title') { if (this.on && !this.jg) this.sai(); this.aviso = ''; UI.show('titulo'); } else UI.show(''); },
   pinta() {
     const S = $('#amigos'); if (!S || S.hidden) return; const tit = G.mode === 'title', q = s => S.querySelector(s); q('#amA').textContent = this.aviso; q('#amFora').hidden = !tit || this.on; q('#amSala').hidden = !(this.on && this.jg); q('#amCria').hidden = tit || this.on; q('#amCancela').hidden = !(this.on && !this.jg); q('#amTemJogo').hidden = !loadSave(); q('#amSemJogo').hidden = !!loadSave(); q('#amVolta').textContent = tit ? 'Voltar' : 'Voltar ao jogo';
-    if (this.on && this.jg) { q('#amCod').textContent = this.cod; const L = q('#amL'); L.textContent = ''; const li = (n, c, x) => { const d = document.createElement('div'), b = document.createElement('b'), i = document.createElement('i'); d.style.borderColor = c; b.textContent = n; i.textContent = x; d.append(b, i); L.append(d); }; li(this.nome() + ' (você)', '#fff', G.p ? 'Nível ' + G.p.lvl : ''); const on = { mata: 'na Amazônia', rata: 'em Ratanabá', gruta: 'na gruta', egito: 'no Egito', tumba: 'na Grande Pirâmide', grecia: 'na Grécia' }; for (const a of this.A.values()) li(a.nome, this.CORES[a.cor], a.jg ? 'Nível ' + a.lvl + (on[a.m] ? ', ' + on[a.m] : '') : 'entrando...'); q('#amEsp').textContent = this.A.size ? '' : Fio.quadros() ? 'Esperando seus amigos. Deixe o jogo aberto.' : 'Abrindo a partida...'; q('#amG').hidden = !this.A.size; }
+    if (this.on && this.jg) { q('#amCod').textContent = this.cod; const L = q('#amL'); L.textContent = ''; const li = (n, c, x) => { const d = document.createElement('div'), b = document.createElement('b'), i = document.createElement('i'); d.style.borderColor = c; b.textContent = n; i.textContent = x; d.append(b, i); L.append(d); }; li(this.nome() + ' (você)', '#fff', G.p ? 'Nível ' + G.p.lvl : ''); const on = { mata: 'na Amazônia', rata: 'em Ratanabá', gruta: 'na gruta', egito: 'no Egito', tumba: 'na Grande Pirâmide', grecia: 'na Grécia', norte: 'nas Terras do Norte' }; for (const a of this.A.values()) li(a.nome, this.CORES[a.cor], a.jg ? 'Nível ' + a.lvl + (on[a.m] ? ', ' + on[a.m] : '') : 'entrando...'); q('#amEsp').textContent = this.A.size ? '' : Fio.quadros() ? 'Esperando seus amigos. Deixe o jogo aberto.' : 'Abrindo a partida...'; q('#amG').hidden = !this.A.size; }
   }
 };
 const Provar_on = () => typeof Provar !== 'undefined' && Provar.on;

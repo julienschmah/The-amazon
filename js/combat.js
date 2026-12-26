@@ -2,7 +2,7 @@
 // Estado do jogo, dano, projéteis, zonas e partículas
 const G = { mode: 'title', ents: [], shots: [], zones: [], parts: [], texts: [], drops: [], done: {}, camps: {}, opened: {}, t: 0, clock: .08, day: 1, ira: 0, rain: 0, rainT: 60, shake: 0, boss: null, cam: { x: 0, y: 0 }, view: { w: 1280, h: 720 }, W: 1280, H: 720, fog: null, stats: { kills: 0, deaths: 0 } };
 const has = k => !!G.done[k];
-const noNilo = () => World.map === 'egito' || World.map === 'tumba', naGrecia = () => World.map === 'grecia', deFora = () => noNilo() || naGrecia(), poder = k => has(k) && !deFora(); // os poderes da Amazônia não atravessam o rio do tempo
+const noNilo = () => World.map === 'egito' || World.map === 'tumba', naGrecia = () => World.map === 'grecia', naNorte = () => World.map === 'norte', deFora = () => noNilo() || naGrecia() || naNorte(), poder = k => has(k) && !deFora(); // os poderes da Amazônia não atravessam o rio do tempo
 const nightAmt = () => { if (World.map === 'gruta') return 1; if (World.map === 'tumba') return .8; const c = G.clock; return c < .62 ? 1 - smooth(0, .06, c) : smooth(.62, .7, c); };
 function newPlayer() { return { x: World.places.queda.x - 60, y: World.places.queda.y + 95, r: 13, hp: 100, maxhp: 100, fome: 80, sede: 70, folego: 100, inv: {}, w: 'punhos', cd: 0, aim: 0, walk: 0, inv_t: 0, dash: 0, dx: 0, dy: 0, swing: 0, poison: 0, conf: 0, slow: 0, flash: 0, lvl: 1, xp: 0, pts: 0, sk: {}, mana: 50, maxmana: 50, scd: {}, kx: 0, ky: 0, f: 1 }; }
 function text(x, y, s, col = '#fff', big) { G.texts.push({ x: x + rnd(-8, 8), y, s, col, t: big ? 1.8 : 1, big }); }
@@ -19,7 +19,7 @@ function hurt(dmg, sx, sy, ex = {}) {
   if (ex.poison) p.poison = Math.max(p.poison, ex.poison); if (ex.slow) p.slow = Math.max(p.slow, ex.slow);
   if (p.hp <= 0) die(); return true;
 }
-function die() { const p = G.p; if (sk('m6') && G.revDay !== G.day) { G.revDay = G.day; p.hp = p.maxhp * .4; p.inv_t = 2; p.poison = 0; Som.play('nivel'); part(p.x, p.y, 50, ['#6af0b4', '#fff'], { spd: 220, up: 220, life: 1.2, glow: 1 }); UI.msg(naGrecia() ? 'A ambrosia salvou você!' : noNilo() ? 'O ankh salvou você!' : 'O muiraquitã salvou você!', '#6af0b4'); return; } p.hp = 0; G.mode = 'dead'; G.stats.deaths++; Som.play('dead'); UI.dead(); }
+function die() { const p = G.p; if (sk('m6') && G.revDay !== G.day) { G.revDay = G.day; p.hp = p.maxhp * .4; p.inv_t = 2; p.poison = 0; Som.play('nivel'); part(p.x, p.y, 50, ['#6af0b4', '#fff'], { spd: 220, up: 220, life: 1.2, glow: 1 }); UI.msg(naNorte() ? 'A maçã de Idun salvou você!' : naGrecia() ? 'A ambrosia salvou você!' : noNilo() ? 'O ankh salvou você!' : 'O muiraquitã salvou você!', '#6af0b4'); return; } p.hp = 0; G.mode = 'dead'; G.stats.deaths++; Som.play('dead'); UI.dead(); }
 function hitEnt(e, dmg, a, ex = {}) {
   if (e.nr && e.nab && !e.dead) return Rede.golpe(e, dmg, a, ex); // bicho de outro aparelho que apara golpes: quem decide é o dono
   if (e.aoBater && !e.dead) return e.aoBater(dmg, a, ex);
