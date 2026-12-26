@@ -77,15 +77,21 @@ const Norte = {
   cinza: (x, y) => Math.max(smooth(30, 21, hyp(x - 262, y - 260)), smooth(26, 18, hyp(x - 150, y - 28))),
   nevoa: (x, y) => Math.max(smooth(32, 22, hyp(x - 254, y - 106)), smooth(17, 11, hyp(x - 48, y - 62)), smooth(16, 11, hyp(x - 226, y - 78)) * .8),
   // ---------- o chão ----------
+  // estas contas mudam devagar pelo mapa: guarda um valor por canto de bloco e mistura, em vez de refazer em cada ponto do chão
+  gr: {},
+  liso(k, x, y) {
+    const N = 402, G0 = this.gr[k] || (this.gr[k] = new Float32Array(N * N).fill(NaN)); x = clamp(x, 0, 398); y = clamp(y, 0, 398); const i = x | 0, j = y | 0, u = x - i, v = y - j, c = (a, b) => { const q = b * N + a; let z = G0[q]; if (z !== z) z = G0[q] = this[k](a, b); return z; };
+    const a = c(i, j), b = c(i + 1, j), d = c(i, j + 1), e = c(i + 1, j + 1); return a + (b - a) * u + (d - a + (a - b - d + e) * u) * v;
+  },
   ground(px, py, out) {
-    const tx = px / T, ty = py / T, w = World.waterAt(px, py), m = this.pedra(px, py), n = noise(tx * 1.7, ty * 1.7, 5), n2 = noise(tx * .35, ty * .35, 6), f = hash2(px | 0, py | 0, 2), ci = this.cinza(tx, ty), nv = this.nevoa(tx, ty), ne = this.neve(tx, ty) * (1 - ci), sg = w > -6.5 ? this.salgada(tx, ty) : -9; let r, g, b, al = 255;
+    const tx = px / T, ty = py / T, w = World.waterAt(px, py), m = this.pedra(px, py), n = noise(tx * 1.7, ty * 1.7, 5), n2 = noise(tx * .35, ty * .35, 6), f = hash2(px | 0, py | 0, 2), ci = this.liso('cinza', tx, ty), nv = this.liso('nevoa', tx, ty), ne = this.liso('neve', tx, ty) * (1 - ci), sg = w > -6.5 ? this.liso('salgada', tx, ty) : -9; let r, g, b, al = 255;
     if (m > 0) { // granito escuro, com neve nas prateleiras
       let h = 9; for (let k = .25; k < 3.1; k += .35) if (this.pedra(px, py + k * T) < 0) { h = k; break; }
       if (h < 9) { const cam = noise(tx * .7, (ty + noise(tx * .5, 3, 9)) * 2.2, 730), es = noise(tx * 5, ty * .5, 731), k = .5 + h * .16 + (cam - .5) * .7 + (es - .5) * .6; r = 116 * k; g = 124 * k; b = 140 * k; const pr = smooth(.62, .72, noise(tx * 1.1, ty * 3.4, 733)) * (1 - ci); r = lerp(r, 226, pr * .85); g = lerp(g, 236, pr * .85); b = lerp(b, 250, pr * .85); }
-      else { const k = smooth(2.4, 0, m), q = (n - noise(tx * 1.7 + .2, ty * 1.7 + .2, 5)) * 90 + (n2 - .5) * 30; r = 106 + k * 20 + q; g = 114 + k * 20 + q; b = 128 + k * 18 + q; const kk = smooth(.12, .55, this.neve(tx, ty) + .3 + (n - .5) * .7) * .94 * (1 - ci); r = lerp(r, 234 + q * .3, kk); g = lerp(g, 241 + q * .3, kk); b = lerp(b, 252, kk); }
+      else { const k = smooth(2.4, 0, m), q = (n - noise(tx * 1.7 + .2, ty * 1.7 + .2, 5)) * 90 + (n2 - .5) * 30; r = 106 + k * 20 + q; g = 114 + k * 20 + q; b = 128 + k * 18 + q; const kk = smooth(.12, .55, this.liso('neve', tx, ty) + .3 + (n - .5) * .7) * .94 * (1 - ci); r = lerp(r, 234 + q * .3, kk); g = lerp(g, 241 + q * .3, kk); b = lerp(b, 252, kk); }
       if (ci > 0) { r = lerp(r, r * .46 + 8, ci); g = lerp(g, g * .36, ci); b = lerp(b, b * .34, ci); } if (nv > 0) { r = lerp(r, r * .62, nv); g = lerp(g, g * .72, nv); b = lerp(b, b * .78, nv); }
     } else {
-      const v = smooth(.3, .72, n2 * .8 + (n - .5) * .5 + .1), sh = (n - .5) * 26 + (noise(tx * 5, ty * 5, 732) - .5) * 16, pd = this.prado(tx, ty); r = lerp(134, 92, v) + sh; g = lerp(118, 104, v) + sh; b = lerp(78, 56, v) + sh * .7;
+      const v = smooth(.3, .72, n2 * .8 + (n - .5) * .5 + .1), sh = (n - .5) * 26 + (noise(tx * 5, ty * 5, 732) - .5) * 16, pd = this.liso('prado', tx, ty); r = lerp(134, 92, v) + sh; g = lerp(118, 104, v) + sh; b = lerp(78, 56, v) + sh * .7;
       if (pd > 0) { r = lerp(r, lerp(112, 74, v) + sh, pd); g = lerp(g, lerp(152, 128, v) + sh, pd); b = lerp(b, lerp(72, 58, v) + sh * .7, pd); }
       const pr = smooth(-3.4, -1.6, sg + (n - .5) * 1.6); if (pr > 0) { const o = (noise(tx * 4, ty * 4, 734) - .5) * 46; r = lerp(r, 124 + o, pr); g = lerp(g, 126 + o, pr); b = lerp(b, 132 + o, pr); }
       if (nv > 0) { const o = (n - .5) * 26; r = lerp(r, 74 + o, nv * .9); g = lerp(g, 88 + o, nv * .9); b = lerp(b, 92 + o, nv * .9); }

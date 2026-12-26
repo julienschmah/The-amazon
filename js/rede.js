@@ -5,7 +5,7 @@
 //   os golpes, a cena e o som são os mesmos do jogo sozinho, e cada um só apanha do que vê na sua tela.
 // - Quem cai, sai ou se afasta passa os seus bichos para outro amigo.
 const Rede = {
-  VER: 'mq28-1', MAX: 4, SITE: 'https://julienschmah.github.io/The-amazon/', CORES: ['#7de0ff', '#ffb86a', '#c8a0ff', '#9cf07a'],
+  VER: 'mq29-1', MAX: 4, SITE: 'https://julienschmah.github.io/The-amazon/', CORES: ['#7de0ff', '#ffb86a', '#c8a0ff', '#9cf07a'],
   GRITOS: ['Venha cá!', 'Preciso de ajuda!', 'Vamos ao chefe?', 'Valeu!'],
   on: false, jg: false, cod: '', cx: '', vis: 0, vaga: '', ent: 0, A: new Map(), B: new Map(), estado: '', aviso: '', nv: 0,
   nome() { return (localStorage.getItem('amazonia-nome') || '').trim().slice(0, 14) || 'Amigo'; },
@@ -14,7 +14,7 @@ const Rede = {
   link() { const l = location, meu = l.protocol === 'https:' && !/^(localhost|127\.)/.test(l.hostname); return (meu ? l.origin + l.pathname.replace(/index\.html$/, '') : this.SITE) + '?sala=' + this.cod; },
   // ---------- entrar e sair ----------
   liga(cod) {
-    Object.assign(this, { on: true, cod, cx: '', vis: 0, tp: 0, te: 0, tk: 0, th: 0, to: 0, tr: 0, seq: 0, obra: null, mapaV: '', tira: [], clk: null, nave: !!G.nave }); this.A.clear(); this.B.clear();
+    Object.assign(this, { on: true, cod, cx: '', vis: 0, tp: 0, te: 0, tk: 0, th: 0, to: 0, tr: 0, seq: 0, obra: null, mapaV: '', tira: [], clk: null, nave: !!G.nave }); this.ut = this.dorm = 0; this.A.clear(); this.B.clear();
     Fio.extra = () => ({ v: this.VER, j: this.jg ? 1 : 0, n: 1 + [...this.A.values()].filter(a => a.jg).length }); Fio.recusa = (id, x) => x.v !== this.VER || Fio.P.size >= this.MAX - 1; Fio.aoVer = (id, x) => this.viu(id, x); Fio.aoMudar = (id, ok, troca) => ok ? this.veio(id) : this.foi(id, troca); Fio.aoLer = (id, o) => { try { this.le(id, o); } catch (e) { this.cx = ''; if (this.nv++ < 20) console.error(e); } };
     Fio.abre(cod).catch(e => { console.error(e); this.para('Não consegui abrir a ligação neste aparelho.'); });
   },
@@ -29,10 +29,15 @@ const Rede = {
     const a = this.A.get(id); this.A.delete(id); if (!a || !this.on) return; if (this.jg && a.jg && !troca) UI.msg(a.nome + ' saiu da partida.', '#ffd9a0');
     const eu = this.menor(a.m); for (const [n, e] of [...this.B]) if (e.nr === id) { if (eu && !e.nab && !e.dead && this.pode()) this.adota(e); else this.some(e); } this.pinta();
   },
-  menor(m) { return World.map === m && ![...this.A].some(([id, a]) => a.jg && a.m === m && a.md === 'play' && id < Fio.eu); },
+  menor(m) { return World.map === m && ![...this.A].some(([id, a]) => a.jg && a.m === m && a.md === 'play' && !this.mudo(a) && id < Fio.eu); },
+  // aparelho mudo: fechou de repente, perdeu a internet ou apagou a tela. Os bichos dele passam para outro amigo sem esperar a ligação cair
+  mudo: a => !a || performance.now() - (a.tn || 0) > 2500,
+  dormi() { const t = performance.now(); return t - (this.ut || t) > 2500 || t < (this.dorm || 0); }, // este aparelho é que ficou parado: o que os amigos têm é mais novo
+  cede(e, id) { e.nr = id; e.nx = e.x; e.ny = e.y; e.nt = e._v = performance.now(); e.nvx = e.nvy = 0; e._viva = 1; e._du = 0; if (e.boss) e.sst = e.st; this.B.set(e.nid, e); },
+  repetido(e, id) { const t = performance.now(); if (this.dormi()) return true; if (!e._du || t - e._dv > 1500) e._du = t; e._dv = t; return id < Fio.eu && t - e._du > 5000; }, // dois donos: um deles larga
   // ---------- quem está por perto ----------
   pode: () => G.mode === 'play' && !!G.p,
-  aqui(vivo) { const L = []; for (const a of this.A.values()) if (a.jg && a.m === World.map && a.visto && (!vivo || a.md === 'play')) L.push(a); return L; },
+  aqui(vivo) { const L = []; for (const a of this.A.values()) if (a.jg && a.m === World.map && a.visto && (!vivo || a.md === 'play' && !this.mudo(a))) L.push(a); return L; },
   // ---------- mensagens ----------
   num: (v, d = 0) => typeof v === 'number' && isFinite(v) ? v : d,
   le(id, o) {
@@ -103,7 +108,7 @@ const Rede = {
   praMapa(o, leve) { o.m = World.map; for (const a of this.aqui()) Fio.para(a.id, o, leve); },
   r_e(a, o, id) {
     if (o.m !== World.map || !G.p) return; for (const [n, f] of o.L || []) {
-      let e = this.B.get(n); if (!e) { const meu = G.ents.find(q => q.nid === n && !q.nr); if (meu) continue; if (!f.T) continue; e = this.nasce(n, f, id); if (!e) continue; } if (!e.nr) continue; e.nr = id; e._v = performance.now(); this.poe(e, f);
+      let e = this.B.get(n); if (!e) { const meu = G.ents.find(q => q.nid === n && !q.nr); if (meu) { if (!this.repetido(meu, id)) continue; this.cede(meu, id); e = meu; } else { if (!f.T) continue; e = this.nasce(n, f, id); if (!e) continue; } } if (!e.nr) continue; e.nr = id; e._v = performance.now(); this.poe(e, f);
     }
     if (o.k) { const S = new Set(o.k); for (const [n, e] of [...this.B]) if (e.nr === id && !S.has(n)) this.some(e); }
   },
@@ -151,7 +156,7 @@ const Rede = {
   golpe(e, dmg, a, ex) { if (e.dead) return; e.flash = .1; if (!ex.dot) { Som.play('hit'); part(e.x, e.y, 5, e.boss ? ['#ffe28a', '#fff', '#ff9d4d'] : '#a8252f', { size: 4, z: 24 }); } if (!e.nab) text(e.x, e.y - (e.tall || 26) - 14, Math.max(1, Math.round(dmg)), ex.dot ? '#ffb14a' : e.weak > 1 ? '#ffe14d' : '#fff'); Fio.para(e.nr, { t: 'golpe', id: e.nid, d: Math.round(dmg * 10) / 10, a: Math.round((a || 0) * 100) / 100, x: this.limpo(ex) }); },
   r_golpe(a, o, id) { const e = G.ents.find(q => q.nid === o.id); if (!e || e.dead) return; if (e.nr) { if (e.nr !== id) Fio.para(e.nr, o); return; } const d = clamp(this.num(o.d), 0, 1e6), x = this.limpo(o.x), an = this.num(o.a); if (e.aoBater && !e.boss) return e.aoBater(d, an, x); if (e.immune) return; (e._dn = e._dn || {})[id] = (e._dn[id] || 0) + d; feriu(e, d, an, x); },
   r_morte(a, o, id) {
-    const e = this.B.get(o.id), B = LEGENDS[o.T]; if (!e || o.m !== World.map) { if (B && o.b) UI.msg(a.nome + ' venceu ' + B.n + '!', '#ffe28a'); return; } this.B.delete(o.id); const p = G.p, d = hyp(p.x - e.x, p.y - e.y); if (d > (e.boss ? 45 * T : 1500) || e.dead) { this.some(e); return; }
+    let e = this.B.get(o.id); const B = LEGENDS[o.T]; if (!e && this.dormi()) { e = G.ents.find(q => q.nid === o.id && !q.nr && !q.dead); if (e) this.cede(e, id); } if (!e || o.m !== World.map) { if (B && o.b) UI.msg(a.nome + ' venceu ' + B.n + '!', '#ffe28a'); return; } this.B.delete(o.id); const p = G.p, d = hyp(p.x - e.x, p.y - e.y); if (d > (e.boss ? 45 * T : 1500) || e.dead) { this.some(e); return; }
     e.nr = null; e.nab = 0; e.aoBater = null; e.x = this.num(o.x, e.x); e.y = this.num(o.y, e.y); if (o.lt) e.loot = o.lt.filter(q => ITEMS[q[0]] && q[1] > 0 && q[1] < 50); e.hp = 0; if (p.preso) p.preso = 0; this.cx = 'morte'; try { killEnt(e); } finally { this.cx = ''; } e.dead = true;
   },
   // golpes à distância de amigos (só para ver) e de bichos (valem para todos)
@@ -196,8 +201,8 @@ const Rede = {
   },
   tick(dt) {
     if (!this.jg) { if (this.estado === 'procura' && !this.achou && Date.now() - this.t0 > 22000) this.para(Fio.quadros() ? 'Não encontrei essa partida. Confira o código e veja se o jogo do seu amigo está aberto.' : 'Sem internet, ou a rede bloqueou a ligação.'); else if (this.on && this.estado !== 'aberta' && Fio.falhas > 1 || this.on && this.achou && this.estado === 'procura' && Date.now() - this.t0 > 50000) this.para('Encontrei a partida, mas as duas redes não deixaram ligar um aparelho no outro. Tentem os dois no Wi-Fi, ou troquem o 4G pelo Wi-Fi.'); return; }
-    if (!G.p || G.mode === 'title') return; this.anda(dt); const vm = World.map; if (this.vm !== vm) { this.vm = vm; this.B.clear(); this.obra = null; for (const a of this.A.values()) a.visto = a.m === vm ? a.visto : 0; }
-    for (const [n, e] of [...this.B]) { if (e.dead || performance.now() - e._v > 6000) { this.some(e); continue; } if (!G.ents.includes(e)) G.ents.push(e); }
+    if (!G.p || G.mode === 'title') return; const ag = performance.now(); if (ag - (this.ut || ag) > 2500) this.dorm = ag + 4000; this.ut = ag; this.anda(dt); const vm = World.map; if (this.vm !== vm) { this.vm = vm; this.B.clear(); this.obra = null; for (const a of this.A.values()) a.visto = a.m === vm ? a.visto : 0; }
+    for (const [n, e] of [...this.B]) { const mu = this.mudo(this.A.get(e.nr)), ve = performance.now() - e._v; if (!e.dead && mu && ve > 2500 && !e.nab && !this.presoAoDono(e) && this.pode() && this.menor(vm)) { this.adota(e); if (!G.ents.includes(e)) G.ents.push(e); continue; } if (e.dead || ve > (mu && e.boss ? 20000 : 6000)) { this.some(e); continue; } if (!G.ents.includes(e)) G.ents.push(e); }
     const b = G.boss; if (b && (b.dead || b.nr && hyp(b.x - G.p.x, b.y - G.p.y) > 28 * T)) G.boss = null; if (!G.boss) for (const e of G.ents) if (e.boss && !e.dead && hyp(e.x - G.p.x, e.y - G.p.y) < 25 * T) { G.boss = e; if (e.nr && !e._ap) { e._ap = 1; Som.play('boss'); UI.bossIntro(LEGENDS[e.type]); } break; }
     if ((this.tp -= dt) < 0) { this.tp = 1 / 15; if (this.A.size) Fio.todos(this.meuP(), true); } if ((this.ti2 = (this.ti2 || 0) - dt) < 0) { this.ti2 = 1; const i = Object.keys(G.p.inv).filter(k => ITEMS[k] && G.p.inv[k] > 0 && (KEEP(k) || k === 'flecha')), s = i.join(); if (s !== this.invS) { this.invS = s; Fio.todos({ t: 'inv', i }); } }
     this.partilha(dt); if ((this.te -= dt) < 0) { this.te = 1 / 12; this.manda(1 / 12); if (this.fT && this.fT.length) { this.praMapa({ t: 'tiro', L: this.fT.splice(0) }); } if (this.fZ && this.fZ.length) this.praMapa({ t: 'zona', L: this.fZ.splice(0) }); if (this.tira.length) this.praMapa({ t: 'tira', L: this.tira.splice(0) }); }
