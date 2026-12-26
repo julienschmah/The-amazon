@@ -11,15 +11,15 @@ const MobVivo = {
   // aumento de cada bicho, para ocupar no mapa o mesmo tamanho de antes
   TAM: { onca: 1.26, oncapreta: 1.28, jaguatirica: 1.19, leoae: 1.27, capivara: 1.21, queixada: 1.16, javalig: 0.94, cutia: 1.11, paca: 1.1, lebreg: 0.94, ourico: 1.2, tatu: 1.2, veado: 1.15, cervog: 1.04, gazela: 0.94, cabra: 1.42, cabrag: 1.06, ovelhag: 0.94, eguad: 1.11, anta: 1.24, hipon: 0.97, lobog: 0.96, lobo: 1.31, chacal: 0.94, raposag: 0.97, caog: 1.03, caramelo: 1.27, hienae: 1.13, ursog: 1.08, macaco: 1.33, guariba: 1.5, babuinoe: 1.5, quati: 1.3, ariranha: 1.39, tamandua: 1.33, preguica: 1.23, harpia: 1.5, estinfal: 1.12, ema: 1.5, avestruz: 1.39, mutum: 1.4, galinha: 1.34, ibis: 1.09, harpiag: 1.05, sirenag: 1.24, bae: 1.13, grifog: 1.12, garimpeiro: 1.03, cacador: 1.04, cinza: 1.17, golem: 1.18, sentinela: 1.35, sonda: 1.23, visagem: 1.5, sombra: 1.2, fogofatuo: 1.46, corposeco: 1.39, capelobo: 1.5, brotoso: 1.5, jacare: 1.23, crocnilo: 1.11, iguana: 1.39, tejuzinho: 1.45, jabuti: 1.15, piranha: 1.21, pirarucu: 1.3, percan: 0.94, tainha: 0.94, botinho: 1.27, poraque: 1.29, arraia: 1.16, sapo: 0.97, sapoflecha: 1.04, aranha: 1.19, tocandira: 0.94, escaravelho: 0.94, escorpiao: 0.94, caranguejog: 1.19, marimbondo: 1.21, morcegov: 1.07, morcego: 1.2, naja: 1.38, cobrag: 1.19, capataz: 1.23, ladraoe: 1.46, mumia: 1.11, arqueiroe: 1.15, ushabtie: 1.33, espartog2: 1.3, bronzeg: 1.5, automato: 1.37, satirog: 1.42, empusag: 1.2, espectrog: 1.06, centaurog: 1.5, minotauro: 1.88, ciclope: 2.05, medusa: 2.03, hidra: 1.76, oncadourada: 1.3, leaon: 1.62 },
   // o programa da placa de vídeo é compilado em segundo plano: até ficar pronto valem os desenhos antigos
-  pode() { return this.vale && Gfx.hq; },
+  pode() { return this.vale && Vol.ok === true && Gfx.hq; },
   liga() {
     if (this.vale !== undefined) return; this.vale = false; if (/[?&]antigo\b/.test(location.search) || !Vol.inicia()) return; let r = ''; const gl = Vol.gl, x = gl.getExtension('WEBGL_debug_renderer_info'); r = String(gl.getParameter(x ? x.UNMASKED_RENDERER_WEBGL : gl.RENDERER)); this.placa = r;
     if (/swiftshader|llvmpipe|software|basic render/i.test(r) && !/[?&]volume\b/.test(location.search)) return; this.cel = touch.on || /Mobi|Android|iPhone|iPad/.test(navigator.userAgent); this.maxF = this.cel ? 14 : 40; this.orc = this.cel ? 8e5 : 4e6; if (this.cel) Object.assign(this.est, { para: 4, anda: 6, corre: 6, voa: 6, tonto: 2, come: 2, prepv: 4, botev: 4 }); this.vale = true;
-    const g = () => { requestAnimationFrame(g); if (this.vale) try { this.gira(); } catch (e) { console.warn('Bichos em volume desligados: ' + e.message); this.vale = false; } }; g();
+    const g = () => { requestAnimationFrame(g); if (this.vale) try { if (Vol.ok === 'meio' && Vol.pronto() !== true) { if (Vol.ok === false) this.vale = false; return; } this.gira(); } catch (e) { console.warn('Bichos em volume desligados: ' + e.message); this.vale = false; } }; g();
   },
   // ---------- pose de cada quadro ----------
   pose(t, clip, i) {
-    if (clip[0] === '_') { const n = this.quad(clip), a = clip === '_anda' || clip === '_para' ? 1 : i ? 1 : .5, u = i / n; return { pz: clip.slice(1), km: a, anda: clip === '_anda' ? 1 : 0, u: clip === '_anda' ? u : 0, resp: clip === '_para' ? u : i * .3 }; }
+    if (clip[0] === '_') { const n = this.quad(clip), ci = /^_(anda|para|corre|voa|mexe)$/.test(clip), a = ci ? 1 : i ? 1 : .5, u = i / n, an = clip === '_anda' || clip === '_corre'; return { pz: clip.slice(1), km: a, anda: clip === '_anda' ? 1 : 0, corre: clip === '_corre' ? 1 : 0, u: an ? u : 0, resp: ci ? u : i * .3 }; }
     const n = this.est[clip], u = i / n; switch (clip) {
       case 'para': return { resp: u }; case 'anda': return { anda: 1, u, resp: u }; case 'corre': return { corre: 1, u, resp: u, boca: .25 }; case 'voa': return { anda: 1, voa: 1, u, resp: u }; case 'plana': return { plana: 1, u, resp: u, voa: 1 };
       case 'prep': { const k = [.4, .8, 1][i]; return { prep: k, incha: k, toca: 1, boca: .3 * k, resp: i * .12 }; } case 'bote': { const k = [.6, 1][i]; return { bote: k, boca: 1, resp: .2, lingua: 1 }; }
@@ -28,15 +28,17 @@ const MobVivo = {
     } return {};
   },
   // ---------- deuses e lendas: o corpo segue a pose que a luta pede ----------
-  quad(c) { return c === '_anda' ? this.cel ? 6 : 8 : c === '_para' ? this.cel ? 4 : 6 : 3; },
+  quad(c) { return c === '_anda' || c === '_corre' ? this.cel ? 6 : 8 : c === '_para' || c === '_voa' || c === '_mexe' ? this.cel ? 4 : 6 : 3; },
   escalaD(o) { return Math.min(this.escala(), Math.max(1, Math.floor(600 / ((o.larg || 165) * o.k * 1.93) * 4) / 4)); },
   figDeus(e, id) {
-    const o = Deus3[id], pd = o.repouso || 'para', nm = e.pz || (e.mv > 5 ? 'anda' : pd), pz = '_' + (Vol.guardaRoupa.PZ[nm] ? nm : 'para'), t = G.t, S = this.escalaD(o), cab = e.solto || typeof has === 'function' && has(id) || e.st === 'livre' && !o.preso ? 0 : 1; if (pz !== e._dz) { e._dz = pz; e._dt0 = t; } const n = this.quad(pz), u = t - (e._dt0 || 0), i = pz === '_anda' ? Math.floor((e.an || 0) * 1.6 / o.k % 1 * n) : pz === '_para' ? Math.floor(t * .4 % 1 * n) : u < .07 ? 0 : 1 + Math.floor(t * 1.4 % 1 * 2), k = this.chave(id, pz, Math.abs(i), 0, S, cab); let r = this.C.get(k); if (r) return r;
-    this.pede(k, id, pz, Math.abs(i), 0, S, cab, 7); if (!e.falso) for (const q of ['_para', '_anda', '_lanca', '_ergue', '_conjura', '_mira', '_cansa']) { const j = this.chave(id, q, 1, 0, S, cab); if (!this.C.has(j)) this.pede(j, id, q, 1, 0, S, cab, 3); }
-    for (let j = 1; j < n; j++) if (r = this.C.get(this.chave(id, pz, (Math.abs(i) + j) % n, 0, S, cab))) return r; if (e._mz && this.C.get(e._mz.k) === e._mz) return e._mz; const k0 = this.chave(id, '_para', 1, 0, S, cab); if (r = this.C.get(k0)) return r;
+    const o = Deus3[id], pd = o.repouso || 'para', nm = o.cl ? o.cl(e) : e.pz || (e.mv > 5 ? 'anda' : pd), pz = (o.nm ? o.nm.includes(nm) : Vol.guardaRoupa.PZ[nm]) ? '_' + nm : '_para', t = G.t, S = this.escalaD(o), cab = o.vr ? o.vr(e) : e.solto || typeof has === 'function' && has(id) || e.st === 'livre' && !o.preso ? 0 : 1; if (pz !== e._dz) { e._dz = pz; e._dt0 = t; } const n = Math.min(o.q || 99, this.quad(pz)), u = t - (e._dt0 || 0), i = pz === '_corre' ? Math.floor(t * 2.3 % 1 * n) : pz === '_voa' || pz === '_mexe' ? Math.floor(t * 1.3 % 1 * n) : pz === '_anda' ? Math.floor((e.an || 0) * 1.6 / o.k % 1 * n) : pz === '_para' ? Math.floor(t * .4 % 1 * n) : u < .07 ? 0 : 1 + Math.floor(t * 1.4 % 1 * 2), k = this.chave(id, pz, Math.abs(i), 0, S, cab); let r = this.C.get(k); if (r) return r;
+    this.pede(k, id, pz, Math.abs(i), 0, S, cab, 7); if (!e.falso) for (const q0 of o.pre || ['para', 'anda', 'lanca', 'ergue', 'conjura', 'mira', 'cansa']) { const q = '_' + q0; const j = this.chave(id, q, 1, 0, S, cab); if (!this.C.has(j)) this.pede(j, id, q, 1, 0, S, cab, 3); }
+    for (let j = 1; j < n; j++) if (r = this.C.get(this.chave(id, pz, (Math.abs(i) + j) % n, 0, S, cab))) return r; if (e._mz && this.C.get(e._mz.k) === e._mz && e._mz.k.startsWith(id + '|')) return e._mz; const k0 = this.chave(id, '_para', 1, 0, S, cab); if (r = this.C.get(k0)) return r;
     const q = G.quadro || 0; if (this.sq === q) return null; this.sq = q; const j = this.monta(id, '_para', 1, 0, S, cab); Vol.faz(j, 0, j.H); return this.guarda(k0, j);
   },
   deus(g, e, id) { const r = this.figDeus(e, id); if (!r) return false; e._mz = r; const t = G.t; g.save(); g.translate(0, (e.fly ? -4 : 0) - (/^_(anda|para)/.test(e._dz) ? 0 : Math.sin(t * 2.2) * .8)); this.poe(g, r); g.restore(); return true; },
+  // devolve verdadeiro quando desenhou a lenda no lugar do desenho antigo
+  lenda(g, e, id) { const o = this.pode() && Deus3[id]; if (!o) return false; if (o.some && o.some(e)) return true; const t = G.t; if (o.outro && o.outro(g, e, t)) return true; g.save(); if (o.dz) o.dz(g, e, t); const r = this.deus(g, e, id); if (r && o.cima) o.cima(g, e, t); g.restore(); return r; },
   escala() { const z = clamp((G.z || 1) * (this.cel ? 1.05 : 1.2), .7, 3); return Math.ceil(z * 4) / 4; },
   // ---------- folhas de figuras: quando enche, a que está há mais tempo sem uso é apagada inteira ----------
   vaga(W, H) {
@@ -45,7 +47,7 @@ const MobVivo = {
     const l = { y: 0, h: H, x: W }; f.y = H; f.L.push(l); return [f, 1, 1];
   },
   monta(t, clip, i, dir, S, cab) {
-    const o = Mob3[t] || Deus3[t], b = new Corpo3(), p = this.pose(t, clip, i), y = o.yaw === undefined ? .42 : o.yaw; if (cab) p.cab = cab; if (this.TAM[t]) b.esc(this.TAM[t]); if (o.k) b.esc(o.k * 1.93); if (o.esc) b.esc(o.esc); o.corpo(b, p); return Vol.prepara(b, dir === 1 ? Math.max(y, 1.12) : dir === 2 ? -.86 : y, .36, S);
+    const o = Mob3[t] || Deus3[t], b = new Corpo3(), p = this.pose(t, clip, i), y = o.yaw === undefined ? .42 : o.yaw; if (cab) p.cab = cab; if (this.TAM[t]) b.esc(this.TAM[t]); if (o.k) b.esc(o.k * 1.93); if (o.esc) b.esc(o.esc); o.corpo(b, p); return Vol.prepara(b, dir === 1 ? Math.max(y, 1.12) : dir === 2 ? -.86 : y, o.pit === undefined ? .36 : o.pit, S);
   },
   guarda(k, j) { const [f, x, y] = this.vaga(j.W, j.H), r = { f, sx: x, sy: y, W: j.W, H: j.H, x: j.x, y: j.y, w: j.w, h: j.h, pts: j.pts, k }; Vol.copia(j, f.g, x, y); f.K.push(k); f.q = G.quadro || 0; this.C.set(k, r); return r; },
   // um pouco de trabalho por quadro. Se a placa ainda está ocupada com o pedido anterior, espera e pede menos
