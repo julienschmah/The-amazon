@@ -37,6 +37,7 @@ Sua mãe, a pesquisadora Luara, sumiu procurando Ratanabá. Colha, cace, fabriqu
 - Cogumelos e frutas que fazem delirar: mostram segredos, mas cobram depois.
 - Pegadas invertidas que levam à toca do Curupira: os dedos apontam para o lado contrário.
 - Armaduras em quatro partes: cabeça, peito, braço e pés.
+- **Chefes em volume**: os 47 chefes dos três mapas têm corpo esculpido em 3D (`js/bichos3d.js`, `js/deuses3d.js` e `js/lendas3d.js`), com uma pose para cada golpe. Sem placa de vídeo, o jogo usa os desenhos antigos.
 - 27 chefes, cada um com ataques próprios. Além dos guardiões: Anaconda, Boto, Cuca, Jacaré-açu Ancião e o Comandante Zyr.
 - Ratanabá por dentro: cinco bairros, praças de mosaico, pontes, fontes que curam, moradores feitos de luz, quatro braseiros e um cofre com a Máscara do Sol.
 - Os três chefes da cidade lutam cada um do seu jeito. O Barão usa gancho, trilhos, dinamite e broca por baixo da terra. Itaguaçu ergue pilares, solta a própria mão e rola feito bola. Aratá queima partes do mosaico, cega quem não se esconde na sombra e cria sóis falsos.
