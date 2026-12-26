@@ -15,6 +15,8 @@ Sua mãe, a pesquisadora Luara, sumiu procurando Ratanabá. Colha, cace, fabriqu
 - Antes de cada um dos doze deuses há um caminho sagrado, um portal, uma estátua gigante e três selos com guardiões. A arena só abre com os três selos quebrados.
 - Cidades de época no Egito e na Grécia: casas de tijolo cru com terraço, celeiro, padaria, oficinas e lago; casas de telha, pórtico, fonte, lagar, tear e teatro. Moram ali 16 pessoas com 32 pedidos: trazer, caçar, procurar, responder charadas e correr contra o tempo.
 - A Grécia também começa do zero, com 51 receitas novas, cinco magias gregas e cinco feras das lendas: Minotauro, Medusa, Hidra, Leão de Nemeia e Ciclope. Héstia, Pã e outros divinos ajudam pelo caminho.
+- Quarta fase, as Terras do Norte: depois de Cronos, Sigrun espera no porto da Grécia com um navio de cabeça de dragão. Nove deuses e monstros guardam os fios do destino (Skadi, Fenrir, Freia, Loki, Thor, Heimdall, Jörmungandr, Hel e Odin), e no fim vem o Ragnarök, contra Surtur.
+- No Norte existe o **frio**: a barra de calor cai na neve, na água e nas nevascas, e você precisa de fogo e roupa quente. São 58 receitas novas, 25 bichos e inimigos, cinco feras das sagas (Hrolf, o troll da ponte, Fáfnir, Garm e Nidhogg), 13 pessoas com 26 pedidos, 15 poderes e a árvore Yggdrasil.
 - Na Amazônia, três mapas: uma floresta de 960 por 960 blocos, com seis regiões próprias, dois rios, cachoeira, vila ribeirinha, trilhas e abrigos, a cidade perdida de Ratanabá e um lugar secreto, que nenhum mapa mostra. Dizem que a cachoeira grande esconde mais do que água.
 - Construção livre: paredes, portas, janelas, telhado, móveis e casas prontas, em qualquer lugar da mata.
 - Fazenda: seis plantações, rega, adubo, galinhas, cabras, capivaras e abelhas.
@@ -30,14 +32,14 @@ Sua mãe, a pesquisadora Luara, sumiu procurando Ratanabá. Colha, cace, fabriqu
 - Trilha sonora tocada na hora: muda com o lugar, o dia e a noite, e cada chefe tem a sua música, que cresce conforme ele perde vida.
 - 11 inimigos com ataques só deles, como Capelobo, Corpo-seco, visagens, gavião-real, tocandiras e caçadores de peles.
 - Mais 33 bichos, muitos deles amigáveis. Dá para montar numa anta e adotar um caramelo.
-- Todos os bichos e inimigos comuns dos três mapas são esculpidos em volume (músculos, pelo, escamas, penas, metal), com luz e sombra, e têm poses próprias para andar, correr, preparar o golpe, atacar, cansar e cair. Em aparelho sem placa de vídeo compatível o jogo usa os desenhos antigos.
+- Todos os bichos e inimigos comuns dos quatro mapas são esculpidos em volume (músculos, pelo, escamas, penas, metal), com luz e sombra, e têm poses próprias para andar, correr, preparar o golpe, atacar, cansar e cair. Em aparelho sem placa de vídeo compatível o jogo usa os desenhos antigos.
 - Eventos raros: tempestade, tornado, terremoto e queimada. A mata avisa antes, e dá tempo de achar abrigo.
 - Uma invasão alienígena, com nave caída e um comandante ligado a Ratanabá.
 - Itens caem no chão e brilham conforme a raridade. Cada chefe deixa um item único.
 - Cogumelos e frutas que fazem delirar: mostram segredos, mas cobram depois.
 - Pegadas invertidas que levam à toca do Curupira: os dedos apontam para o lado contrário.
 - Armaduras em quatro partes: cabeça, peito, braço e pés.
-- **Chefes em volume**: os 47 chefes dos três mapas têm corpo esculpido em 3D (`js/bichos3d.js`, `js/deuses3d.js` e `js/lendas3d.js`), com uma pose para cada golpe. Sem placa de vídeo, o jogo usa os desenhos antigos.
+- **Chefes em volume**: os chefes dos quatro mapas têm corpo esculpido em 3D (`js/bichos3d.js`, `js/deuses3d.js` e `js/lendas3d.js`), com uma pose para cada golpe. Sem placa de vídeo, o jogo usa os desenhos antigos.
 - 27 chefes, cada um com ataques próprios. Além dos guardiões: Anaconda, Boto, Cuca, Jacaré-açu Ancião e o Comandante Zyr.
 - Ratanabá por dentro: cinco bairros, praças de mosaico, pontes, fontes que curam, moradores feitos de luz, quatro braseiros e um cofre com a Máscara do Sol.
 - Os três chefes da cidade lutam cada um do seu jeito. O Barão usa gancho, trilhos, dinamite e broca por baixo da terra. Itaguaçu ergue pilares, solta a própria mão e rola feito bola. Aratá queima partes do mosaico, cega quem não se esconde na sombra e cria sóis falsos.
@@ -45,10 +47,10 @@ Sua mãe, a pesquisadora Luara, sumiu procurando Ratanabá. Colha, cace, fabriqu
 - **Troféus que evoluem**: na aba Chefões, as essências melhoram em três graus o poder e o item de cada chefe vencido. No grau 3 eles despertam um efeito novo.
 - **28 criaturas novas**, com jeito próprio de lutar: jaguatirica, morcego-vampiro, besouro-titã, surucucu, grileiro, fogo-fátuo e mutum na mata; hienas, leoas, abutres, ushabtis, hipopótamos, ladrões de tumbas e outros no Egito; sátiros, grifos, sereias, empusas, autômatos de bronze e outros na Grécia. Líderes de bando deixam essência.
 - **Lugares vivos**: bandos que levantam voo quando você chega, peixes que saltam, vaga-lumes, luz que passa pela copa, areia que corre no vento, entardecer próprio e sons de cada mapa.
-- **Poderes dos chefes**: os 47 chefes dos três mapas deixam, cada um, um item e um poder só dele. São três por vez (Y, U, N ou botões redondos; L troca), e cada mapa tem os seus.
+- **Poderes dos chefes**: os chefes dos quatro mapas deixam, cada um, um item e um poder só dele. São três por vez (Y, U, N ou botões redondos; L troca), e cada mapa tem os seus.
 - Cinco magias: Bola de fogo, Cipó vivo, Canto das águas, Vaga-lumes e Raio de Tupã.
 - 34 conquistas dentro do jogo, três jogos salvos separados e três dificuldades (História, Aventura e Lenda).
-- **Arenas de cinema**: cada chefe dos três mapas tem o seu clima, com círculo de luz no chão, partículas, raios, calor e sombras gigantes. A entrada, a troca de fase e a derrota têm câmera própria e câmera lenta. Em aparelho fraco o jogo diminui os efeitos sozinho, e a opção "Efeitos dos chefes" deixa tudo leve.
+- **Arenas de cinema**: cada chefe dos quatro mapas tem o seu clima, com círculo de luz no chão, partículas, raios, calor e sombras gigantes. A entrada, a troca de fase e a derrota têm câmera própria e câmera lenta. Em aparelho fraco o jogo diminui os efeitos sozinho, e a opção "Efeitos dos chefes" deixa tudo leve.
 - Ajustes de volume, tamanho dos textos, clarões, tremor da câmera, nitidez, vibração e teclas.
 - Cenas ilustradas e um diário com oito páginas para achar.
 

@@ -5,7 +5,7 @@
 //   os golpes, a cena e o som são os mesmos do jogo sozinho, e cada um só apanha do que vê na sua tela.
 // - Quem cai, sai ou se afasta passa os seus bichos para outro amigo.
 const Rede = {
-  VER: 'mq27-1', MAX: 4, SITE: 'https://julienschmah.github.io/The-amazon/', CORES: ['#7de0ff', '#ffb86a', '#c8a0ff', '#9cf07a'],
+  VER: 'mq28-1', MAX: 4, SITE: 'https://julienschmah.github.io/The-amazon/', CORES: ['#7de0ff', '#ffb86a', '#c8a0ff', '#9cf07a'],
   GRITOS: ['Venha cá!', 'Preciso de ajuda!', 'Vamos ao chefe?', 'Valeu!'],
   on: false, jg: false, cod: '', cx: '', vis: 0, vaga: '', ent: 0, A: new Map(), B: new Map(), estado: '', aviso: '', nv: 0,
   nome() { return (localStorage.getItem('amazonia-nome') || '').trim().slice(0, 14) || 'Amigo'; },
