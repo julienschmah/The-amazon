@@ -179,12 +179,13 @@ let fgN = 0; function figuraLeve(g, e, B) {
   g.drawImage(c, e.x - B[0], y - B[1], w, h);
 }
 function drawEnt(g, e) {
-  g.save(); g.translate(e.x, e.y); const w = World.waterAt(e.x, e.y); if (!e.vazio && (w < .5 && !e.segs || e.fly && !e.segs)) ell(g, 0, 1, e.r * 1.15, e.r * .45, 'rgba(8,18,12,.32)');
+  let NOVO = 0; const g0 = g.getTransform(); g.save(); g.translate(e.x, e.y); const w = World.waterAt(e.x, e.y); if (!e.vazio && (w < .5 && !e.segs || e.fly && !e.segs)) ell(g, 0, 1, e.r * 1.15, e.r * .45, 'rgba(8,18,12,.32)');
   if (e.z) g.translate(0, -e.z); if (e.boss && e.weak > 1) { g.strokeStyle = 'rgba(255,225,77,' + (.45 + Math.sin(G.t * 12) * .3) + ')'; g.lineWidth = 3; g.beginPath(); g.ellipse(0, 0, e.r * 1.6, e.r * .7, 0, 0, TAU); g.stroke(); }
   const LB = Lendas.B[e.type], LC = Lendas.C[e.type]; if (Lendas.A[e.type]) { g.save(); Lendas.A[e.type](g, e); g.restore(); }
-  if (LC) { g.restore(); LC(g, e); } else if (LB && !e.boss && Gfx.hq && ANIMALS[e.type]) { g.restore(); figuraLeve(g, e, LB); } else if (LB) { g.restore(); const z = e.z || 0; Gfx.figure(g, e.x, e.y - z, LB[0], LB[1], q => { q.save(); q.translate(e.x, e.y - z); q.scale(e.f, 1); DRAW[e.type](q, e); q.restore(); }, { flash: e.flash > 0, tint: e.root > 0 ? 'rgba(80,200,90,.3)' : e.def.tint, line: 'rgba(22,10,14,.92)' }); }
+  if (typeof MobVivo !== 'undefined' && MobVivo.serve(e)) { g.save(); g.setTransform(g0); const ok = MobVivo.desenha(g, e); g.restore(); if (ok) { g.restore(); NOVO = 1; } }
+  if (NOVO) ; else if (LC) { g.restore(); LC(g, e); } else if (LB && !e.boss && Gfx.hq && ANIMALS[e.type]) { g.restore(); figuraLeve(g, e, LB); } else if (LB) { g.restore(); const z = e.z || 0; Gfx.figure(g, e.x, e.y - z, LB[0], LB[1], q => { q.save(); q.translate(e.x, e.y - z); q.scale(e.f, 1); DRAW[e.type](q, e); q.restore(); }, { flash: e.flash > 0, tint: e.root > 0 ? 'rgba(80,200,90,.3)' : e.def.tint, line: 'rgba(22,10,14,.92)' }); }
   else if (e.segs) { if (e.f < 0) { const s = e.segs; e.segs = s.map(q => ({ x: 2 * e.x - q.x, y: q.y })); g.scale(-1, 1); DRAW[e.type](g, e); e.segs = s; } else DRAW[e.type](g, e); g.restore(); } else { g.restore(); const H = e.tall || 22, big = e.r > 24; Gfx.figure(g, e.x, e.y - (e.z || 0), big ? 130 : 82, H + (big ? 90 : 60), q => { q.save(); q.translate(e.x, e.y - (e.z || 0)); q.scale(e.f, 1); DRAW[e.type](q, e); q.restore(); }, { flash: e.flash > 0, tint: e.root > 0 ? 'rgba(80,200,90,.3)' : e.def.tint, line: e.boss ? 'rgba(48,20,8,.9)' : undefined }); }
-  if (e.flash > 0 && (e.segs || !Gfx.hq)) { g.save(); g.globalCompositeOperation = 'lighter'; ell(g, e.x, e.y - (e.tall || 20) * .5 - (e.z || 0), e.r * 1.2, (e.tall || 20) * .65, 'rgba(255,255,255,.32)'); g.restore(); }
+  if (e.flash > 0 && !NOVO && (e.segs || !Gfx.hq)) { g.save(); g.globalCompositeOperation = 'lighter'; ell(g, e.x, e.y - (e.tall || 20) * .5 - (e.z || 0), e.r * 1.2, (e.tall || 20) * .65, 'rgba(255,255,255,.32)'); g.restore(); }
   if (Lendas.F[e.type]) { g.save(); g.translate(e.x, e.y - (e.z || 0)); Lendas.F[e.type](g, e); g.restore(); }
   if (!e.boss && e.hp < e.maxhp) { const y = e.y - (e.tall || 22) - 16; g.fillStyle = 'rgba(10,20,14,.7)'; g.fillRect(e.x - 19, y, 38, 6); g.fillStyle = e.pois > 0 ? '#7ee04a' : '#ff5a4a'; g.fillRect(e.x - 18, y + 1, 36 * clamp(e.hp / e.maxhp, 0, 1), 4); }
 }

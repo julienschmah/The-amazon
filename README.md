@@ -30,6 +30,7 @@ Sua mãe, a pesquisadora Luara, sumiu procurando Ratanabá. Colha, cace, fabriqu
 - Trilha sonora tocada na hora: muda com o lugar, o dia e a noite, e cada chefe tem a sua música, que cresce conforme ele perde vida.
 - 11 inimigos com ataques só deles, como Capelobo, Corpo-seco, visagens, gavião-real, tocandiras e caçadores de peles.
 - Mais 33 bichos, muitos deles amigáveis. Dá para montar numa anta e adotar um caramelo.
+- Todos os bichos e inimigos comuns dos três mapas são esculpidos em volume (músculos, pelo, escamas, penas, metal), com luz e sombra, e têm poses próprias para andar, correr, preparar o golpe, atacar, cansar e cair. Em aparelho sem placa de vídeo compatível o jogo usa os desenhos antigos.
 - Eventos raros: tempestade, tornado, terremoto e queimada. A mata avisa antes, e dá tempo de achar abrigo.
 - Uma invasão alienígena, com nave caída e um comandante ligado a Ratanabá.
 - Itens caem no chão e brilham conforme a raridade. Cada chefe deixa um item único.
