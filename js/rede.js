@@ -120,10 +120,14 @@ const Rede = {
   poe(e, f) {
     if (f.x !== undefined) { const t = performance.now(), dt = (t - e.nt) / 1000, x = this.num(f.x), y = this.num(f.y); if (dt > .02 && dt < .4) { e.nvx = clamp((x - e.nx) / dt, -900, 900); e.nvy = clamp((y - e.ny) / dt, -900, 900); } else e.nvx = e.nvy = 0; e.nx = x; e.ny = y; e.nt = t; } if (f.$g) e._gp = f.$g; if (f.$s && e.segs && f.$s.length === e.segs.length * 2) e._ss = f.$s;
     const sombra = e.boss && !e.semIA; if (sombra) { // a sombra só obedece quando o dono muda de golpe
-      for (const k of ['hp', 'maxhp', 'r']) if (typeof f[k] === 'number') e[k] = f[k]; if (f.st === undefined || f.st === e.sst) return; e.sst = f.st; if (e.st === f.st || !e._viva) return; const pr = e.st === 'aperta' && G.p.preso; if (pr) G.p.preso = 0; e._pare = f.st === 'aperta' ? 1 : 0;
+      for (const k of ['hp', 'maxhp', 'r']) if (typeof f[k] === 'number') e[k] = f[k]; if (f.st === undefined || f.st === e.sst) return; e.sst = f.st; if (e.st === f.st || !e._viva) return; const pr = e.st === 'aperta' && G.p.preso; if (pr) G.p.preso = 0; e._pare = f.st === 'aperta' ? 1 : 0; this.prepara(e, f.st);
     }
     for (const k in f) { if (k[0] === '_' || k[0] === '$' || k === 'T' || k === 'constructor' || this.PULA[k]) continue; const v = f[k]; if (sombra && v && typeof v === 'object' && e[k] !== undefined) continue; if (typeof e[k] === 'function' || k === 'cr') continue; e[k] = v; }
   },
+  // a sombra entra no golpe pelo começo, como o dono: sem isso faltam a mira, as marcas no chão e o aviso
+  prepara(e, st) { const D = typeof BOSS_D !== 'undefined' && BOSS_D[e.type], q = D && D[st], L = World.places[e.type]; if (!q || !q.i || !L || !G.p || !e.lt) return; e.aoBater = null; const cx = this.cx; this.cx = 'sombra'; try { e.st = st; q.i(e, L, hyp(G.p.x - e.x, G.p.y - e.y), Math.atan2(G.p.y - e.y, G.p.x - e.x)); } catch (x) { console.warn('Sombra de ' + e.type + ' em ' + st + ': ' + x.message); } finally { this.cx = cx; } },
+  // uma conta sem valor não pode tirar o chefe do mapa nem parar a partida
+  firme(e) { if (isFinite(e.x) && isFinite(e.y)) { e._bx = e.x; e._by = e.y; return; } const P = World.places[e.type] || G.p; e.x = e._bx === undefined ? P.x : e._bx; e.y = e._by === undefined ? P.y : e._by; e.z = 0; e.kx = e.ky = 0; if (e.nr) { e.nx = e.x; e.ny = e.y; e.nvx = e.nvy = 0; } if (e.boss && e.livre) e.livre(); },
   // retrato: anda até onde o dono disse. Devolve true quando a sombra do chefe deve lutar neste aparelho
   puxa(e, dt) {
     e.flash -= dt; const id = Math.min(.16, (performance.now() - e.nt) / 1000), tx = e.nx + e.nvx * id, ty = e.ny + e.nvy * id, d = hyp(tx - e.x, ty - e.y), k = d > 260 ? 1 : 1 - Math.exp(-(e.boss ? 8 : 13) * dt); e.x += (tx - e.x) * k; e.y += (ty - e.y) * k; e.tall = TALL[e.type] || 22; if (!(e.boss && !e.semIA)) { e.an += Math.min(400, e.mv || 0) * dt * .055; for (const q of ['t', 'cd', 'hop']) if (e[q] > 0) e[q] -= dt; } if (e.angry > 0) e.angry -= dt;
@@ -205,7 +209,7 @@ const Rede = {
     for (const [n, e] of [...this.B]) { const mu = this.mudo(this.A.get(e.nr)), ve = performance.now() - e._v; if (!e.dead && mu && ve > 2500 && !e.nab && !this.presoAoDono(e) && this.pode() && this.menor(vm)) { this.adota(e); if (!G.ents.includes(e)) G.ents.push(e); continue; } if (e.dead || ve > (mu && e.boss ? 20000 : 6000)) { this.some(e); continue; } if (!G.ents.includes(e)) G.ents.push(e); }
     const b = G.boss; if (b && (b.dead || b.nr && hyp(b.x - G.p.x, b.y - G.p.y) > 28 * T)) G.boss = null; if (!G.boss) for (const e of G.ents) if (e.boss && !e.dead && hyp(e.x - G.p.x, e.y - G.p.y) < 25 * T) { G.boss = e; if (e.nr && !e._ap) { e._ap = 1; Som.play('boss'); UI.bossIntro(LEGENDS[e.type]); } break; }
     if ((this.tp -= dt) < 0) { this.tp = 1 / 15; if (this.A.size) Fio.todos(this.meuP(), true); } if ((this.ti2 = (this.ti2 || 0) - dt) < 0) { this.ti2 = 1; const i = Object.keys(G.p.inv).filter(k => ITEMS[k] && G.p.inv[k] > 0 && (KEEP(k) || k === 'flecha')), s = i.join(); if (s !== this.invS) { this.invS = s; Fio.todos({ t: 'inv', i }); } }
-    this.partilha(dt); if ((this.te -= dt) < 0) { this.te = 1 / 12; this.manda(1 / 12); if (this.fT && this.fT.length) { this.praMapa({ t: 'tiro', L: this.fT.splice(0) }); } if (this.fZ && this.fZ.length) this.praMapa({ t: 'zona', L: this.fZ.splice(0) }); if (this.tira.length) this.praMapa({ t: 'tira', L: this.tira.splice(0) }); }
+    for (const e of G.ents) this.firme(e); this.partilha(dt); if ((this.te -= dt) < 0) { this.te = 1 / 12; this.manda(1 / 12); if (this.fT && this.fT.length) { this.praMapa({ t: 'tiro', L: this.fT.splice(0) }); } if (this.fZ && this.fZ.length) this.praMapa({ t: 'zona', L: this.fZ.splice(0) }); if (this.tira.length) this.praMapa({ t: 'tira', L: this.tira.splice(0) }); }
     this.obras(dt); this.hora(dt); if ((this.tq = (this.tq || 0) - dt) < 0) { this.tq = 1; if (UI.open === 'amigos') this.pinta(); }
   },
   // ---------- tela de amigos ----------
