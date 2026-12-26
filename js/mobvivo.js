@@ -94,7 +94,7 @@ const MobVivo = {
     const o = Mob3[e.type], r = this.acha(e); if (!r) return false; e._mr = r; const t = G.t, s = e.st || '', z = e.z || 0, w = World.waterAt(e.x, e.y); let sx = 1, sy = 1, jx = 0, jy = 0, rot = 0, corte = 0;
     if (this.AGE[s] && !o.voa) jx = Math.sin(t * 58) * .55; if (e.flash > 0) { const k = e.flash / .1; sx = 1 + k * .07; sy = 1 - k * .08; rot = -.07 * k; } if (e.hop > 0 && !z) jy = -Math.sin(clamp(e.hop / .35, 0, 1) * Math.PI) * 15; if (s === 'liga') jx = Math.sin(t * 70) * .8;
     const nada = w > .5 && !o.voa && !e.fly && !z && World.map !== 'rata', areia = e.type === 'viborae' && (s === '' || s === 'agita'); if (o.agua) jy = 4 + Math.sin(t * 1.6 + (e.hx || 0)) * 1.5; else if (nada) corte = Math.min((o.alt ? o.alt * .3 : 12) * (this.TAM[e.type] || 1), 5 + w * 3); if (areia) corte = s === 'agita' ? 12 + Math.sin(t * 40) * 2 : 17;
-    let al = 1; if (o.agua) al = .9; if (e.al !== undefined && /^(visagem|espectrog|bae)$/.test(e.type)) al = clamp(e.al * 1.15, 0, 1); const cor = e.root > 0 ? 'rgba(80,200,90,.32)' : e.pois > 0 ? 'rgba(120,220,60,.2)' : e.def && e.def.tint;
+    let al = 1; if (o.agua) al = .9; if (e.al !== undefined && /^(visagem|espectrog|bae|fantasman|fafnir|nidhogg|haugbui|lindormn)$/.test(e.type)) al = clamp(e.al * 1.15, 0, 1); const cor = e.root > 0 ? 'rgba(80,200,90,.32)' : e.pois > 0 ? 'rgba(120,220,60,.2)' : e.def && e.def.tint;
     if (nada || o.agua) { g.strokeStyle = 'rgba(214,244,248,.5)'; g.lineWidth = 1.5; for (let i = 0; i < 2; i++) { const q = (t * .6 + i / 2 + (e.hx || 0)) % 1; g.globalAlpha = (1 - q) * .6; g.beginPath(); g.ellipse(e.x, e.y + 1, e.r * (.9 + q * .9), e.r * (.34 + q * .34), 0, 0, TAU); g.stroke(); } g.globalAlpha = 1; }
     g.save(); g.translate(e.x + jx, e.y - z + jy); g.scale(e.f || 1, 1); if (rot) g.rotate(rot); g.scale(sx, sy); const A = g.globalAlpha; g.globalAlpha = A * al; this.poe(g, r, cor, corte);
     if (e.flash > 0) { g.globalCompositeOperation = 'lighter'; g.globalAlpha = A * Math.min(1, e.flash * 9); this.poe(g, r, '#fff0d8', corte); g.globalCompositeOperation = 'source-over'; } g.restore();
@@ -127,3 +127,7 @@ MobVivo.sela = { anta: 14 };
 addEventListener('load', () => setTimeout(() => MobVivo.liga(), 300));
 // os deuses são desenhados por uma função só: ela passa a usar o corpo em volume quando a placa permite
 { const d = deus; deus = function (g, e, id) { if (Deus3[id] && MobVivo.pode() && MobVivo.deus(g, e, id)) return; return d(g, e, id); }; }
+
+// os bichos do Norte: luz própria, pasto e estados novos
+Object.assign(MobVivo.LUZ, { brasan: [26, 66, '255,130,40', .5], geadan: [26, 60, '140,220,255', .4], fantasman: [44, 60, '110,230,240', .34], caofogon: [24, 54, '255,120,40', .36], muspeln: [58, 60, '255,130,50', .34], elfon: [40, 44, '200,110,255', .3], valquirian: [44, 60, '220,235,255', .24], trolln: [100, 90, '255,170,60', .26], nidhogg: [90, 110, '110,255,190', .24] });
+for (const k of ['renan', 'ovelhan', 'lebren', 'alcen']) MobVivo.PASTA[k] = 1; for (const k of ['conjura', 'sopra', 'cospe', 'ouro', 'cava']) MobVivo.AGE[k] = 1; for (const k of ['cauda', 'morde']) MobVivo.ATACA[k] = 1;
