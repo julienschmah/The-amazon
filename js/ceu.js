@@ -93,7 +93,7 @@ void main(){
     for (const o of L) { const s = Spr.get(o.type, o.v); g.setTransform(o.s * z, 0, 0, -o.s * .82 * z, (o.x - x0) * z, (o.y + (o.type === 'barcae' || o.type === 'barcom' ? 46 * o.s : 3) - y0) * z); g.drawImage(s.c, -s.w / 2, -s.ay, s.w, s.h); }
     if (World.map === 'egito') for (const o of Vivos.L) if (o.k === 'barco' && Math.abs(o.x - x0 - vw / 2) < vw / 2 + 200 && Math.abs(o.y - y0 - vh / 2) < vh / 2 + 300) { const s = Spr.get('barcae', o.v % 3); g.setTransform(o.f * z, 0, 0, -.82 * z, (o.x - x0) * z, (o.y + 46 - y0) * z); g.drawImage(s.c, -s.w / 2, -s.ay, s.w, s.h); }
     const vira = (y, fn) => { g.save(); g.setTransform(z, 0, 0, -.86 * z, -x0 * z, (y + 2 - y0 + y * .86) * z); try { fn(g); } finally { g.restore(); } }, p = G.p; let n = Gfx.nf; if (!p.deep && this.perto(p.x, p.y, [2, 22, 48, 80])) vira(p.y, drawPlayer);
-    let k = 0; for (const e of G.ents) if (k < 5 && !e.segs && !e.dead && e.x > x0 - 60 && e.x < x0 + vw + 60 && e.y > y0 - 90 && e.y < y0 + vh + 30 && !(e.def.water && World.waterAt(e.x, e.y) > 1) && this.perto(e.x, e.y, [2, 24, 56])) { k++; vira(e.y, q => drawEnt(q, e)); } Gfx.nf = n;
+    let k = 0; for (const e of G.ents) if (k < 5 && !e.segs && !e.dead && e.x > x0 - 60 && e.x < x0 + vw + 60 && e.y > y0 - 90 && e.y < y0 + vh + 30 && !(e.def.water && World.waterAt(e.x, e.y) > 1) && this.perto(e.x, e.y, [2, 24, 56])) { k++; vira(e.y, q => drawEnt(q, e)); } Gfx.nf = n; if (this.barcos) this.barcos(g, z);
     const gl = this.gl; gl.activeTexture(gl.TEXTURE2); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
   },
   // há água na tela? sem água não há o que refletir
