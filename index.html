@@ -7,10 +7,10 @@
 <meta name="theme-color" content="#0d2418">
 <title>Muiraquitã: Lendas da Amazônia</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><circle cx='20' cy='23' r='13' fill='%231f9a63'/><circle cx='13' cy='10' r='6' fill='%2354e0a0'/><circle cx='27' cy='10' r='6' fill='%2354e0a0'/></svg>">
-<link rel="stylesheet" href="css/estilo.css?v=32">
-<link rel="stylesheet" href="css/celular.css?v=32">
-<link rel="stylesheet" href="css/outro.css?v=32"><link rel="stylesheet" href="css/dons.css?v=32">
-<link rel="stylesheet" href="css/loja.css?v=32"><link rel="stylesheet" href="css/arvores.css?v=32"><link rel="stylesheet" href="css/rede.css?v=32"><link rel="stylesheet" href="css/menu.css?v=32">
+<link rel="stylesheet" href="css/estilo.css?v=33">
+<link rel="stylesheet" href="css/celular.css?v=33">
+<link rel="stylesheet" href="css/outro.css?v=33"><link rel="stylesheet" href="css/dons.css?v=33">
+<link rel="stylesheet" href="css/loja.css?v=33"><link rel="stylesheet" href="css/arvores.css?v=33"><link rel="stylesheet" href="css/rede.css?v=33"><link rel="stylesheet" href="css/menu.css?v=33">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="img/icone-180.png">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Muiraquitã">
@@ -50,7 +50,7 @@
 <section id="habil" class="tela painel" hidden><div class="cx"><header><h2>Habilidades</h2><span id="hbPts"></span><button class="x" data-fechar>Fechar</button></header><div id="arvores"></div><div id="hbInfo"></div><button id="hbReset" class="b2">Devolver todos os pontos</button></div></section>
 <section id="diario" class="tela painel" hidden><div class="cx"><header><h2>Diário</h2><button class="x" data-fechar>Fechar</button></header><div class="duas"><div id="dHist"></div><div id="dPag"></div></div></div></section>
 <section id="mochila" class="tela painel" hidden><div class="cx"><header><h2>Mochila e fabricação</h2><button class="x" data-fechar>Fechar</button></header><div class="duas"><div><h3>Seus itens</h3><div id="itens"></div><div id="poderes"></div></div><div><h3>Fabricar</h3><div id="receitas"></div></div></div></div></section>
-<section id="mapa" class="tela painel" hidden><div class="cx"><header><h2>Mapa da floresta</h2><button class="x" data-fechar>Fechar</button></header><canvas id="mapao" width="900" height="900"></canvas><p class="leg">As áreas escuras ainda não foram exploradas. Os símbolos marcam os lugares da sua jornada.</p></div></section>
+<section id="mapa" class="tela painel" hidden><div class="cx"><header><h2>Mapa da floresta</h2><button class="x" data-fechar>Fechar</button></header><canvas id="mapao" width="900" height="900"></canvas><p class="leg">As áreas escuras ainda não foram exploradas. Os símbolos marcam os lugares da sua jornada.</p><p id="mapVenc" hidden></p></div></section>
 <section id="fala" class="tela" hidden><div class="cx"><h2>Dona Jaci</h2><p></p><div class="bts"><button id="falaPed" hidden>Entregar pedido</button><button id="falaTroca">Trocar itens</button><button data-fechar id="falaOk">Seguir viagem</button></div></div></section>
 <section id="arca" class="tela painel" hidden><div class="cx"><header><h2>Arca</h2><button class="x" data-fechar>Fechar</button></header><div id="arcaV" class="duas"></div></div></section>
 <section id="semente" class="tela" hidden><div class="cx"><h2>O que você quer plantar?</h2><div id="semL" class="gd"></div><button data-fechar class="b2">Voltar</button></div></section>
@@ -58,41 +58,42 @@
 <section id="pausa" class="tela" hidden><div class="cx"><h2>Pausado</h2><div class="col"><button data-fechar>Voltar ao jogo</button><button id="habilB">Habilidades</button><button id="diarioB">Diário</button><button class="grafB"></button><button class="somB"></button><button class="deitB" hidden></button><button class="telaB"></button><button id="sair">Salvar e sair</button></div><p class="teclas"><span><kbd>1</kbd> a <kbd>0</kbd> armas</span><span><kbd>Q</kbd> comer</span><span><kbd>R</kbd> beber</span><span><kbd>F</kbd> curar</span><span><kbd>E</kbd> usar</span><span><kbd>H</kbd> construir</span><span><kbd>Espaço</kbd> desviar</span><span><kbd>Y</kbd><kbd>U</kbd><kbd>N</kbd> poderes</span><span><kbd>L</kbd> escolher poderes</span></p></div></section>
 <section id="morte" class="tela" hidden><div class="cx"><h2>A floresta venceu desta vez</h2><p></p><button id="renascer">Acordar na última rede</button></div></section>
 <section id="vitoria" class="tela" hidden><div class="cx"><h2>A Cobra Grande voltou a dormir</h2><p></p><button id="seguir">Continuar explorando</button></div></section>
-<script src="js/tela.js?v=32"></script><script src="js/teclas.js?v=32"></script><script src="js/util.js?v=32"></script><script src="js/regioes.js?v=32"></script><script src="js/world.js?v=32"></script><script src="js/sprites.js?v=32"></script><script src="js/graficos.js?v=32"></script><script src="js/data.js?v=32"></script><script src="js/audio.js?v=32"></script><script src="js/combat.js?v=32"></script><script src="js/entities.js?v=32"></script><script src="js/magia.js?v=32"></script><script src="js/rata.js?v=32"></script><script src="js/arte.js?v=32"></script><script src="js/aves.js?v=32"></script><script src="js/heroi.js?v=32"></script><script src="js/seres.js?v=32"></script><script src="js/esculpe.js?v=32"></script><script src="js/gente.js?v=32"></script><script src="js/cenario.js?v=32"></script><script src="js/cenario2.js?v=32"></script><script src="js/cidade.js?v=32"></script><script src="js/predios.js?v=32"></script><script src="js/lendas.js?v=32"></script><script src="js/lendas2.js?v=32"></script><script src="js/duelos.js?v=32"></script><script src="js/game.js?v=32"></script><script src="js/ui.js?v=32"></script><script src="js/historia.js?v=32"></script><script src="js/tutorial.js?v=32"></script><script src="js/viagem.js?v=32"></script><script src="js/telas.js?v=32"></script><script src="js/itens.js?v=32"></script><script src="js/eventos.js?v=32"></script><script src="js/chefes.js?v=32"></script><script src="js/delirio.js?v=32"></script><script src="js/explora.js?v=32"></script><script src="js/oficina.js?v=32"></script><script src="js/base.js?v=32"></script><script src="js/vila.js?v=32"></script><script src="js/bichos.js?v=32"></script><script src="js/voo.js?v=32"></script><script src="js/queda.js?v=32"></script><script src="js/abertura.js?v=32"></script><script src="js/lente.js?v=32"></script><script src="js/trilha.js?v=32"></script><script src="js/filme.js?v=32"></script><script src="js/moradores.js?v=32"></script><script src="js/gruta.js?v=32"></script>
-<script src="js/teju.js?v=32"></script>
-<script src="js/egito.js?v=32"></script>
-<script src="js/barco.js?v=32"></script>
-<script src="js/deuses.js?v=32"></script>
-<script src="js/deuses2.js?v=32"></script>
-<script src="js/cleopatra.js?v=32"></script>
-<script src="js/nilo.js?v=32"></script>
-<script src="js/moradas.js?v=32"></script>
-<script src="js/ambiente.js?v=32"></script>
-<script src="js/areias.js?v=32"></script>
-<script src="js/entradas.js?v=32"></script>
-<script src="js/feras2.js?v=32"></script><script src="js/achados.js?v=32"></script><script src="js/encontros.js?v=32"></script>
-<script src="js/outro.js?v=32"></script><script src="js/memorias.js?v=32"></script><script src="js/tumba.js?v=32"></script><script src="js/ammit.js?v=32"></script><script src="js/heka.js?v=32"></script><script src="js/chegada.js?v=32"></script><script src="js/musica.js?v=32"></script>
-<script src="js/grecia.js?v=32"></script><script src="js/grecia-arte.js?v=32"></script><script src="js/egeu.js?v=32"></script><script src="js/olimpo.js?v=32"></script><script src="js/olimpo2.js?v=32"></script><script src="js/olimpo3.js?v=32"></script><script src="js/arenas.js?v=32"></script><script src="js/zeusfim.js?v=32"></script><script src="js/cidades.js?v=32"></script><script src="js/gentevila.js?v=32"></script>
-<script src="js/norte.js?v=32"></script><script src="js/norte-arte.js?v=32"></script><script src="js/norte-itens.js?v=32"></script><script src="js/norte-bichos.js?v=32"></script><script src="js/asgard.js?v=32"></script><script src="js/asgard2.js?v=32"></script><script src="js/norte-arenas.js?v=32"></script><script src="js/ragnarok.js?v=32"></script><script src="js/norte-gente.js?v=32"></script>
-<script src="js/submundo.js?v=32"></script><script src="js/submundo-arte.js?v=32"></script><script src="js/submundo-chefes.js?v=32"></script><script src="js/submundo-lutas.js?v=32"></script>
-<script src="js/efeitos.js?v=32"></script><script src="js/palcos.js?v=32"></script><script src="js/cinema.js?v=32"></script>
-<script src="js/tocha.js?v=32"></script>
-<script src="js/dons.js?v=32"></script><script src="js/dons2.js?v=32"></script><script src="js/dons3.js?v=32"></script><script src="js/dons4.js?v=32"></script><script src="js/norte-dons.js?v=32"></script><script src="js/submundo-dons.js?v=32"></script>
-<script src="js/feras3.js?v=32"></script>
-<script src="js/clima2.js?v=32"></script>
-<script src="js/arvores.js?v=32"></script><script src="js/arvoretela.js?v=32"></script><script src="js/norte-arvore.js?v=32"></script>
-<script src="js/escultor.js?v=32"></script>
-<script src="js/bichos3d.js?v=32"></script>
-<script src="js/deuses3d.js?v=32"></script>
-<script src="js/lendas3d.js?v=32"></script><script src="js/norte3d.js?v=32"></script><script src="js/submundo3d.js?v=32"></script>
-<script src="js/mobvivo.js?v=32"></script>
-<script src="js/menu-pecas.js?v=32"></script><script src="js/menu.js?v=32"></script>
-<script src="js/celular.js?v=32"></script>
-<script src="js/ajustes.js?v=32"></script><script src="js/conquistas.js?v=32"></script><script src="js/jogos.js?v=32"></script><script src="js/controle.js?v=32"></script>
-<script src="js/ceu.js?v=32"></script><script src="js/mares.js?v=32"></script>
-<script src="js/loja.js?v=32"></script>
-<script src="js/fio.js?v=32"></script><script src="js/rede.js?v=32"></script>
-<script src="js/provar.js?v=32"></script>
-<script src="js/olho.js?v=32"></script><script src="js/sensacao.js?v=32"></script>
+<script src="js/tela.js?v=33"></script><script src="js/teclas.js?v=33"></script><script src="js/util.js?v=33"></script><script src="js/regioes.js?v=33"></script><script src="js/world.js?v=33"></script><script src="js/sprites.js?v=33"></script><script src="js/graficos.js?v=33"></script><script src="js/data.js?v=33"></script><script src="js/audio.js?v=33"></script><script src="js/combat.js?v=33"></script><script src="js/entities.js?v=33"></script><script src="js/magia.js?v=33"></script><script src="js/rata.js?v=33"></script><script src="js/arte.js?v=33"></script><script src="js/aves.js?v=33"></script><script src="js/heroi.js?v=33"></script><script src="js/seres.js?v=33"></script><script src="js/esculpe.js?v=33"></script><script src="js/gente.js?v=33"></script><script src="js/cenario.js?v=33"></script><script src="js/cenario2.js?v=33"></script><script src="js/cidade.js?v=33"></script><script src="js/predios.js?v=33"></script><script src="js/lendas.js?v=33"></script><script src="js/lendas2.js?v=33"></script><script src="js/duelos.js?v=33"></script><script src="js/game.js?v=33"></script><script src="js/ui.js?v=33"></script><script src="js/historia.js?v=33"></script><script src="js/tutorial.js?v=33"></script><script src="js/viagem.js?v=33"></script><script src="js/telas.js?v=33"></script><script src="js/itens.js?v=33"></script><script src="js/eventos.js?v=33"></script><script src="js/chefes.js?v=33"></script><script src="js/delirio.js?v=33"></script><script src="js/explora.js?v=33"></script><script src="js/oficina.js?v=33"></script><script src="js/base.js?v=33"></script><script src="js/vila.js?v=33"></script><script src="js/bichos.js?v=33"></script><script src="js/voo.js?v=33"></script><script src="js/queda.js?v=33"></script><script src="js/abertura.js?v=33"></script><script src="js/lente.js?v=33"></script><script src="js/trilha.js?v=33"></script><script src="js/filme.js?v=33"></script><script src="js/moradores.js?v=33"></script><script src="js/gruta.js?v=33"></script>
+<script src="js/teju.js?v=33"></script>
+<script src="js/egito.js?v=33"></script>
+<script src="js/barco.js?v=33"></script>
+<script src="js/deuses.js?v=33"></script>
+<script src="js/deuses2.js?v=33"></script>
+<script src="js/cleopatra.js?v=33"></script>
+<script src="js/nilo.js?v=33"></script>
+<script src="js/moradas.js?v=33"></script>
+<script src="js/ambiente.js?v=33"></script>
+<script src="js/areias.js?v=33"></script>
+<script src="js/entradas.js?v=33"></script>
+<script src="js/feras2.js?v=33"></script><script src="js/achados.js?v=33"></script><script src="js/encontros.js?v=33"></script>
+<script src="js/outro.js?v=33"></script><script src="js/memorias.js?v=33"></script><script src="js/tumba.js?v=33"></script><script src="js/ammit.js?v=33"></script><script src="js/heka.js?v=33"></script><script src="js/chegada.js?v=33"></script><script src="js/musica.js?v=33"></script>
+<script src="js/grecia.js?v=33"></script><script src="js/grecia-arte.js?v=33"></script><script src="js/egeu.js?v=33"></script><script src="js/olimpo.js?v=33"></script><script src="js/olimpo2.js?v=33"></script><script src="js/olimpo3.js?v=33"></script><script src="js/arenas.js?v=33"></script><script src="js/zeusfim.js?v=33"></script><script src="js/cidades.js?v=33"></script><script src="js/gentevila.js?v=33"></script>
+<script src="js/norte.js?v=33"></script><script src="js/norte-arte.js?v=33"></script><script src="js/norte-itens.js?v=33"></script><script src="js/norte-bichos.js?v=33"></script><script src="js/asgard.js?v=33"></script><script src="js/asgard2.js?v=33"></script><script src="js/norte-arenas.js?v=33"></script><script src="js/ragnarok.js?v=33"></script><script src="js/norte-gente.js?v=33"></script>
+<script src="js/submundo.js?v=33"></script><script src="js/submundo-arte.js?v=33"></script><script src="js/submundo-chefes.js?v=33"></script><script src="js/submundo-lutas.js?v=33"></script>
+<script src="js/efeitos.js?v=33"></script><script src="js/palcos.js?v=33"></script><script src="js/cinema.js?v=33"></script>
+<script src="js/tocha.js?v=33"></script>
+<script src="js/dons.js?v=33"></script><script src="js/dons2.js?v=33"></script><script src="js/dons3.js?v=33"></script><script src="js/dons4.js?v=33"></script><script src="js/norte-dons.js?v=33"></script><script src="js/submundo-dons.js?v=33"></script>
+<script src="js/feras3.js?v=33"></script>
+<script src="js/clima2.js?v=33"></script>
+<script src="js/arvores.js?v=33"></script><script src="js/arvoretela.js?v=33"></script><script src="js/norte-arvore.js?v=33"></script>
+<script src="js/escultor.js?v=33"></script>
+<script src="js/bichos3d.js?v=33"></script>
+<script src="js/deuses3d.js?v=33"></script>
+<script src="js/lendas3d.js?v=33"></script><script src="js/norte3d.js?v=33"></script><script src="js/submundo3d.js?v=33"></script>
+<script src="js/mobvivo.js?v=33"></script>
+<script src="js/menu-pecas.js?v=33"></script><script src="js/menu.js?v=33"></script>
+<script src="js/celular.js?v=33"></script>
+<script src="js/ajustes.js?v=33"></script><script src="js/conquistas.js?v=33"></script><script src="js/jogos.js?v=33"></script><script src="js/controle.js?v=33"></script>
+<script src="js/ceu.js?v=33"></script><script src="js/mares.js?v=33"></script>
+<script src="js/loja.js?v=33"></script>
+<script src="js/fio.js?v=33"></script><script src="js/rede.js?v=33"></script>
+<script src="js/provar.js?v=33"></script>
+<script src="js/mapachefes.js?v=33"></script>
+<script src="js/olho.js?v=33"></script><script src="js/sensacao.js?v=33"></script>
 </body>
 </html>

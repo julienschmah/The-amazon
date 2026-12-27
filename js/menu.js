@@ -12,7 +12,7 @@ const Menu = {
   ],
   D: 11, i: 0, de: -1, k: 1, t: 0, mx: 0, my: 0, img: {}, vis: false, calmo: matchMedia('(prefers-reduced-motion:reduce)').matches,
   // ---------- imagens: no celular só ficam na memória a cena atual e as vizinhas ----------
-  pega(n) { let q = this.img[n]; if (!q) { q = this.img[n] = new Image(); q.decoding = 'async'; q.src = 'img/menu/' + n + '.webp?v=32'; q.pt = 0; (q.decode ? q.decode() : new Promise((a, b) => { q.onload = a; q.onerror = b; })).then(() => { q.pt = 1; }, () => { q.pt = -1; }); } return q; },
+  pega(n) { let q = this.img[n]; if (!q) { q = this.img[n] = new Image(); q.decoding = 'async'; q.src = 'img/menu/' + n + '.webp?v=33'; q.pt = 0; (q.decode ? q.decode() : new Promise((a, b) => { q.onload = a; q.onerror = b; })).then(() => { q.pt = 1; }, () => { q.pt = -1; }); } return q; },
   NAVIO: { egito: 'barca', grecia: 'argo', norte: 'drakkar' },
   nomes(i) { const id = this.M[i].id, L = ['f', 'm', 'p', ...Object.keys(PecasMenu[id])].map(k => id + '-' + k); if (this.NAVIO[id]) L.push(this.NAVIO[id]); return L; },
   pronta(i) { let r = true; for (const n of this.nomes(i)) if (!this.pega(n).pt) r = false; return r && this.img[this.M[i].id + '-f'].pt > 0; },
