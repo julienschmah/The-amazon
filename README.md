@@ -8,6 +8,7 @@ Sua mãe, a pesquisadora Luara, sumiu procurando Ratanabá. Colha, cace, fabriqu
 
 ## O que tem no jogo
 
+- Menu inicial que passeia pelos seis mundos (Amazônia, Ratanabá, Egito, Grande Pirâmide, Grécia e Norte), com uma faixa que mostra os chefes já vencidos em cada um. As cenas ficam em `img/menu` e são refeitas com `node ferramentas/pintar-menu.js`.
 - Você começa sem nada. A história abre com a queda de um teco-teco na mata, com avião, nuvens e floresta em três dimensões, e um tutorial de 14 passos ensina a fazer armas, armadura e comida.
 - Segunda fase, o Egito Antigo: quando a Amazônia fica em paz, um barco resgata você e atravessa o tempo até a época em que as pirâmides estavam subindo. Cinco obras com capatazes para libertar, nove deuses com coleira de ouro (Sobek, Bastet, Tot, Anúbis, Hórus, Ísis, Osíris, Set e Rá) e Cleópatra no fim.
 - O Egito começa do zero: nível 0, mochila vazia, e só materiais, receitas, comidas, armas e armaduras de lá. As coisas da Amazônia ficam guardadas no barco e voltam com você.
