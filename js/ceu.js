@@ -7,7 +7,7 @@ const Ceu = {
   VS: '#version 300 es\nin vec2 a;out vec2 uv;void main(){uv=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0.,1.);}',
   FS: `#version 300 es
 precision highp float;precision highp sampler2D;
-in vec2 uv;out vec4 o;uniform sampler2D N,A,F;uniform vec4 V;uniform vec2 O;uniform vec3 S,D;uniform float T,PS;
+in vec2 uv;out vec4 o;uniform sampler2D N,A,F;uniform vec4 V;uniform vec2 O;uniform vec3 S,D;uniform float T,PS;uniform vec3 R0,R1,PD;uniform vec2 BR;
 // N ruído, A água e pedra em volta da tela, F o que se reflete. V a parte do mapa na tela, S direção do sol ou da lua, D: noite, hora dourada, força da tempestade
 vec4 nz(vec2 p){vec2 i=floor(p),f=p-i;f=f*f*(3.-2.*f);return texture(N,(i+f+.5)/256.);}
 vec4 rd(vec2 i){return texelFetch(N,ivec2(mod(i,256.)),0);}
@@ -33,13 +33,17 @@ void main(){
     vec3 r=normalize(vec3((uv.x-.5)*1.15-n.x*.62,.80,.72+(.5-uv.y)*.95+n.y*.62));vec2 par=V.xy*.012;float nu;vec3 s=ceu(r,par,nu);
     float gl=max(dot(r,S),0.),br=(pow(gl,420.)*8.+pow(gl,60.)*mix(.07,.20,D.y))*mix(.36,1.,D.y);vec2 cp=p*vec2(5.,8.)+n*5.+vec2(T*.12,0.);vec4 rr=rd(floor(cp));float fa=smoothstep(.33,.05,length(fract(cp)-.5))*step(.86,rr.x)*pow(max(sin(T*(1.+rr.y*2.4)+rr.z*40.),0.),9.)*smoothstep(.55,.96,gl);
     if(PS<.5){
-      float dia=mix(1.,.16,D.x);vec3 fu=mix(vec3(.12,.36,.31),vec3(.008,.085,.125),smoothstep(-.1,1.7,w))*mix(vec3(1.),vec3(1.25,.72,.62),D.y)*dia;
+      float dia=mix(1.,.16,D.x);vec3 fu=mix(R0,R1,smoothstep(-.1,1.7,w))*mix(vec3(1.),vec3(1.25,.72,.62),D.y)*dia;
       float ca=nz(p*2.1+n*1.6+vec2(T*.13,T*.1)).x-nz(p*2.3-n*1.4-vec2(T*.11,-T*.12)).y;fu+=vec3(.42,.55,.40)*smoothstep(.09,.0,abs(ca))*(1.-smoothstep(.1,1.3,w))*dia*.42;
-      float fr=clamp(.40+.26*(1.-uv.y)+dot(n,vec2(.2,-.62)),.16,.86);c=mix(fu,s,fr)+sol*(br*mix(1.,.3,D.x)*(1.-nu*.8)+fa*2.4);
+      float fr=clamp(.40+.26*(1.-uv.y)+dot(n,vec2(.2,-.62)),.16,.86)*(BR.x>0.?mix(BR.y>0.?.58:.46,1.,D.x):1.);br*=BR.x>0.?mix(.4,1.,max(D.x,D.y)):1.;c=mix(fu,s,fr)+sol*(br*mix(1.,.3,D.x)*(1.-nu*.8)+fa*2.4);
       // parede de pedra refletida ao pé da falésia
       vec2 pr=p+n*vec2(.6,.35);float h=9.;for(int i=1;i<15;i++){float t=float(i)*.34;if(mapa(pr-vec2(0.,t)).y>0.){h=t;break;}}
-      if(h<5.){h=max(h-1.75,0.);float z=h+.2*nz(pr*1.2).x,f=fract(z*2.9);vec3 k=mix(vec3(.13,.06,.03),vec3(.36,.19,.09),smoothstep(0.,.3,f)*smoothstep(1.,.6,f))*mix(1.,.2,D.x);c=mix(c,k,smoothstep(2.9,1.7,h)*.78);}
+      if(h<5.){h=max(h-1.75,0.);float z=h+.2*nz(pr*1.2).x,f=fract(z*2.9);vec3 k=mix(vec3(.13,.06,.03),vec3(.36,.19,.09),smoothstep(0.,.3,f)*smoothstep(1.,.6,f))*mix(1.,.2,D.x);k=mix(vec3(dot(k,vec3(.33))),k,PD.x)*PD.yzz;c=mix(c,k,smoothstep(2.9,1.7,h)*.78);}
       vec4 q=refl(p,h0);vec3 qc=q.rgb/max(q.a,.02);qc*=qc;c=mix(c,qc*mix(vec3(.78,.86,.88),vec3(.42,.5,.62),D.x)+fu*.12,q.a*(.70+.14*smoothstep(-.5,.5,n.y)));
+      // espuma: línguas que vão e vêm na margem e cristas no mar aberto
+      if(BR.x>0.){float on=w-.16-.14*sin(T*.7+nz(p*.35).x*9.),re=nz(p*3.1+vec2(T*.15,-T*.1)).x*.6+nz(p*7.3-vec2(T*.2,0.)).y*.4,es=smoothstep(.22,.0,abs(on)+(re-.5)*.34)*smoothstep(-.12,.02,w);
+        es+=smoothstep(.1,.0,abs(w-.62-.1*sin(T*.7+1.6+nz(p*.35).x*9.))+(re-.38)*.3)*.55;es*=BR.x;es+=smoothstep(.80,.93,nz(p*vec2(.5,1.1)+vec2(T*.1,T*.16)).x*.55+re*.5)*BR.y*smoothstep(1.4,3.,w);
+        c=mix(c,vec3(.95,.98,1.)*mix(mix(vec3(1.),vec3(1.2,.8,.6),D.y),vec3(.12,.16,.26),D.x),clamp(es,0.,.86));}
       c=c*(2.51*c+.03)/(c*(2.43*c+.59)+.14);c=pow(clamp(c,0.,1.),vec3(1./2.2));o=vec4(c,1.);return;}
     vec4 q=refl(p,h0);float li=(1.-q.a*.85)*mask;c+=sol*(pow(gl,420.)*mix(.7,1.2,D.y)*(1.-nu*.8)*mix(1.,.5,D.x)+fa*mix(.5,.6,D.x))*li;
     if(D.x>.02)c+=(astros(r,par,nu)*.95+s*.55)*D.x*li;
@@ -60,28 +64,34 @@ void main(){
     if (this.ok !== 'meio') return this.ok === true; const gl = this.gl, p = this.p; if (this.par && !gl.isContextLost() && !gl.getProgramParameter(p, this.par.COMPLETION_STATUS_KHR)) return false; try {
       if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(p) || gl.getShaderInfoLog(gl.getAttachedShaders(p)[1]) || 'programa');
       gl.useProgram(p); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); const l = gl.getAttribLocation(p, 'a'); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 2, gl.FLOAT, false, 0, 0);
-      this.u = {}; for (const n of ['V', 'O', 'S', 'D', 'T', 'PS']) this.u[n] = gl.getUniformLocation(p, n); 'NAF'.split('').forEach((n, i) => gl.uniform1i(gl.getUniformLocation(p, n), i));
+      this.u = {}; for (const n of ['V', 'O', 'S', 'D', 'T', 'PS', 'R0', 'R1', 'PD', 'BR']) this.u[n] = gl.getUniformLocation(p, n); 'NAF'.split('').forEach((n, i) => gl.uniform1i(gl.getUniformLocation(p, n), i));
       this.tx = [0, 1, 2].map(i => { const t = gl.createTexture(), w = i ? gl.CLAMP_TO_EDGE : gl.REPEAT; gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t); for (const [a, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, w], [gl.TEXTURE_WRAP_T, w]]) gl.texParameteri(gl.TEXTURE_2D, a, v); return t; });
       const R = rng(4127), d = new Float32Array(256 * 256 * 4); for (let i = 0; i < d.length; i++) d[i] = R(); gl.activeTexture(gl.TEXTURE0); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, 256, 256, 0, gl.RGBA, gl.FLOAT, d); this.mk = null; this.ok = true;
     } catch (e) { console.warn('Céu desligado: ' + e.message); this.ok = false; } return this.ok === true;
   },
-  vale() { return World.map === 'egito' && Gfx.hq && G.p && this.pronto(); },
+  // cor da água: rasa, funda; pedra da margem [cor, luz, azul]; espuma [margem, mar aberto]
+  AG: {
+    egito: [[.12, .36, .31], [.008, .085, .125], [1, 1, 1], [0, 0]], mata: [[.17, .24, .10], [.022, .075, .058], [.5, .8, .8], [.35, 0]],
+    grecia: [[.10, .52, .50], [.004, .11, .23], [.35, 1.7, 1.75], [.9, .4]], norte: [[.10, .25, .29], [.006, .05, .095], [.15, 1, 1.12], [.7, .45]]
+  },
+  pedra: (x, y) => World.muro ? World.sample(World.muro, x, y) : -9,
+  vale() { return !!this.AG[World.map] && Gfx.hq && G.p && this.pronto(); },
   // onde está o sol: nasce de um lado, passa alto e se põe do outro; à noite é a lua
   sol() {
     const c = G.clock, n = nightAmt(), dia = n < .5, u = dia ? clamp(c / .64, 0, 1) : clamp((c - .66) / .34, 0, 1), x = lerp(.8, -.8, u), y = .42 + .95 * Math.sin(Math.PI * u) * (dia ? 1 : .55), l = hyp(x, y, .8), g = clamp(Math.max(smooth(.42, .58, c) * (1 - smooth(.66, .72, c)), 1 - smooth(.03, .15, c)), 0, 1); return { s: [x / l, y / l, .8 / l], n, g };
   },
   // a água, a pedra e a direção da luz mudam pouco: só reenvia o mapa quando a câmera anda meio bloco
   mapa(x0, y0) {
-    const X = Math.floor(x0 / T * 2) - 10, Y = Math.floor(y0 / T * 2) - 10, k = X + '_' + Y; if (this.mk === k && this.mo === World.grid) return; this.mk = k; this.mo = World.grid; const W = this.MW, H = this.MH, n = World.GN, d = this.md || (this.md = new Float32Array(W * H * 4)); for (let j = 0, o = 0; j < H; j++) for (let i = 0; i < W; i++, o += 4) { const q = clamp(Y + j, 0, n - 1) * n + clamp(X + i, 0, n - 1); d[o] = World.grid[q]; d[o + 1] = World.muro[q]; }
+    const X = Math.floor(x0 / T * 2) - 10, Y = Math.floor(y0 / T * 2) - 10, k = X + '_' + Y; if (this.mk === k && this.mo === World.grid) return; this.mk = k; this.mo = World.grid; const W = this.MW, H = this.MH, n = World.GN, d = this.md || (this.md = new Float32Array(W * H * 4)); for (let j = 0, o = 0; j < H; j++) for (let i = 0; i < W; i++, o += 4) { const q = clamp(Y + j, 0, n - 1) * n + clamp(X + i, 0, n - 1); d[o] = World.grid[q]; d[o + 1] = World.muro ? World.muro[q] : -9; }
     const gl = this.gl; gl.activeTexture(gl.TEXTURE1); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, W, H, 0, gl.RGBA, gl.FLOAT, d); this.ox = X / 2; this.oy = Y / 2;
   },
-  perto: (x, y, a) => a.some(q => World.waterAt(x, y + q) > .08 && Egito.pedra(x, y + q) < 0),
+  perto: (x, y, a) => a.some(q => World.waterAt(x, y + q) > .08 && Ceu.pedra(x, y + q) < 0),
   // figuras de ponta-cabeça: árvores, templos, barcos, o herói e quem estiver na margem
   espelho(x0, y0, vw, vh, w, h) {
     const c = this.rf || (this.rf = mkCanvas(1, 1)); if (c.width !== w || c.height !== h) { c.width = w; c.height = h; } const g = c.getContext('2d'), z = w / vw, L = []; g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, w, h);
     World.query(x0 - 260, y0 - 380, x0 + vw + 260, y0 + vh + 40, o => { const d = ODEF[o.type]; if (d.flat || !(d.tall || d.build || REFLETE.has(o.type))) return; if (o.rn === undefined) o.rn = this.perto(o.x, o.y, [4, 26, 60, 110, 170]); if (o.rn) L.push(o); }); L.sort((a, b) => a.y - b.y);
     for (const o of L) { const s = Spr.get(o.type, o.v); g.setTransform(o.s * z, 0, 0, -o.s * .82 * z, (o.x - x0) * z, (o.y + (o.type === 'barcae' || o.type === 'barcom' ? 46 * o.s : 3) - y0) * z); g.drawImage(s.c, -s.w / 2, -s.ay, s.w, s.h); }
-    for (const o of Vivos.L) if (o.k === 'barco' && Math.abs(o.x - x0 - vw / 2) < vw / 2 + 200 && Math.abs(o.y - y0 - vh / 2) < vh / 2 + 300) { const s = Spr.get('barcae', o.v % 3); g.setTransform(o.f * z, 0, 0, -.82 * z, (o.x - x0) * z, (o.y + 46 - y0) * z); g.drawImage(s.c, -s.w / 2, -s.ay, s.w, s.h); }
+    if (World.map === 'egito') for (const o of Vivos.L) if (o.k === 'barco' && Math.abs(o.x - x0 - vw / 2) < vw / 2 + 200 && Math.abs(o.y - y0 - vh / 2) < vh / 2 + 300) { const s = Spr.get('barcae', o.v % 3); g.setTransform(o.f * z, 0, 0, -.82 * z, (o.x - x0) * z, (o.y + 46 - y0) * z); g.drawImage(s.c, -s.w / 2, -s.ay, s.w, s.h); }
     const vira = (y, fn) => { g.save(); g.setTransform(z, 0, 0, -.86 * z, -x0 * z, (y + 2 - y0 + y * .86) * z); try { fn(g); } finally { g.restore(); } }, p = G.p; let n = Gfx.nf; if (!p.deep && this.perto(p.x, p.y, [2, 22, 48, 80])) vira(p.y, drawPlayer);
     let k = 0; for (const e of G.ents) if (k < 5 && !e.segs && !e.dead && e.x > x0 - 60 && e.x < x0 + vw + 60 && e.y > y0 - 90 && e.y < y0 + vh + 30 && !(e.def.water && World.waterAt(e.x, e.y) > 1) && this.perto(e.x, e.y, [2, 24, 56])) { k++; vira(e.y, q => drawEnt(q, e)); } Gfx.nf = n;
     const gl = this.gl; gl.activeTexture(gl.TEXTURE2); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
@@ -89,7 +99,7 @@ void main(){
   // há água na tela? sem água não há o que refletir
   temAgua(x0, y0, vw, vh) { for (let j = 0; j <= 8; j++) for (let i = 0; i <= 14; i++) if (World.waterAt(x0 + vw * i / 14, y0 + vh * j / 8) > -.4) return true; return false; },
   passo(ps, x0, y0, vw, vh, w, h) {
-    const gl = this.gl, c = this.cv, q = this.sol(), u = this.u; if (c.width !== w || c.height !== h) { c.width = w; c.height = h; } gl.viewport(0, 0, w, h); gl.uniform4f(u.V, x0 / T, y0 / T, vw / T, vh / T); gl.uniform2f(u.O, this.ox, this.oy); gl.uniform3f(u.S, ...q.s); gl.uniform3f(u.D, q.n, q.g, Egito.areia); gl.uniform1f(u.T, G.t % 3600); gl.uniform1f(u.PS, ps); gl.drawArrays(gl.TRIANGLES, 0, 3);
+    const gl = this.gl, c = this.cv, q = this.sol(), u = this.u; if (c.width !== w || c.height !== h) { c.width = w; c.height = h; } gl.viewport(0, 0, w, h); gl.uniform4f(u.V, x0 / T, y0 / T, vw / T, vh / T); gl.uniform2f(u.O, this.ox, this.oy); gl.uniform3f(u.S, ...q.s); gl.uniform3f(u.D, q.n, q.g, World.map === 'egito' ? Egito.areia : World.map === 'norte' ? 0 : G.rain * .25); const A = this.AG[World.map]; gl.uniform3f(u.R0, ...A[0]); gl.uniform3f(u.R1, ...A[1]); gl.uniform3f(u.PD, ...A[2]); gl.uniform2f(u.BR, ...A[3]); gl.uniform1f(u.T, G.t % 3600); gl.uniform1f(u.PS, ps); gl.drawArrays(gl.TRIANGLES, 0, 3);
   },
   agua(g, x0, y0, vw, vh) {
     this.molha = this.temAgua(x0, y0, vw, vh); this.mapa(x0, y0); if (!this.molha) { g.fillStyle = '#0d4654'; g.fillRect(x0, y0, vw, vh); return; } const d = (touch.on ? 2.2 : 1.6) * this.q, w = Math.ceil(G.W / d), h = Math.ceil(G.H / d); this.espelho(x0, y0, vw, vh, Math.ceil(w / 1.4), Math.ceil(h / 1.4)); this.passo(0, x0, y0, vw, vh, w, h);
@@ -116,16 +126,16 @@ const Pegadas = {
     cobra(u, v) { return smooth(2.1, .9, Math.abs(v - Math.sin(u * .33) * 2.6)) * smooth(9.6, 7.4, Math.abs(u)); }
   },
   selo(t, i, m) { // desenho pronto para cada um dos 32 rumos
-    const k = t + i + (m ? 'm' : ''); if (this.S[k]) return this.S[k]; const R = 14, Z = 3, n = R * 2 * Z, c = mkCanvas(n, n), g = c.getContext('2d'), im = g.createImageData(n, n), a = i / 32 * TAU, ca = Math.cos(a), sa = Math.sin(a), f = this.F[t], N = n + 16, M = new Float32Array(N * N), B = new Float32Array(N * N); // o relevo é calculado uma vez só, depois é só somar vizinhos
+    const nv = World.map === 'norte', k = t + i + (m ? 'm' : '') + (nv ? 'n' : ''); if (this.S[k]) return this.S[k]; const R = 14, Z = 3, n = R * 2 * Z, c = mkCanvas(n, n), g = c.getContext('2d'), im = g.createImageData(n, n), a = i / 32 * TAU, ca = Math.cos(a), sa = Math.sin(a), f = this.F[t], N = n + 16, M = new Float32Array(N * N), B = new Float32Array(N * N); // o relevo é calculado uma vez só, depois é só somar vizinhos
     for (let j = 0; j < N; j++) for (let q = 0; q < N; q++) { const x = (q - 7.5) / Z - R, Y = ((j - 7.5) / Z - R) / .74; M[j * N + q] = f(x * ca + Y * sa, (-x * sa + Y * ca) * (m ? -1 : 1)); }
     const V = []; for (let q = 0; q < 8; q++) V.push(Math.round(Math.sin(q * .785) * 4.2) * N + Math.round(Math.cos(q * .785) * 5.1)); for (let j = 6; j < N - 6; j++) for (let q = 6; q < N - 6; q++) { const o = j * N + q; let t = 0; for (const v of V) t += M[o + v]; B[o] = t / 8; }
     const al = o => B[o] * .55 - M[o];
-    for (let j = 0, o = 0; j < n; j++) for (let q = 0; q < n; q++, o += 4) { const k = (j + 8) * N + q + 8, h = M[k], b = B[k]; if (h + b < .01) continue; const gx = (al(k + 2) - al(k - 2)) * .8, gy = (al(k + 2 * N) - al(k - 2 * N)) * .8, l = -(gx * .74 + gy * .68) * 1.25, fu = h * .46, s = clamp(-l, 0, 1) * .8 + fu, p = clamp(l, 0, 1) * .95 * (1 - h * .45), A = Math.min(.95, s + p); if (A < .01) continue; const w = p / (s + p); im.data[o] = lerp(66, 255, w); im.data[o + 1] = lerp(32, 232, w); im.data[o + 2] = lerp(20, 184, w); im.data[o + 3] = A * 255; }
+    for (let j = 0, o = 0; j < n; j++) for (let q = 0; q < n; q++, o += 4) { const k = (j + 8) * N + q + 8, h = M[k], b = B[k]; if (h + b < .01) continue; const gx = (al(k + 2) - al(k - 2)) * .8, gy = (al(k + 2 * N) - al(k - 2 * N)) * .8, l = -(gx * .74 + gy * .68) * 1.25, fu = h * .46, s = clamp(-l, 0, 1) * .8 + fu, p = clamp(l, 0, 1) * .95 * (1 - h * .45), A = Math.min(.95, s + p); if (A < .01) continue; const w = p / (s + p); im.data[o] = lerp(nv ? 58 : 66, 255, w); im.data[o + 1] = lerp(nv ? 84 : 32, nv ? 255 : 232, w); im.data[o + 2] = lerp(nv ? 132 : 20, nv ? 255 : 184, w); im.data[o + 3] = A * 255; }
     g.putImageData(im, 0, 0); return this.S[k] = c;
   },
   C: [0, 0, 0, 0],
   // 0 não marca, 1 areia fofa. Pedra, piso de templo e mato não guardam pegada
-  fofa(x, y) { const w = World.waterAt(x, y); if (w > -.08 || Egito.pedra(x, y) > -.2) return 0; const tx = x / T, ty = y / T, C = this.C; if (Egito.fertil(tx, ty, w) > .5) return w > -1.1 ? .55 : 0; C[0] = C[1] = C[2] = C[3] = 0; Areias.chao(tx, ty, noise(tx * 1.7, ty * 1.7, 5), noise(tx * .35, ty * .35, 6), w, C); return (1 - C[3]) * (1 - smooth(.2, .6, World.trailAt(x, y)) * .55); },
+  fofa(x, y) { const w = World.waterAt(x, y); if (World.map === 'norte') return w > -.08 || Norte.pedra(x, y) > -.2 ? 0 : smooth(.3, .62, Norte.neve(x / T, y / T)); if (w > -.08 || Egito.pedra(x, y) > -.2) return 0; const tx = x / T, ty = y / T, C = this.C; if (Egito.fertil(tx, ty, w) > .5) return w > -1.1 ? .55 : 0; C[0] = C[1] = C[2] = C[3] = 0; Areias.chao(tx, ty, noise(tx * 1.7, ty * 1.7, 5), noise(tx * .35, ty * .35, 6), w, C); return (1 - C[3]) * (1 - smooth(.2, .6, World.trailAt(x, y)) * .55); },
   poe(x, y, a, t, s, m, al = 1) { const f = this.fofa(x, y); if (f < .2) return false; const w = World.waterAt(x, y), L = this.L; L.push({ x, y, i: ((Math.round(a / TAU * 32) % 32) + 32) % 32, t, s, m, f: Math.min(1, f * al), u: smooth(-1.2, -.5, w), v: 1 }); const lim = touch.on ? 260 : 520; if (L.length > lim) L.splice(0, L.length - lim); return true; },
   anda(o, x, y, t, s, passo, lado, al) {
     let q = this.viu.get(o); if (!q) return void this.viu.set(o, { x, y, m: 0 }); const dx = x - q.x, dy = y - q.y, d = hyp(dx, dy); if (d > 90) { q.x = x; q.y = y; return; } if (d < passo) return; q.x = x; q.y = y; q.m ^= 1; const a = Math.atan2(dy / .74, dx), k = lado ? (q.m ? 1 : -1) * lado : 0; if (this.poe(x - Math.sin(a) * k, y + Math.cos(a) * k * .74, a, t, s, q.m, al) && o === G.p) this.poeira(x, y, dx, dy);
@@ -140,11 +150,11 @@ const Pegadas = {
 };
 // ---------- encaixes: só no mapa do Egito ----------
 {
-  const wl = Gfx.waterLayer; Gfx.waterLayer = function (g, x0, y0, vw, vh) { if (World.map !== 'egito') return wl.call(this, g, x0, y0, vw, vh); if (Ceu.vale()) return Ceu.agua(g, x0, y0, vw, vh); wl.call(this, g, x0, y0, vw, vh); if (Areias.ok === true) { g.fillStyle = 'rgba(6,62,80,.55)'; g.fillRect(x0, y0, vw, vh); } };
+  const wl = Gfx.waterLayer; Gfx.waterLayer = function (g, x0, y0, vw, vh) { if (!Ceu.AG[World.map]) return wl.call(this, g, x0, y0, vw, vh); if (Ceu.ok === undefined) Ceu.inicia(); if (Ceu.vale()) return Ceu.agua(g, x0, y0, vw, vh); wl.call(this, g, x0, y0, vw, vh); if (World.map !== 'egito') { if (Ceu.ok !== false) { g.fillStyle = Mares.fundo[World.map]; g.fillRect(x0, y0, vw, vh); } return; } if (Areias.ok === true) { g.fillStyle = 'rgba(6,62,80,.55)'; g.fillRect(x0, y0, vw, vh); } };
   const li = light; light = function (x0, y0, vw, vh, nt) { li(x0, y0, vw, vh, nt); if (Ceu.vale() && Ceu.mk) Ceu.luz(x0, y0, vw, vh); };
-  const dp = drawPrints; drawPrints = function (g, ...a) { dp(g, ...a); if (World.map === 'egito') Pegadas.pinta(g, ...a); };
-  const st = spawnTick; spawnTick = function (dt) { st(dt); if (World.map === 'egito' && G.p) Pegadas.tick(dt); };
+  const dp = drawPrints; drawPrints = function (g, ...a) { dp(g, ...a); if (World.map === 'egito' || World.map === 'norte') Pegadas.pinta(g, ...a); };
+  const st = spawnTick; spawnTick = function (dt) { st(dt); if ((World.map === 'egito' || World.map === 'norte') && G.p) Pegadas.tick(dt); };
   const ini = Areias.inicia; Areias.inicia = function () { Ceu.inicia(); return ini.call(this); };
   // aparelho apertado: primeiro a água fica menos nítida; só depois o jogo baixa os gráficos
-  const au = Gfx.auto; Gfx.auto = function (dt) { if (World.map === 'egito' && this.slow > 2 && Ceu.q < 2 && Ceu.ok === true) { Ceu.q = Ceu.q < 1.4 ? 1.5 : 2; this.slow = 0; } au.call(this, dt); };
+  const au = Gfx.auto; Gfx.auto = function (dt) { if (Ceu.AG[World.map] && this.slow > 2 && Ceu.q < 2 && Ceu.ok === true) { Ceu.q = Ceu.q < 1.4 ? 1.5 : 2; this.slow = 0; } au.call(this, dt); };
 }

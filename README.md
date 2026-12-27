@@ -30,6 +30,9 @@ Sua mãe, a pesquisadora Luara, sumiu procurando Ratanabá. Colha, cace, fabriqu
 - **A Grande Pirâmide por dentro**: liberte a obra, entre pela porta e procure três penas de Maat. Os enigmas só se resolvem olhando pelo Duat. Na câmara do rei espera Ammit, a Devoradora.
 - **Heka**: no Egito as cinco magias são outras (Raio de sol, Boca de areia, Sopro do ankh, Escaravelhos de ouro e Obeliscos do céu).
 - **Cada lenda tem a sua chegada**: o vapor fantasma da Boiúna, os olhos do Boitatá no escuro, o chapéu do Boto na água e mais nove.
+- **Combate com peso**: combo de três golpes com o último mais forte, pausa no impacto, bicho que desequilibra, contador de golpes e esquiva perfeita (desvie no último instante para o tempo ficar lento e o próximo golpe bater mais).
+- **Imagem de cinema**: tochas e fogueiras que fazem sombra, água viva nos quatro mapas, sombra do sol no formato de cada personagem, vento que passa em ondas pelo capim, folhas perto da câmera e cor própria para cada mundo. Num aparelho mais fraco, o jogo baixa os efeitos sozinho. Dá para desligar em Ajustes.
+- Som com direção: cada bicho soa do lado em que está, os passos mudam com o chão e tudo abafa quando a vida está no fim.
 - Trilha sonora tocada na hora: muda com o lugar, o dia e a noite, e cada chefe tem a sua música, que cresce conforme ele perde vida.
 - 11 inimigos com ataques só deles, como Capelobo, Corpo-seco, visagens, gavião-real, tocandiras e caçadores de peles.
 - Mais 33 bichos, muitos deles amigáveis. Dá para montar numa anta e adotar um caramelo.

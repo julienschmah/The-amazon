@@ -12,7 +12,7 @@ const Menu = {
   ],
   D: 11, i: 0, de: -1, k: 1, t: 0, mx: 0, my: 0, img: {}, vis: false, calmo: matchMedia('(prefers-reduced-motion:reduce)').matches,
   // ---------- imagens: no celular só ficam na memória a cena atual e as vizinhas ----------
-  pega(n) { let q = this.img[n]; if (!q) { q = this.img[n] = new Image(); q.decoding = 'async'; q.src = 'img/menu/' + n + '.webp?v=30'; q.pt = 0; (q.decode ? q.decode() : new Promise((a, b) => { q.onload = a; q.onerror = b; })).then(() => { q.pt = 1; }, () => { q.pt = -1; }); } return q; },
+  pega(n) { let q = this.img[n]; if (!q) { q = this.img[n] = new Image(); q.decoding = 'async'; q.src = 'img/menu/' + n + '.webp?v=31'; q.pt = 0; (q.decode ? q.decode() : new Promise((a, b) => { q.onload = a; q.onerror = b; })).then(() => { q.pt = 1; }, () => { q.pt = -1; }); } return q; },
   NAVIO: { egito: 'barca', grecia: 'argo', norte: 'drakkar' },
   nomes(i) { const id = this.M[i].id, L = ['f', 'm', 'p', ...Object.keys(PecasMenu[id])].map(k => id + '-' + k); if (this.NAVIO[id]) L.push(this.NAVIO[id]); return L; },
   pronta(i) { let r = true; for (const n of this.nomes(i)) if (!this.pega(n).pt) r = false; return r && this.img[this.M[i].id + '-f'].pt > 0; },
@@ -78,7 +78,7 @@ const Menu = {
   carrega(fn) { UI.show('carrega'); setTimeout(() => { fn(); if (G.mode !== 'title') { this.vis = false; this.solta(); } }, 60); }
 };
 { // a faixa dos mundos: tocar mostra a paisagem, não leva o jogo até lá
-  const F = $('#mundos'); F.innerHTML = Menu.M.map((m, i) => `<button data-mundo="${i}" style="--c:${m.c}" aria-label="Ver a paisagem: ${m.n}"><img src="img/menu/${m.id}-c.webp?v=30" alt="" draggable="false"><span><b>${m.n}</b><small></small></span><i></i></button>`).join('');
+  const F = $('#mundos'); F.innerHTML = Menu.M.map((m, i) => `<button data-mundo="${i}" style="--c:${m.c}" aria-label="Ver a paisagem: ${m.n}"><img src="img/menu/${m.id}-c.webp?v=31" alt="" draggable="false"><span><b>${m.n}</b><small></small></span><i></i></button>`).join('');
   F.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { Som.init(); Menu.vai(+b.dataset.mundo, 1); } }); F.addEventListener('focusin', e => { const b = e.target.closest('button'); if (b && (document.body.classList.contains('pad') || document.body.classList.contains('foco'))) Menu.vai(+b.dataset.mundo, 1); });
 }
 addEventListener('load', () => { const c = document.createElement('img'); c.id = 'emblema'; c.alt = ''; try { const q = mkCanvas(200, 200), k = q.getContext('2d'); k.scale(5, 5); ICON.muiraquita(k); c.src = q.toDataURL(); $('#titulo .mn').prepend(c); } catch (e) { } });

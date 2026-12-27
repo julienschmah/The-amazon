@@ -39,7 +39,7 @@ const MobVivo = {
   deus(g, e, id) { const r = this.figDeus(e, id); if (!r) return false; e._mz = r; const t = G.t; g.save(); g.translate(0, (e.fly ? -4 : 0) - (/^_(anda|para)/.test(e._dz) ? 0 : Math.sin(t * 2.2) * .8)); this.poe(g, r); g.restore(); return true; },
   // devolve verdadeiro quando desenhou a lenda no lugar do desenho antigo
   lenda(g, e, id) { const o = this.pode() && Deus3[id]; if (!o) return false; if (o.some && o.some(e)) return true; const t = G.t; if (o.outro && o.outro(g, e, t)) return true; g.save(); if (o.dz) o.dz(g, e, t); const r = this.deus(g, e, id); if (r && o.cima) o.cima(g, e, t); g.restore(); return r; },
-  escala() { const z = clamp((G.z || 1) * (this.cel ? 1.05 : 1.2), .7, 3); return Math.ceil(z * 4) / 4; },
+  escala() { const z = clamp((G.z || 1) / (G.drs || 1) * (this.cel ? 1.05 : 1.2), .7, 3); return Math.ceil(z * 4) / 4; },
   // ---------- folhas de figuras: quando enche, a que está há mais tempo sem uso é apagada inteira ----------
   vaga(W, H) {
     const P = this.P; W += 2; H += 2; for (const f of this.folhas) { for (const l of f.L) if (l.h >= H && l.h < H * 1.35 + 6 && l.x + W <= P) { const x = l.x; l.x += W; return [f, x + 1, l.y + 1]; } if (f.y + H <= P) { const l = { y: f.y, h: H, x: W }; f.y += H; f.L.push(l); return [f, 1, l.y + 1]; } }
