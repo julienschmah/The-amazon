@@ -7,6 +7,7 @@ const Provar = {
     if (novo) {
       const s = real, p = s.p; s.tut = 99; s.map = 'mata'; for (const k of [...LORD, ...RLORD, 'arata', 'boiuna', ...(m !== 'egito' ? [...DEUSES, 'cleopatra'] : []), ...(m === 'norte' ? [...OLIMPO, 'cronos'] : [])]) s.done[k] = 1;
       if (m === 'grecia') { s.opened = s.opened || {}; for (const k in s.opened) if (/^gr_/.test(k)) delete s.opened[k]; for (const k of [...OLIMPO, 'cronos']) delete s.done[k]; s.opened.eg_veio = 1; }
+      if (m !== 'egito') { for (const k in s.opened) if (/^su?b_/.test(k)) delete s.opened[k]; for (const k of [...SUBB, 'tifao']) delete s.done[k]; }
       if (m === 'norte') { s.opened = s.opened || {}; for (const k in s.opened) if (/^no_/.test(k) || k === 'noh') delete s.opened[k]; for (const k of [...ASES, 'surtur']) delete s.done[k]; s.opened.eg_veio = s.opened.gr_veio = 1; }
       p.x = World.map === 'mata' ? p.x : 0; if (!p.x) { p.x = s.home.x; p.y = s.home.y; }
       try { localStorage.setItem(K, JSON.stringify(s)); } catch (e) { return UI.msg('Falta espaço no navegador para abrir o teste. Seu jogo está salvo.', '#ff9d7a'); }

@@ -62,3 +62,5 @@ Copa.COR.n = { ceu: ['#060a24', '#1c2c5a', '#5a7aa8'], casca: ['#2a2a36', '#4c4a
   const f = g.createLinearGradient(0, H * .8, 0, H); f.addColorStop(0, 'rgba(8,14,34,0)'); f.addColorStop(1, 'rgba(8,14,34,.6)'); g.fillStyle = f; g.fillRect(0, H * .8, W, H * .2);
 }; }
 { const s = document.createElement('style'); s.textContent = '#habil[data-m=n] .cx{background:#141a33;border-color:#8a94c8}#habil[data-m=n] :is(#hbInfo,.rm,#hbAbas button:not(.on)){background-color:#232c50}#habil[data-m=n] .chf.nao{background:#10152a;border-color:#2c365e}#habil[data-m=n] .b2{background:#3a467e;border-bottom-color:#1a2146}body.tq #habil[data-m=n] header{background:#141a33}'; document.head.appendChild(s); }
+// os guardiões do Submundo também melhoram na árvore da Grécia
+Object.assign(Arvore.DE, { caronte: 'escudo,vento', cerbero: 'fogo,veneno', minos: 'raio,raio', trivia: 'fogo,encanto', megera: 'cura,veneno', tanatos: 'eco,cura', tifao: 'fogo,fogo' }); Object.assign(Arvore.REL, { coleiracerbero: ['dano', 5], coracaotifao: ['dano', 6] });

@@ -7,12 +7,12 @@ const Menu = {
     { id: 'rata', n: 'Ratanabá', l: 'A cidade de pedra e ouro da lenda', p: 'Templos, cristais e guardiões', fx: 1130, c: '#ffd766', m: ['rata'], d: () => ['barao', 'itaguacu', 'arata'] },
     { id: 'egito', n: 'Egito Antigo', l: 'O tempo em que as pirâmides subiam', p: 'O Nilo, o deserto e o Duat', fx: 1190, c: '#ffb04a', m: ['egito'], d: () => Dons.L.e.filter(k => k !== 'ammit') },
     { id: 'tumba', n: 'Grande Pirâmide', l: 'Enigmas no escuro, e algo com fome', p: 'Corredores, enigmas e a câmara do rei', fx: 1150, c: '#ffc46a', m: ['tumba'], d: () => ['ammit'] },
-    { id: 'grecia', n: 'Grécia Antiga', l: 'Deuses acorrentados esperam por você', p: 'Ilhas, templos, o Tártaro e o Olimpo', fx: 1240, c: '#8fd8ff', m: ['grecia'], d: () => Dons.L.g },
+    { id: 'grecia', n: 'Grécia Antiga', l: 'Deuses acorrentados esperam por você', p: 'Ilhas, templos, o Tártaro e o Olimpo', fx: 1240, c: '#8fd8ff', m: ['grecia', 'submundo'], d: () => Dons.L.g },
     { id: 'norte', n: 'Terras do Norte', l: 'Gelo, aurora e o fim dos tempos', p: 'Fiordes, Yggdrasil e Asgard', fx: 1200, c: '#7af0d0', m: ['norte'], d: () => Dons.L.n }
   ],
   D: 11, i: 0, de: -1, k: 1, t: 0, mx: 0, my: 0, img: {}, vis: false, calmo: matchMedia('(prefers-reduced-motion:reduce)').matches,
   // ---------- imagens: no celular só ficam na memória a cena atual e as vizinhas ----------
-  pega(n) { let q = this.img[n]; if (!q) { q = this.img[n] = new Image(); q.decoding = 'async'; q.src = 'img/menu/' + n + '.webp?v=31'; q.pt = 0; (q.decode ? q.decode() : new Promise((a, b) => { q.onload = a; q.onerror = b; })).then(() => { q.pt = 1; }, () => { q.pt = -1; }); } return q; },
+  pega(n) { let q = this.img[n]; if (!q) { q = this.img[n] = new Image(); q.decoding = 'async'; q.src = 'img/menu/' + n + '.webp?v=32'; q.pt = 0; (q.decode ? q.decode() : new Promise((a, b) => { q.onload = a; q.onerror = b; })).then(() => { q.pt = 1; }, () => { q.pt = -1; }); } return q; },
   NAVIO: { egito: 'barca', grecia: 'argo', norte: 'drakkar' },
   nomes(i) { const id = this.M[i].id, L = ['f', 'm', 'p', ...Object.keys(PecasMenu[id])].map(k => id + '-' + k); if (this.NAVIO[id]) L.push(this.NAVIO[id]); return L; },
   pronta(i) { let r = true; for (const n of this.nomes(i)) if (!this.pega(n).pt) r = false; return r && this.img[this.M[i].id + '-f'].pt > 0; },

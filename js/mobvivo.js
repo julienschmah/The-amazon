@@ -119,7 +119,7 @@ const MobVivo = {
 // cenas, montaria e retratos chamam o desenho direto: também ganham o bicho novo
 for (const t of Object.keys(Mob3)) {
   const v = DRAW[t]; DRAW[t] = function (g, e) {
-    if (!MobVivo.pode() || e.segs) return v && v.call(this, g, e); const q = Object.assign({ hx: 0, an: 0, mv: 0, st: '' }, e); let r = MobVivo.acha(q, 9); if (!r) { const n = G.quadro || 0, S = MobVivo.escala(), c = Mob3[t].voa ? 'voa' : 'para', k = MobVivo.chave(t, c, 0, 0, S, 0); if (MobVivo.sq === n) return v && v.call(this, g, e); MobVivo.sq = n; const j = MobVivo.monta(t, c, 0, 0, S, 0); Vol.faz(j, 0, j.H); r = MobVivo.guarda(k, j); }
+    if (!MobVivo.pode() || e.segs) return v && v.call(this, g, e); const q = Object.assign({ hx: 0, an: 0, mv: 0, st: '', type: t }, e); let r = MobVivo.acha(q, 9); if (!r) { const n = G.quadro || 0, S = MobVivo.escala(), c = Mob3[t].voa ? 'voa' : 'para', k = MobVivo.chave(t, c, 0, 0, S, 0); if (MobVivo.sq === n) return v && v.call(this, g, e); MobVivo.sq = n; const j = MobVivo.monta(t, c, 0, 0, S, 0); Vol.faz(j, 0, j.H); r = MobVivo.guarda(k, j); }
     MobVivo.poe(g, r); if (e.cr && G.p && G.p.monta === e.cr && typeof sela === 'function') { g.save(); if (MobVivo.sela[t]) g.translate(0, MobVivo.sela[t]); sela(g); g.restore(); }
   };
 }

@@ -69,7 +69,7 @@ void main(){
     const gl = this.gl; gl.bindTexture(gl.TEXTURE_2D, this.tM); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c);
   },
   junta(X, Y, vw, vh, nt) { // as luzes que contam, da mais forte para a mais fraca
-    const L = [], p = G.p, esc = Math.max(nt, (G.gl || 0) * .7, World.map === 'gruta' || World.map === 'tumba' ? .9 : 0); if (esc > .12) for (const [x, y, r, fria] of G.luzes || G.fires || []) { const eu = p && hyp(x - p.x, y - p.y + 20) < 3; L.push([x, y, r * 1.25, eu && fria ? .22 * esc : (fria ? .55 : 1.15) * esc, fria ? [.62, .80, 1] : [1, .60, .26], 1]); }
+    const L = [], p = G.p, esc = Math.max(nt, (G.gl || 0) * .7, World.map === 'gruta' || World.map === 'tumba' || World.map === 'submundo' ? .9 : 0); if (esc > .12) for (const [x, y, r, fria] of G.luzes || G.fires || []) { const eu = p && hyp(x - p.x, y - p.y + 20) < 3; L.push([x, y, r * 1.25, eu && fria ? .22 * esc : (fria ? .55 : 1.15) * esc, fria ? [.62, .80, 1] : [1, .60, .26], 1]); }
     for (const s of G.shots) { const c = this.TIRO[s.type]; if (c) L.push([s.x, s.y - 20, 170, .8, c, 0]); } for (const f of this.flash) { const k = 1 - f.t / f.l; L.push([f.x, f.y, f.r, 1.5 * k * k * f.f, f.c, 0]); }
     return L.filter(l => l[0] > X - l[2] && l[0] < X + vw + l[2] && l[1] > Y - l[2] && l[1] < Y + vh + l[2]).sort((a, b) => b[5] - a[5] || b[3] * b[2] - a[3] * a[2] || a[0] - b[0]).slice(0, this.N);
   },
@@ -88,7 +88,7 @@ void main(){
     const O = new Float32Array(16); this.ondas.forEach((o, i) => { const q = o.t / o.l; O.set([sx(o.x), sy(o.y), .02 + (1 - (1 - q) ** 2) * .34 * o.f, (1 - q) * o.f * (.35 + .65 * tr)], i * 4); });
     const vida = p && G.mode === 'play' ? p.hp / p.maxhp : 1, dia = 1 - nt; this.mal = lerp(this.mal, vida < .28 ? 1 - vida / .28 * .6 : 0, .06); this.on = Math.min(1, this.on + .03);
     gl.uniform1i(M.nl, L.length); this.u('uL', A, 4); this.u('uC', B, 3); this.u('uO', O, 4); this.u('uR', [G.W, G.H]); this.u('uT', G.t % 3600); this.u('uOn', this.on); this.u('uNo', som ? 1 : 0); this.u('uRel', 2.6); this.u('uBri', K[4] * (1 + nt * .9)); this.u('uSat', K[2]); this.u('uCon', K[3] * (1 - nt * .5)); this.u('uSom', K[0]); this.u('uLuz', K[1]);
-    this.u('uCa', this.ca * tr); this.u('uZoom', this.zoom * .02 * tr); this.u('uCalor', World.map === 'egito' ? dia * smooth(.08, .2, G.clock) * (1 - smooth(.5, .6, G.clock)) : 0); this.u('uGelo', World.map === 'norte' ? clamp(1 - (Norte.cal || 100) / 45, 0, 1) : 0); this.u('uGota', World.map === 'norte' || World.map === 'gruta' || World.map === 'tumba' ? 0 : G.rain); this.u('uMal', this.mal); this.u('uNit', G.drs < 1 ? .9 : .28); this.u('uGrao', .014);
+    this.u('uCa', this.ca * tr); this.u('uZoom', this.zoom * .02 * tr); this.u('uCalor', World.map === 'egito' ? dia * smooth(.08, .2, G.clock) * (1 - smooth(.5, .6, G.clock)) : 0); this.u('uGelo', World.map === 'norte' ? clamp(1 - (Norte.cal || 100) / 45, 0, 1) : 0); this.u('uGota', World.map === 'norte' || World.map === 'gruta' || World.map === 'tumba' || World.map === 'submundo' ? 0 : G.rain); this.u('uMal', this.mal); this.u('uNit', G.drs < 1 ? .9 : .28); this.u('uGrao', .014);
     gl.drawArrays(gl.TRIANGLES, 0, 3); gl.useProgram(Cine.P); gl.bindTexture(T3, this.t0); Cine.mostra(true);
   },
   tick(dt) { for (const k of ['flash', 'ondas']) { const L = this[k]; if (!L.length) continue; for (const o of L) o.t += dt; if (L.some(o => o.t >= o.l)) this[k] = L.filter(o => o.t < o.l); } this.ca *= Math.exp(-6 * dt); this.zoom *= Math.exp(-8 * dt); }

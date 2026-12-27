@@ -5,7 +5,7 @@
 //   os golpes, a cena e o som são os mesmos do jogo sozinho, e cada um só apanha do que vê na sua tela.
 // - Quem cai, sai ou se afasta passa os seus bichos para outro amigo.
 const Rede = {
-  VER: 'mq29-1', MAX: 4, SITE: 'https://julienschmah.github.io/The-amazon/', CORES: ['#7de0ff', '#ffb86a', '#c8a0ff', '#9cf07a'],
+  VER: 'mq32-1', MAX: 4, SITE: 'https://julienschmah.github.io/The-amazon/', CORES: ['#7de0ff', '#ffb86a', '#c8a0ff', '#9cf07a'],
   GRITOS: ['Venha cá!', 'Preciso de ajuda!', 'Vamos ao chefe?', 'Valeu!'],
   on: false, jg: false, cod: '', cx: '', vis: 0, vaga: '', ent: 0, A: new Map(), B: new Map(), estado: '', aviso: '', nv: 0,
   nome() { return (localStorage.getItem('amazonia-nome') || '').trim().slice(0, 14) || 'Amigo'; },
@@ -51,7 +51,7 @@ const Rede = {
     if (G.mode === 'play' && !G.boss) save(); const s = loadSave(CHAVE) || {}; const p = G.p; s.fogs = s.fogs || {}; for (const k in s.fogs) { const f = s.fogs[k], L = []; let c = '0', n = 0; for (const x of f) if (x === c) n++; else { L.push(n); c = x; n = 1; } L.push(n); s.fogs[k] = L.join(','); }
     s.opened = Object.assign({}, G.opened); s.done = Object.assign({}, G.done); if (p) Object.assign(s.p, { x: p.x, y: p.y, inv: p.inv, lvl: p.lvl, pts: p.pts, sk: p.sk, w: p.w }); s.map = World.map; delete s.ev; return s;
   },
-  HEROI: /^(dons|es_|toc|amz|egh|grh|p\d|tb_casa)/, // o que em "opened" é de cada herói, e não do mundo
+  HEROI: /^(dons|es_|toc|amz|egh|grh|p\d|tb_casa|sb_)/, // o que em "opened" é de cada herói, e não do mundo
   recebeMundo(s, a) {
     if (this.jg || this.estado !== 'baixa' || !s || !s.p || !s.opened) return; const wid = String(s.opened.rd_id || a.id).replace(/[^a-f0-9]/g, '').slice(0, 16), K = 'amazonia-save-rede-' + wid;
     for (const k in s.fogs) { let r = '', c = 0; for (const n of String(s.fogs[k]).split(',')) { r += String(c).repeat(clamp(+n || 0, 0, 120000)); c = 1 - c; } s.fogs[k] = r; if (!/[01]/.test(r)) delete s.fogs[k]; }
@@ -68,7 +68,7 @@ const Rede = {
       Fio.todos({ t: 'ola', nome: this.nome(), ent: this.ent, jg: true }); setTimeout(() => UI.msg('Você entrou na partida de ' + a.nome + '!', '#8dffa8'), 700);
     });
   },
-  tempo: m => m === 'egito' || m === 'tumba' ? 'egito' : m === 'grecia' ? 'grecia' : m === 'norte' ? 'norte' : 'mata',
+  tempo: m => m === 'egito' || m === 'tumba' ? 'egito' : m === 'grecia' || m === 'submundo' ? 'grecia' : m === 'norte' ? 'norte' : 'mata',
   // ---------- heróis dos amigos ----------
   novoA(id) { const a = Object.assign(newPlayer.call ? { r: 13, hp: 100, maxhp: 100, inv: {}, w: 'punhos', cd: 0, aim: 0, walk: 0, inv_t: 0, dash: 0, swing: 0, conf: 0, flash: 0, lvl: 1, sk: {}, f: 1, x: 0, y: 0 } : {}, { id, nome: 'Amigo', m: '', md: '', cor: 0, jg: false, ent: 0, n: -1, visto: 0, av: 1 }); const U = [...this.A.values()].map(b => b.cor); a.cor = this.CORES.findIndex((c, i) => i && !U.includes(i)); if (a.cor < 1) a.cor = 1; return a; },
   r_p(a, o) { // retrato do herói, 15 vezes por segundo, por um canal que pode perder pacote

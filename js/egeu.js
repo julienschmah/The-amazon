@@ -49,7 +49,7 @@ const ZeroG = { // o mesmo jogo salvo guarda mais um herói: opened.grh é o da 
   dano() { const b = G.boss; return !b ? 1 : b.type === 'cronos' ? 1.75 : b.type === 'zeus' ? 1.6 : .8 + .065 * this.n(b.type); },
   nomes() { if (!naGrecia()) return; const o = Zero.or; SKILLS.forEach((s, i) => Object.assign(s, o.s[i], HABG[s.id] || {})); TREES.forEach((t, i) => { t[0] = ARVG[i][0]; t[1] = ARVG[i][1]; }); for (const k in SPELLS) SPELLS[k].n = SKILLS.find(s => s.id === SPELLS[k].sk).n; }
 };
-{ const tr = Hist.travel; Hist.travel = function (map, ...a) { if (G.p.monta) G.p.monta = null; if (map !== 'grecia') ZeroG.sai(); else { Zero.sai(); ZeroG.entra(); } tr.call(this, map, ...a); ZeroG.confere(); if (map === 'grecia') { G.opened.gr_veio = 1; Aves.L = []; } save(); }; const s = start; start = function (...a) { const r = s.apply(this, a); ZeroG.confere(); return r; }; }
+{ const tr = Hist.travel; Hist.travel = function (map, ...a) { if (G.p.monta) G.p.monta = null; if (map !== 'grecia' && map !== 'submundo') ZeroG.sai(); else { Zero.sai(); ZeroG.entra(); } tr.call(this, map, ...a); ZeroG.confere(); if (map === 'grecia') { G.opened.gr_veio = 1; Aves.L = []; } save(); }; const s = start; start = function (...a) { const r = s.apply(this, a); ZeroG.confere(); return r; }; }
 // nada da Amazônia ou do Egito aparece na Grécia
 const TROCAG = { madeira: 'olivam', cipo: 'esparto', pedra: 'seixo', pepita: 'dracma', agua: 'aguag', erva: 'oreganog', remedio: 'balsamog', couro: 'pelelobo', carne: 'carneg', veneno: 'venenog', cristal: 'nectar', flecha: 'flechag', peixe: 'peixeg', mel: 'melg', argila: 'barrog' };
 const doGrego = k => !!GREGO[k] || OLIMPO.some(d => PREMIO[d] === k) || PREMIO.cronos === k, viraG = k => !naGrecia() || doGrego(k) ? k : TROCAG[k];
