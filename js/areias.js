@@ -73,7 +73,7 @@ void main(){
     float ao=smoothstep(-.95,0.,dr);c*=mix(vec3(1.),vec3(.56,.52,.62),max(so*.82,ao*ao*.55));
     // molhado, espuma e fundo do rio
     if(w>-1.7){float bo=(n1.x-.5)*.3;c*=mix(vec3(1.),vec3(.67,.62,.58),smoothstep(-.95,-.35,w+bo*.6));c=mix(c,vec3(.86,.80,.66),smoothstep(.07,.0,abs(w+.5+bo*.5+(n2.y-.5)*.3))*.16);
-      float ag=smoothstep(-.012,.03,w);if(ag>0.){float d=smoothstep(0.,2.7,w);vec3 f=mix(vec3(.60,.58,.40),vec3(.17,.42,.42),smoothstep(0.,.75,w));f=mix(f,vec3(.05,.27,.335),d);f*=1.+(n1.y-.5)*.12*(1.-d);f*=1.-so*.35;f=mix(f,vec3(.05,.17,.2),smoothstep(-.7,0.,dr)*.6);float A1=mix(.5,.8,d);A1=mix(1.,A1,smoothstep(.0,.35,w));
+      float ag=smoothstep(-.012,.03,w);if(ag>0.){float d=smoothstep(0.,2.7,w);vec3 f=mix(vec3(.60,.58,.40),vec3(.17,.42,.42),smoothstep(0.,.75,w));f=mix(f,vec3(.05,.27,.335),d);f*=1.+(n1.y-.5)*.12*(1.-d);f*=1.-so*.35;f=mix(f,vec3(.05,.17,.2),smoothstep(-.7,0.,dr)*.6);float A1=mix(.42,.1,smoothstep(0.,1.5,w));A1=mix(1.,A1,smoothstep(.0,.35,w));
         float es=smoothstep(.055,.0,abs(w-.07-(n1.z-.5)*.1))*smoothstep(.28,.6,nz(p*3.1+70.).x)+smoothstep(.03,.0,abs(w-.3-(n1.w-.5)*.2))*.4*smoothstep(.45,.7,nz(p*2.3+30.).y);f=mix(f,vec3(.93,.95,.87),es*.75);A1=mix(A1,1.,es*.6);c=mix(c,f,ag);al=mix(1.,A1,ag);}}
   }
   // ========== pedra ==========
