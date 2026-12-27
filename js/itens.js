@@ -41,8 +41,8 @@ const Chao = {
   guarda() { return G.drops.filter(d => d.un).map(d => [d.k, d.n, Math.round(d.x), Math.round(d.y)]); },
   devolve(L) { for (const [k, n, x, y] of L || []) G.drops.push({ k, n, x, y, z: 0, vz: 0, vx: 0, vy: 0, t: 9, un: 1 }); }
 };
-// a barra mostra até dez armas; as mais simples somem primeiro, mas seguem na mochila
-const naMao = () => { const L = WLIST.filter(k => G.p.inv[k]); for (const k of ['tacape', 'estilingue', 'lanca', 'facao', 'espingarda', 'zarabatana', 'tocha']) if (L.length > 10 && G.p.w !== k && L.includes(k)) L.splice(L.indexOf(k), 1); return L.slice(0, 10); };
+// a barra mostra até dez armas; as mais simples somem primeiro, mas seguem na mochila. p.fora guarda a escolha do jogador: 1 = fora da barra, 0 = sempre nela
+const naMao = () => { const f = G.p.fora || {}, w = G.p.w, L = WLIST.filter(k => G.p.inv[k] && (f[k] !== 1 || w === k)); for (const k of ['tacape', 'estilingue', 'lanca', 'facao', 'espingarda', 'zarabatana', 'tocha']) if (L.length > 10 && w !== k && f[k] !== 0 && L.includes(k)) L.splice(L.indexOf(k), 1); for (let i = L.length - 1; i >= 0 && L.length > 10; i--) if (L[i] !== w && f[L[i]] !== 0) L.splice(i, 1); return L.slice(0, 10); };
 let ligeiro = () => (tem('ferradura') ? .12 : tem('botas') ? .06 : 0) + (worn('cabeca') === 'gorro' ? .06 : 0);
 Object.assign(ICON, {
   gorro(g) { lis(g, [5, 30, 7, 18, 15, 8, 5, 5, 3, 12, 6, 3, 20, 2, 33, 14, 36, 29], deg(g, 2, 30, '#ff6a5a', '#e0202e', '#8a0d18')); lis(g, [3, 28, 20, 25, 38, 28, 37, 35, 20, 36, 4, 35], '#b3141f'); ell(g, 14, 13, 5, 3, 'rgba(255,220,200,.4)', -.6); },

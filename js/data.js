@@ -11,9 +11,10 @@ const ITEMS = {
   fibra: { n: 'Colete de fibra', keep: 1, d: 'Peito. Corta 12% do dano' }, armadura: { n: 'Colete de couro', keep: 1, d: 'Peito. Corta 30% do dano' }, couraca: { n: 'Couraça de jacaré', keep: 1, d: 'Peito. Corta 40% do dano' }, elmo: { n: 'Elmo de ouriço', keep: 1, d: 'Cabeça. Corta 7% do dano' }, escudo: { n: 'Escudo de madeira', keep: 1, d: 'Braço. Corta 9% do dano' }, botas: { n: 'Botas de couro', keep: 1, d: 'Pés. Corta 5% do dano e você anda mais rápido' },
   fogueira: { n: 'Fogueira', build: 1 }, rede: { n: 'Rede de dormir', build: 1 }, estacas: { n: 'Cerca de estacas', build: 1 }, armadilha: { n: 'Armadilha', build: 1 }
 };
-// só a melhor peça de cada parte do corpo conta
+// vale a peça escolhida na mochila (p.eq, por mundo; '' = sem nada). Sem escolha, vale a melhor de cada parte do corpo
 const ARMOR = { fibra: ['peito', .12], armadura: ['peito', .3], couraca: ['peito', .4], elmo: ['cabeca', .07], escudo: ['braco', .09], botas: ['pes', .05] };
-const worn = (slot, inv = G.p.inv) => Object.keys(ARMOR).filter(k => ARMOR[k][0] === slot && inv[k]).sort((a, b) => ARMOR[b][1] - ARMOR[a][1])[0];
+const worn = (slot, inv = G.p.inv) => { const e = G.p && inv === G.p.inv && G.p.eq && G.p.eq[Dons.mapa()]; if (e && e[slot] !== undefined && (!e[slot] || inv[e[slot]] && ARMOR[e[slot]])) return e[slot] || undefined; return melhorPeca(slot, inv); };
+const melhorPeca = (slot, inv) => Object.keys(ARMOR).filter(k => ARMOR[k][0] === slot && inv[k]).sort((a, b) => ARMOR[b][1] - ARMOR[a][1])[0];
 let defMul = () => ['peito', 'cabeca', 'braco', 'pes'].reduce((m, s) => { const k = worn(s); return k ? m * (1 - ARMOR[k][1]) : m; }, G.p.inv.coracaopedra ? .9 : 1);
 const KEEP = k => ITEMS[k].w || ITEMS[k].keep; // não se perde ao cair nem é roubado
 const WEAPONS = {

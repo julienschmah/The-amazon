@@ -8,7 +8,7 @@ addEventListener('resize', resize);
 // ---------- salvar ----------
 function save() {
   if (G.mode === 'dead' || !G.p || !G.fogs) return; const p = G.p; keepMap(); const f = m => G.fogs[m] ? Array.from(G.fogs[m]).join('') : '';
-  const s = { v: 6, cid: 5, base: Base.salva(), vila: Vila.salva(), ev: Ev.salva(), chao: G.chao, nave: G.nave, tes: G.tes, tut: G.tut, map: World.map, p: { x: p.x, y: p.y, hp: p.hp, maxhp: p.maxhp, fome: p.fome, sede: p.sede, inv: p.inv, w: p.w, lvl: p.lvl, xp: p.xp, pts: p.pts, sk: p.sk, mana: p.mana }, home: G.home, clock: G.clock, day: G.day, revDay: G.revDay, ira: G.ira, done: G.done, camps: G.camps, opened: G.opened, stats: G.stats, fogs: { mata: f('mata'), rata: f('rata'), gruta: f('gruta'), egito: f('egito'), grecia: f('grecia'), norte: f('norte'), submundo: f('submundo') }, sts: G.sts };
+  const s = { v: 6, cid: 5, base: Base.salva(), vila: Vila.salva(), ev: Ev.salva(), chao: G.chao, nave: G.nave, tes: G.tes, tut: G.tut, map: World.map, p: { x: p.x, y: p.y, hp: p.hp, maxhp: p.maxhp, fome: p.fome, sede: p.sede, inv: p.inv, w: p.w, eq: p.eq, fora: p.fora, lvl: p.lvl, xp: p.xp, pts: p.pts, sk: p.sk, mana: p.mana }, home: G.home, clock: G.clock, day: G.day, revDay: G.revDay, ira: G.ira, done: G.done, camps: G.camps, opened: G.opened, stats: G.stats, fogs: { mata: f('mata'), rata: f('rata'), gruta: f('gruta'), egito: f('egito'), grecia: f('grecia'), norte: f('norte'), submundo: f('submundo') }, sts: G.sts };
   try { localStorage.setItem(CHAVE, JSON.stringify(s)); } catch (e) { }
 }
 function loadSave(k = SAVE) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
