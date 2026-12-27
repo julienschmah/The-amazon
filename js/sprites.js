@@ -1,5 +1,5 @@
 'use strict';
-// Toda a arte é desenhada por código, sem imagens externas. A única foto é img/aviao.webp, tirada do avião de js/voo.js
+// Toda a arte é desenhada por código, sem imagens de fora. As imagens prontas são img/aviao.webp, tirada do avião de js/voo.js, e as cenas do menu em img/menu, pintadas com esta mesma arte por ferramentas/pintar-menu.js
 const Spr = {
   cache: {},
   get(type, v) { const k = type + v; return this.cache[k] || (this.cache[k] = this.make(type, v)); },
