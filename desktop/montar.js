@@ -4,7 +4,7 @@
 const fs = require('fs'), path = require('path');
 const AQUI = __dirname, RAIZ = path.join(AQUI, '..'), JOGO = path.join(AQUI, 'jogo'), alvo = process.argv[2];
 fs.rmSync(JOGO, { recursive: true, force: true }); fs.mkdirSync(JOGO);
-for (const d of ['css', 'js', 'img', 'fontes']) fs.cpSync(path.join(RAIZ, d), path.join(JOGO, d), { recursive: true });
+for (const d of ['css', 'js', 'img', 'fontes', 'vozes']) fs.cpSync(path.join(RAIZ, d), path.join(JOGO, d), { recursive: true });
 fs.rmSync(path.join(JOGO, 'js', 'provar.js'));
 let h = fs.readFileSync(path.join(RAIZ, 'index.html'), 'utf8'); const n = h.length; h = h.replace(/<script src="js\/provar\.js[^>]*><\/script>\s*/, '').replace(/<link rel="manifest"[^>]*>\s*/, ''); if (/provar/.test(h) || h.length === n) throw new Error('Os botões de teste ainda estão no index.html');
 fs.writeFileSync(path.join(JOGO, 'index.html'), h); fs.copyFileSync(path.join(RAIZ, 'img', 'icone-512.png'), path.join(AQUI, 'icone.png')); console.log('Jogo copiado, sem os botões de teste.');

@@ -3,7 +3,7 @@
 const Queda = {
   C2: [ // desenho simples, para aparelho sem WebGL 2: [segundos, legenda, cena]
     [9.5, 'Há um ano, sua mãe, a pesquisadora Luara, entrou na mata atrás de Ratanabá, a cidade que não está em nenhum mapa. Ela nunca voltou.', 'ceu'],
-    [8.5, 'Você juntou o que tinha e embarcou num teco-teco para procurar por ela. No colo, o caderno com o último desenho: um sapinho verde.', 'cabine'],
+    [9.4, 'Você juntou o que tinha e embarcou num teco-teco para procurar por ela. No colo, o caderno com o último desenho: um sapinho verde.', 'cabine'],
     [9, 'Então o céu fechou. E lá embaixo, no rio, alguma coisa abriu os olhos.', 'rio'],
     [5.5, '', 'raio'], [7, 'Mata de um lado, mata do outro, mata vindo depressa demais.', 'cai'], [3.2, '', 'copas'],
     [6, 'Silêncio. Depois, um passarinho. Depois, a floresta inteira.', 'acorda'], [8.5, 'Você está de pé. O avião, não. Entre a fumaça e as árvores aparece o telhado de palha da sua avó, Dona Jaci.', 'chao']
