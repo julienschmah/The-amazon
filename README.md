@@ -8,7 +8,10 @@ Sua mãe, a pesquisadora Luara, sumiu procurando Ratanabá. Colha, cace, fabriqu
 
 ## Português e inglês
 
-PT=index.html EN=en.html (gerado por ferramentas/ingles.js)
+`index.html` é o jogo em português e `en.html` é o mesmo jogo em inglês. O inglês é gerado: nunca edite `en.html` nem `en/js/` na mão. Depois de mudar qualquer texto, o `index.html` ou um arquivo de `js/`:
+
+1. `node ferramentas/ingles.js --falta` mostra os textos novos sem tradução. Ponha a tradução em `ferramentas/en/textos.json` (ou em `nao.json`, se não for para traduzir).
+2. `node ferramentas/ingles.js` refaz a versão em inglês. Precisa do pacote `acorn` (`npm install` dentro de `desktop/`, ou a variável `ACORN` com o caminho dele).
 
 ## O que tem no jogo
 
