@@ -22,7 +22,7 @@ const SKILLS = [
 ];
 const TREES = [['Força', 'O caminho da onça', '#ff8a5a'], ['Mata', 'O caminho do caçador', '#8fd860'], ['Encantaria', 'O caminho dos encantados', '#a58bff']];
 const SPELLS = { chama: { sk: 'e1', k: 'Z', cost: 14, cd: .55, n: 'Bola de fogo' }, raiz: { sk: 'e2', k: 'X', cost: 22, cd: 5, n: 'Cipó vivo' }, canto: { sk: 'e3', k: 'V', cost: 30, cd: 9, n: 'Canto das águas' }, luzes: { sk: 'e4', k: 'B', cost: 24, cd: 4, n: 'Vaga-lumes' }, raio: { sk: 'e6', k: 'G', cost: 40, cd: 7, n: 'Raio de Tupã' } };
-const MAXLVL = 30, sk = id => (G.p && G.p.sk && G.p.sk[id]) || 0, need = l => 50 + 30 * l;
+const MAXLVL = 30, sk = id => (G.p && G.p.sk && G.p.sk[id]) || 0, need = l => Math.round(50 + 34 * l + 1.9 * l * l); // cada nível pede bem mais que o anterior
 function calcStats() { const p = G.p; p.maxhp = 100 + 4 * Math.max(0, p.lvl - 1) + (poder('mapinguari') ? 50 : 0) + 15 * sk('f2'); p.maxmana = 50 + 2 * Math.max(0, p.lvl - 1) + 20 * sk('e5'); p.hp = Math.min(p.hp, p.maxhp); p.mana = Math.min(p.mana, p.maxmana); }
 function gainXP(n, quiet) {
   const p = G.p; n = Math.round(n); if (p.lvl >= MAXLVL) return; p.xp += n; if (!quiet) text(p.x + 26, p.y - 74, '+' + n + ' exp', '#c9b5ff'); let up = 0; while (p.lvl < MAXLVL && p.xp >= need(p.lvl)) { p.xp -= need(p.lvl); p.lvl++; p.pts++; up++; }
