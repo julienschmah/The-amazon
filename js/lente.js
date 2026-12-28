@@ -53,7 +53,11 @@ void main() {
   passa(src, t, o) {
     const gl = this.gl, W = src.width, H = src.height, p = Object.assign({}, this.BASE, o); p.veu = p.veu || this.BASE.veu; if (this.cv.width !== W || this.cv.height !== H) { this.cv.width = W; this.cv.height = H; }
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, this.src); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src); gl.generateMipmap(gl.TEXTURE_2D);
-    const w = W / 4, h = H / 4, a = this.alvo('a', w, h), b = this.alvo('b', w, h), c = this.alvo('c', w / 4, h / 4), d = this.alvo('d', w / 4, h / 4), r = this.alvo('r', w / 4, h), r2 = this.alvo('r2', w / 4, h), f = this.alvo('f', w / 2, h / 2);
+    this.trata(W, H, t, p);
+  },
+  // o tratamento em si, com a imagem já guardada em this.src
+  trata(W, H, t, p) {
+    const gl = this.gl, w = W / 4, h = H / 4, a = this.alvo('a', w, h), b = this.alvo('b', w, h), c = this.alvo('c', w / 4, h / 4), d = this.alvo('d', w / 4, h / 4), r = this.alvo('r', w / 4, h), r2 = this.alvo('r2', w / 4, h), f = this.alvo('f', w / 2, h / 2);
     this.passo('claro', [['uI', this.src]], a, { uCorte: p.corte }); if (p.sol) this.passo('feixe', [['uI', a.t]], f, { uS: [p.sol[0], p.sol[1]], uT: t % 1 });
     this.passo('borra', [['uI', a.t]], r, { uD: [2.2 / w, 0] }); this.passo('borra', [['uI', r.t]], r2, { uD: [2 / r.w, 0] }); this.passo('borra', [['uI', r2.t]], r, { uD: [5 / r.w, 0] });
     this.passo('borra', [['uI', a.t]], b, { uD: [1 / w, 0] }); this.passo('borra', [['uI', b.t]], a, { uD: [0, 1 / h] }); this.passo('borra', [['uI', a.t]], c, { uD: [1 / c.w, 0] }); this.passo('borra', [['uI', c.t]], d, { uD: [0, 1 / c.h] }); this.passo('borra', [['uI', d.t]], c, { uD: [1.6 / c.w, 0] }); this.passo('borra', [['uI', c.t]], d, { uD: [0, 1.6 / c.h] });
