@@ -38,8 +38,10 @@ const Gfx = {
   tom(g, nt, gl) { // cor geral da cena: sol quente em cima, sombra fria embaixo
     if (!this.hq) return; if (!this.tq || this.tq.w !== G.W || this.tq.h !== G.H) { const a = g.createLinearGradient(0, 0, G.W * .7, G.H); a.addColorStop(0, 'rgba(255,214,120,.5)'); a.addColorStop(.5, 'rgba(255,240,210,.06)'); a.addColorStop(1, 'rgba(20,70,120,.42)'); this.tq = { w: G.W, h: G.H, a }; } const k = (1 - nt) * (1 - gl) * (1 - G.rain * .6); if (k < .05) return; g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'soft-light'; g.globalAlpha = k * .75; g.fillStyle = this.tq.a; g.fillRect(0, 0, G.W, G.H); g.restore();
   },
+  // para onde cai a sombra e o tamanho dela: na mata ela é um pouco mais comprida, para alcançar a água
+  rumo() { const sx = World.map === 'rata' ? .55 : lerp(-1, 1, clamp(G.clock / .62, 0, 1)) * (World.map === 'mata' ? 1.25 : 1); return [sx, (World.map === 'mata' ? .5 : .3) + Math.abs(sx) * .12]; },
   shadows(g, list, x0, y0, vw, vh, nt) {
-    const day = (1 - nt) * (1 - G.rain * .6); if (day < .05 || !this.hq) return; const c = this.sh, q = c.getContext('2d'), z = c.width / vw; q.setTransform(1, 0, 0, 1, 0, 0); q.clearRect(0, 0, c.width, c.height); const sx = World.map === 'rata' ? .55 : lerp(-1, 1, clamp(G.clock / .62, 0, 1)), sy = .3 + Math.abs(sx) * .12;
+    const day = (1 - nt) * (1 - G.rain * .6); if (day < .05 || !this.hq) return; const c = this.sh, q = c.getContext('2d'), z = c.width / vw; q.setTransform(1, 0, 0, 1, 0, 0); q.clearRect(0, 0, c.width, c.height); const [sx, sy] = this.rumo();
     for (const [, k, o] of list) if (k === 0 && (ODEF[o.type].tall || ODEF[o.type].build || o.type === 'pedra')) { const s = Spr.get(o.type, o.v), a = o.s * z; q.setTransform(a, 0, -sx * a, -sy * a, (o.x - x0) * z, (o.y - y0 - 2) * z); q.drawImage(s.sh, -s.w / 2, -s.ay, s.w, s.h); }
     Tato.sombras(q, list, x0, y0, z, sx, sy, c);
     g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = .33 * day; g.drawImage(c, 0, 0, G.W, G.H); g.restore();
