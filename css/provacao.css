@@ -1,0 +1,10 @@
+#prova .cx{max-width:980px}#provaV>p{margin-bottom:12px}
+.pvR{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}.pvR img{width:44px;height:44px}
+#provaC{width:100%;margin-bottom:14px}
+.pvG{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.pvG>div{display:flex;flex-direction:column;gap:9px;background:rgba(0,0,0,.24);border:2px solid rgba(255,255,255,.14);border-radius:10px;padding:14px}
+.pvG>div.ok{border-color:var(--pv)}.pvG>div.nao{opacity:.62}
+.pvG h3{color:var(--pv);font-size:20px}.pvG p{margin:0!important;font-size:15px;line-height:1.4}
+.pvI{display:flex;gap:10px;align-items:center;font-size:14px;line-height:1.35}.pvI img{width:52px;height:52px;flex:none}.pvI b{display:block;color:var(--am)}
+.pvG small{margin-top:auto;font-size:13px}.pvG button:disabled{opacity:.5;cursor:default}
+body.estreito .pvG{grid-template-columns:1fr}body.tq.deit .pvR img{width:34px;height:34px}body.tq.deit .pvG>div{padding:10px;gap:6px}body.tq.deit .pvG p{font-size:13px}
