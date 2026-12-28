@@ -180,5 +180,5 @@ function frame(now) { requestAnimationFrame(frame); if (document.readyState === 
 function quadro(now) {
   const dt = Math.min(.04, (now - last) / 1000 || .016); last = now; if (G.mode === 'title') { G.t += dt; Menu.draw(g, dt); Som.tick(dt, .8, .5, 0, 0); return; }
   if (G.mode === 'play' && !UI.open) { update(dt); if (G.p) { G.tg = target(); Tato.camera(dt); } } G.cam.x = clamp(G.cam.x, G.view.w / 2, WS - G.view.w / 2); G.cam.y = clamp(G.cam.y, G.view.h / 2, WS - G.view.h / 2);
-  if (UI.open === 'queda' || G.mode === 'filme') return; if (!(G.mode === 'play' && UI.open)) { updFx(dt); Aves.tick(dt, G.cam.x - G.view.w / 2, G.cam.y - G.view.h / 2, G.view.w, G.view.h, nightAmt()); } draw(); UI.tick(dt); Gfx.auto(dt); Som.tick(dt, nightAmt(), smooth(-6, 1, World.waterAt(G.cam.x, G.cam.y)), G.rain, G.boss && G.mode === 'play');
+  if (UI.open === 'queda' || UI.open === 'cena' || G.mode === 'filme') return; if (!(G.mode === 'play' && UI.open)) { updFx(dt); Aves.tick(dt, G.cam.x - G.view.w / 2, G.cam.y - G.view.h / 2, G.view.w, G.view.h, nightAmt()); } draw(); UI.tick(dt); Gfx.auto(dt); Som.tick(dt, nightAmt(), smooth(-6, 1, World.waterAt(G.cam.x, G.cam.y)), G.rain, G.boss && G.mode === 'play');
 }

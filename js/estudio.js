@@ -73,5 +73,5 @@ void main() {
     const o = Object.assign({}, L.BASE, { grao: .045, ca: .006, con: .26, bri: .9, risco: .16 }, lt, E.lt); if (E.raios && E.ast[3]) o.sol = [(E.ast[0] * M[0] + M[1]) / W, 1 - (E.ast[1] * M[0] + M[2]) / H, E.raios]; L.trata(W, H, t, o);
   },
   // se os quadros demoram, a cena baixa a nitidez sozinha; se nem assim, o aviso para usar o jeito simples
-  ritmo(ms) { if (ms > 250 || document.hidden) return; this.lentos = lerp(this.lentos || 16, ms, .06); if (this.lentos > 34 && performance.now() - (this.tr || this.t0 + 1500) > 1600) { this.tr = performance.now(); if (this.red > .5) { this.red *= .8; this.lentos = 22; } } }
+  ritmo(ms) { if (ms > 250 || document.hidden) return; this.lentos = lerp(this.lentos || 16, ms, .06); if (this.lentos > 34 && performance.now() - (this.tr || this.t0 + 1500) > 1600) { this.tr = performance.now(); if (this.red > .7) { this.red *= .8; this.lentos = 22; } } }
 };

@@ -6,7 +6,7 @@ const Plano = {
   // um figurante: as medidas são as dos bonecos antigos, com o pé no mesmo lugar
   gente(povo, g, x, y, s, f, o = {}) {
     const t = o.t || 0, v = o.v || 0, m = o.m || 'para', q = { t, fase: v * 1.7 }; if (povo === 'grecia' && o.barba) return this.um(g, JAS, x, y, s * .98, f, q); if (povo === 'norte' && o.avental && o.avental === o.saia) return this.um(g, DIVOA[['urd', 'verdandi', 'skuld'][v % 3]], x, y, s * .98, f, m === 'talha' ? Object.assign(q, { maoF: [14 + Math.sin(t * 2.4) * 2, -40 + Math.cos(t * 2.4) * 5], maoT: [12, -34] }) : q);
-    const L = LOOK[povo], n = o.fem === undefined ? (v * 5 + 3) % 12 : ((v * 2) % 12 & ~1) + (o.fem ? 1 : 0); let pu = 0; if (m === 'festa') { pu = Math.abs(Math.sin(t * 5)) * 5; Object.assign(q, { maoF: [10 + Math.sin(t * 5) * 4, -71], maoT: [-9, -69 + Math.cos(t * 5) * 4], frente: null, riso: 1 }); } this.um(g, L[n], x, y - pu * s, s * .92, f, q);
+    const L = LOOK[povo], n = o.fem === undefined ? (v * 5 + 3) % 12 : ((v * 2) % 12 & ~1) + (o.fem ? 1 : 0); let pu = 0; if (m === 'festa') { pu = Math.abs(Math.sin(t * 5)) * 5; Object.assign(q, { maoF: [-14 + Math.sin(t * 5) * 3, -70], maoT: [15, -68 + Math.cos(t * 5) * 3], frente: null, riso: 1 }); } this.um(g, L[n], x, y - pu * s, s * .92, f, q);
   },
   // montanha de pedra e neve, pintada ponto a ponto: topo(x) diz a altura do cume em cada coluna
   montanha(k, w, h, topo, o = {}) {
