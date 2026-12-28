@@ -6,6 +6,10 @@ Jogar: https://julienschmah.github.io/The-amazon/
 
 Sua mãe, a pesquisadora Luara, sumiu procurando Ratanabá. Colha, cace, fabrique armas e abrigos, suba de nível e acalme os guardiões do folclore: Saci-Pererê, Curupira, Iara, Boitatá, Matinta Pereira, Mula sem Cabeça e Mapinguari. Com três muiraquitãs, a porta de Ratanabá se abre. Com os sete, a Boiúna acorda no altar do lago.
 
+## Português e inglês
+
+PT=index.html EN=en.html (gerado por ferramentas/ingles.js)
+
 ## O que tem no jogo
 
 - Menu inicial que passeia pelos seis mundos (Amazônia, Ratanabá, Egito, Grande Pirâmide, Grécia e Norte), com uma faixa que mostra os chefes já vencidos em cada um. As cenas ficam em `img/menu` e são refeitas com `node ferramentas/pintar-menu.js`.

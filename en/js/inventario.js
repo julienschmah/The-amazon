@@ -1,0 +1,150 @@
+'use strict';
+// Inventário: o herói vestido, os espaços de equipamento, a comparação das armas com os números de verdade e a barra de armas.
+// Nenhum número é escrito à mão: tudo sai de WEAPONS, ARMOR, dmgMul e da árvore, do mesmo jeito que o golpe calcula.
+const Inv = {
+  pag: 'e', aba: 'arma', sel: '', tecla: 0, ult: 'e', vira: null, golpe: 0, t0: 0,
+  SLOT: [['cabeca', 'Head'], ['peito', 'Chest'], ['braco', 'Arm'], ['pes', 'Feet']],
+  ABAS: [['arma', 'Weapons'], ['armadura', 'Armor'], ['reliquia', 'Relics'], ['comida', 'Food'], ['material', 'Materials']],
+  VAZIO: { arma: 'You don\'t have any weapons yet. Open Craft to make your first.', armadura: 'You don\'t have any armor yet. Open Craft to make some.', reliquia: 'Bosses drop relics when they fall. Defeat one to earn your first.', comida: 'No food or medicine. Pick fruit or roast meat over a fire.', material: 'Gather wood, stone and fibers along the way.' },
+  tipo(k) { const d = ITEMS[k]; return d.w ? 'arma' : ARMOR[k] ? 'armadura' : d.eat || d.drink || d.hp || d.mana || d.sonho || d.bf ? 'comida' : d.keep ? 'reliquia' : 'material'; },
+  tenho(a) { const i = G.p.inv; return Object.keys(ITEMS).filter(k => i[k] > 0 && this.tipo(k) === a); },
+  pc: v => pcA(v) + '%',
+  // o texto do item sem os números de fábrica, porque os de verdade aparecem ao lado
+  frase(k) { return (ITEMS[k].d || '').replace(/(^|[ ,.])(Damage|damage) \d+(,? and )?/g, (m, a, b, e) => e ? a : a.trim()).replace(/^Weapon\. |^Relic\. /, '').replace(/^(Head|Chest|Arm|Feet|Shield|Chest armor|Head armor|Armor for the chest|Armor for the head)(, |\. ?)/, '').replace(/(Blocks) \d+%( of (the )?damage)?(,? (and|but) |, |\. ?|$)/, '').replace(/\.\s*\./g, '.').replace(/^[.,\s]+|[.,\s]+$/g, '').replace(/\. [a-zà-ú]/g, c => c.toUpperCase()).replace(/^./, c => c.toUpperCase()); },
+  // ---------- armas ----------
+  bate() { return (poder('mula') ? 1.3 : 1) * (tem('penamaat') ? 1.12 : 1) * (tem('coracaotifao') ? 1.15 : 1); }, // o que hitEnt soma em todo golpe
+  critico: () => .06 * sk('m8') + .07 * sk('d8'),
+  arma(k) {
+    const w = WEAPONS[k], L = !w.shot, u = w.dmg * dmgMul(L ? 'm' : 'p') * this.bate(), n = w.pellets || (w.shot === 'ondag' || w.shot === 'chaman' ? 3 : 1), c = 1 + this.critico();
+    // corpo a corpo: três golpes seguidos valem 1 + 1 + 1,35, e a pausa do terceiro é 25% maior (sensacao.js)
+    const comb = L && k !== 'vara' ? 3.35 / 3.25 : 1, giro = L ? 1 + (sk('f3') ? .125 : 0) + (sk('g6') ? (.4 + .3 * sk('g6')) / 5 : 0) : 1;
+    const onda = this.bate() * ((w.wave || 0) * dmgMul('m') + (k === 'espadasurtur' ? 26 : k === 'remocaronte' ? 20 : k === 'tochashecate' ? 15 : k === 'cetrominos' ? 74 / 3 : 0)); // a onda, as chamas e o raio também acertam quem está perto
+    return { k, L, n, um: u, dano: u * n, dps: (u * n * giro + onda) / w.cd * comb * c, vel: 1 / w.cd * (L && k !== 'vara' ? 3 / 3.25 : 1), alc: (L ? w.reach : w.pellets ? w.spd * .42 : w.shot === 'mjoln' ? w.spd * .46 : w.spd * 1.05) / T, larg: L ? Math.min(360, w.arc * 360 / Math.PI) : 0, arv: L ? w.chop : 0, roc: L ? w.mine : 0 };
+  },
+  LINHAS: [['dano', 'Damage per hit', v => Math.round(v)], ['dps', 'Damage per second', v => Math.round(v)], ['vel', 'Hits per second', v => pcA(v)], ['alc', 'Reach', v => pcA(v) + ' m'], ['larg', 'Swing width', v => Math.round(v) + '°'], ['arv', 'Cut trees', v => Math.round(v)], ['roc', 'Break rock', v => Math.round(v)]],
+  habil(k) { // o que a arma faz além do dano
+    const w = WEAPONS[k], m = dmgMul(w.shot ? 'p' : 'm'), b = this.bate(), N = v => Math.round(v), o = [], s = w.shot; if (k === 'vara') return ['Used for fishing: aim at the water and attack to cast your line'];
+    if (!s) o.push(`The third hit in a row is the strong one: ${N(w.dmg * m * b * 1.35)} damage`);
+    if (w.pellets) o.push(`Fires ${w.pellets} pellets of ${N(w.dmg * m * b)}. Up close they all hit the same target`);
+    if (s === 'ondag') o.push(`Launches three waves of ${N(w.dmg * m * b)}`); if (s === 'chaman') o.push(`Releases three flames of ${N(w.dmg * m * b)} that seek the enemy`); if (s === 'gungnirn') o.push('Seeks the enemy on its own');
+    if (w.fire && !s) o.push(`Sets on fire for ${pcA(w.fire)} s: 4 damage every 0.6 s`);
+    const ven = w.poison || (k === 'chicotemegera' ? 4 : 0); if (ven) o.push(`Poisons for ${ven} s: 7 damage per second, and the enemy walks slower`);
+    if (['trovao', 'luarg', 'raiog', 'gelon', 'gungnirn', 'mjoln'].includes(s) || k === 'besta') o.push('Pierces and hits the whole line'); if (s === 'mjoln') o.push('Returns to your hand and can hit again on the way back'); if (s === 'gelon') o.push('Slows the enemy for 1.6 s');
+    if (w.blast) o.push(`Explodes for ${N(w.dmg * .7 * m * b)} to those around it`); if (s === 'uvag') o.push(`Bursts for ${N(w.dmg * .5 * m * b)} to those around it`); if (s === 'selominos') o.push(`Three seals on the same enemy call down a beam of ${N(74 * b)}`);
+    if (w.wave) o.push(`Each blow releases a wave of ${N(w.wave * m * b)}`); if (k === 'espadasurtur') o.push(`Each blow releases a wave of fire of ${N(26 * b)}`); if (k === 'remocaronte') o.push(`Each blow releases a wave of ${N(20 * b)} that knocks far back`); if (k === 'tochashecate') o.push(`Every four blows it releases three flames of ${N(20 * b)}`);
+    if (k === 'presafenrir') o.push('Each hit restores 2.4 health'); if (k === 'tyrfing') o.push('Each hit restores 3 health'); if (k === 'foiceanubis' || k === 'lancaares') o.push('Each defeated enemy restores 6 health'); if (k === 'espadatanatos') o.push('Common creatures below 30% health fall instantly, and you gain 6 health');
+    if (/^tocha[egnv]?$/.test(k)) o.push('Lights up the night'); return o;
+  },
+  junto(k) { // o que relíquias, poderes e habilidades acrescentam a esta arma
+    const w = WEAPONS[k], s = w.shot, o = [], c = this.critico(); if (k === 'vara') return o; if (c) o.push(`${Math.round(c * 100)}% chance of double damage (tree)`); if (!s && sk('f3')) o.push('Every fourth blow spins and counts 1.5 times (tree)');
+    if (poder('boitata')) o.push('Every hit burns (Sacred fire)'); if (!s && naGrecia() && tem('venenohidra')) o.push('Poisons for 3 s (Vial of Hydra blood)'); if (!s && naNorte() && tem('coleiragarm')) o.push('Slows the enemy (Garm\'s Collar)'); if (!s && tem('coleiracerbero')) o.push(`Every three hits, a bite of ${Math.round(30 * this.bate())} (Collar of Cerberus)`); return o;
+  },
+  conta(k) { // de onde vem o dano
+    const w = WEAPONS[k], b = Arvore.W0[k] ? Arvore.W0[k].dmg : w.dmg, m = dmgMul(w.shot ? 'p' : 'm'), o = [`${b} from the weapon`], P = v => '+' + Math.round((v - 1) * 100) + '%'; if (w.dmg > b) o.push(P(w.dmg / b) + ' from improvement'); if (m > 1.004) o.push(P(m) + ' from level, skills and effects'); if (poder('mula')) o.push('+30% from Mule\'s strength'); if (tem('penamaat')) o.push('+12% from the Feather of Maat'); if (tem('coracaotifao')) o.push('+15% from the Heart of Typhon'); return o.join(', ');
+  },
+  // ---------- armaduras ----------
+  corta() { let m = defMul() * (1 - .04 * sk('f7') - .05 * sk('g5')) * (1 - Math.min(.3, ((Arvore.rel || {}).def || 0) / 100)) * (1 - .02 * sk('n4')); if (tem('cintoaf')) m *= .92; return (1 - m) * 100; },
+  com(s, k, f) { const p = G.p, e = p.eq, m = Dons.mapa(); p.eq = { [m]: Object.assign({}, e && e[m], { [s]: k }) }; try { return f(); } finally { p.eq = e; } },
+  VEL: { ferradura: 12, sandaliab: 9, grevas: 9, botaferron: 9, botas: 6, sandalia: 6, sandaliag: 6, sandaliahermes: 6, botaspele: 6, galocha: 4 },
+  // ---------- escolhas ----------
+  escolhe(s, k) { const p = G.p, m = Dons.mapa(); p.eq = p.eq || {}; const e = p.eq[m] = p.eq[m] || {}; if (k === null) delete e[s]; else e[s] = k; Som.play('pick'); UI.dirty = true; save(); },
+  melhores() { const p = G.p; if (p.eq) delete p.eq[Dons.mapa()]; let b = null, v = 0; for (const k of this.tenho('arma')) { if (k === 'vara') continue; const w = WEAPONS[k]; if (w.shot && !w.mana && !p.inv[w.ammo]) continue; const d = this.arma(k).dps; if (d > v) { v = d; b = k; } } if (b) p.w = this.sel = b; this.aba = 'arma'; Som.play('nivel'); UI.dirty = true; save(); },
+  barra(k) { const p = G.p; p.fora = p.fora || {}; if (naMao().includes(k)) p.fora[k] = 1; else { p.fora[k] = 0; if (!naMao().includes(k)) { p.fora[k] = 1; UI.msg('The bar holds ten weapons. Remove one first.', '#ffd9a0'); } } Som.play('pick'); UI.dirty = true; save(); },
+  acao(k) { // o botão principal de cada item
+    const t = this.tipo(k), p = G.p; if (t === 'arma') { p.w = p.w === k ? 'punhos' : k; G.placing = null; this.golpe = 1; Som.play('pick'); UI.dirty = true; save(); } else if (t === 'armadura') { const s = ARMOR[k][0]; this.escolhe(s, worn(s) === k ? '' : k); } else { useItem(k); UI.dirty = true; }
+  },
+  verbo(k) { const d = ITEMS[k], t = this.tipo(k); return t === 'arma' ? G.p.w === k ? 'Store' : 'Hold it' : t === 'armadura' ? worn(ARMOR[k][0]) === k ? 'Remove' : 'Wear' : d.build ? 'Place' : d.sonho ? 'Try on' : d.eat ? 'Eat' : d.drink ? 'Drink' : d.hp || d.mana ? 'Use' : ''; },
+  novas() { // peça nova e mais forte entra no corpo sozinha, mesmo que o lugar tivesse uma escolha antiga
+    const p = G.p, m = Dons.mapa(), L = Object.keys(ARMOR).filter(k => p.inv[k]), a = this.vi; this.vi = { p, m, L }; const e = p.eq && p.eq[m]; if (!a || a.p !== p || a.m !== m || !e) return; for (const k of L) { const s = ARMOR[k][0]; if (!a.L.includes(k) && e[s] !== undefined && (!e[s] || !p.inv[e[s]] || ARMOR[k][1] > ARMOR[e[s]][1])) delete e[s]; }
+  },
+  chefe(k) { return Dons.lista().find(b => Dons.tem(b) && Dons.item(b) === k); },
+  // ---------- a tela ----------
+  pinta() {
+    const a = document.activeElement, id = a && a.closest && a.closest('#invE') ? a.id : ''; this.monta(); const q = id && !touch.on && document.getElementById(id); if (q && q !== document.activeElement) q.focus({ preventScroll: true }); // quem usa setas ou controle não perde o lugar
+  },
+  monta() {
+    const p = G.p; for (const b of $$('#invN button')) b.classList.toggle('on', b.dataset.pg === this.pag); $('#invE').hidden = this.pag !== 'e'; $('#invF').hidden = this.pag !== 'f'; if (this.pag !== 'e') return;
+    let L = this.tenho(this.aba); this.st = {}; for (const k of this.tenho('arma')) this.st[k] = this.arma(k); this.st.punhos = this.arma('punhos'); this.ref = this.st[p.w] || this.st.punhos;
+    if (this.aba === 'arma') L.sort((a, b) => this.st[b].dps - this.st[a].dps); else if (this.aba === 'armadura') { const o = this.SLOT.map(s => s[0]); L.sort((a, b) => o.indexOf(ARMOR[a][0]) - o.indexOf(ARMOR[b][0]) || ARMOR[b][1] - ARMOR[a][1]); } else if (this.aba === 'reliquia') L.sort((a, b) => raro(b) - raro(a));
+    if (!L.includes(this.sel)) this.sel = this.aba === 'arma' && L.includes(p.w) ? p.w : L[0] || '';
+    this.heroi(); $('#invT').innerHTML = this.ABAS.map(([a, n]) => `<button data-ab="${a}" id="ivT-${a}" class="${a === this.aba ? 'on' : ''}">${n} <small>${this.tenho(a).length}</small></button>`).join(''); this.lista(L); this.detalhe();
+  },
+  heroi() {
+    const p = G.p, V = KITR().veste, a = this.ref, mao = Dons.mao();
+    $('#invA').innerHTML = this.SLOT.map(([s, n], i) => { const k = worn(s); return `<button class="eq ${k ? '' : 'nao'} ${k && k === this.sel ? 'sel' : ''}" id="ivS-${s}" data-sl="${s}" title="${k ? ITEMS[k].n : n + ' unprotected'}"><img src="${icon(k || V[i])}" alt=""><span><small>${n}</small><b>${k ? this.pc(ARMOR[k][1] * 100) : 'empty'}</b></span></button>`; }).join('');
+    $('#invB').innerHTML = `<button class="eq mao ${p.w === this.sel ? 'sel' : ''}" id="ivS-arma" data-sl="arma" title="${p.w === 'punhos' ? 'Empty hands' : ITEMS[p.w].n}"><img src="${icon(p.w === 'punhos' ? 'mao' : p.w)}" alt=""><span><small>In hand</small><b>${Math.round(a.dano)}</b></span></button>` + mao.map((k, i) => `<button class="eq pod ${k ? '' : 'nao'}" id="ivS-p${i}" data-sl="dons" title="${k ? Dons.D[k].n : 'Empty power slot'}">${k ? `<img src="${icon('d_' + k)}" alt="">` : '<i>+</i>'}<span><small>Power ${touch.on ? i + 1 : Teclas.nome('Key' + Dons.TECLA[i])}</small><b>${k ? Dons.D[k].cd + ' s' : 'empty'}</b></span></button>`).join('');
+    const vel = Math.round((ligeiro() + .05 * sk('m1')) * 100), bf = p.bf ? Object.keys(p.bf).filter(k => Oficina.EF[k]) : [];
+    $('#invS').innerHTML = [['Health', Math.ceil(p.hp) + ' / ' + Math.round(p.maxhp)], ['Magic', Math.floor(p.mana) + ' / ' + Math.round(p.maxmana)], ['Protection', this.pc(Math.round(this.corta()))], ['Speed', (vel >= 0 ? '+' : '') + vel + '%'], [touch.on ? 'Hit' : 'Damage per hit', Math.round(a.dano)], [touch.on ? 'Damage/s' : 'Damage per second', Math.round(a.dps)]].map(([n, v]) => `<div><small>${n}</small><b>${v}</b></div>`).join('') + (bf.length ? `<p>${bf.map(k => `${Oficina.EF[k][0]}: ${Oficina.EF[k][1]}, ${Math.ceil(p.bf[k] / 60)} more min`).join('<br>')}</p>` : '') + '<button class="b2" id="ivMelhor">Equip the best</button>';
+  },
+  lista(L) {
+    const p = G.p, B = naMao(), top = this.aba === 'arma' && L.length > 1 ? L[0] : '', ref = this.ref; let slot = '';
+    const H = L.map(k => {
+      const d = ITEMS[k], r = raro(k), t = this.aba; let c = '', st = '', on = '', h = '';
+      if (t === 'arma') { const s = this.st[k], w = WEAPONS[k], i = B.indexOf(k), q = s.dps - ref.dps; on = p.w === k; c = `<b>${Math.round(s.dano)}</b><small>${Math.round(s.dps)} per s ${on || Math.abs(q) < .5 ? '' : q > 0 ? '<u class="up">▲</u>' : '<u class="dn">▼</u>'}</small>`; st = on ? 'in hand' : i >= 0 ? touch.on ? 'on the bar' : 'key ' + (i + 1) % 10 : 'stored'; if (w.shot && !w.mana) st += ' · ' + (p.inv[w.ammo] || 0); }
+      else if (t === 'armadura') { const s = ARMOR[k][0], u = worn(s), q = ARMOR[k][1] - (u ? ARMOR[u][1] : 0); on = u === k; c = `<b>${this.pc(ARMOR[k][1] * 100)}</b><small>protection ${on || Math.abs(q) < .001 ? '' : q > 0 ? '<u class="up">▲</u>' : '<u class="dn">▼</u>'}</small>`; st = on ? 'worn' : 'stored'; if (s !== slot) { slot = s; h = `<h3>${this.SLOT.find(q => q[0] === s)[1]}</h3>`; } }
+      else { if (p.inv[k] > 1 || t !== 'reliquia') c = `<em>${p.inv[k]}</em>`; if (t === 'reliquia') st = this.passiva(k) ? 'always active' : 'utility'; else st = this.verbo(k).toLowerCase(); }
+      return h + `<button class="ic r${r} ${on ? 'on' : ''} ${k === this.sel ? 'sel' : ''} ${t}" id="iv-${k}" data-k="${k}" style="--r:${RAROS[r][1]}">${k === top ? '<i class="top">stronger</i>' : ''}<img src="${icon(k)}" alt=""><span class="nm">${d.n}</span>${c ? `<span class="nu">${c}</span>` : ''}<span class="st">${st}</span></button>`;
+    }).join(''); let ex = ''; const pw = this.aba === 'reliquia' ? LORD.filter(poder) : []; if (pw.length) ex = '<h3>Muiraquitã powers</h3><div class="mq">' + pw.map(k => `<p><b>${LEGENDS[k].power}.</b> ${LEGENDS[k].pd}</p>`).join('') + '</div>';
+    $('#invG').innerHTML = (H || `<p class="vz">${this.VAZIO[this.aba]}</p>`) + ex;
+  },
+  passiva: k => /^Relic/.test(ITEMS[k].d || ''),
+  melhora(k) { // o grau do item do chefe na árvore
+    const b = this.chefe(k); if (!b || !Arvore.DE[b]) return ''; const id = 'I:' + b, r = sk(id), q = Arvore.podeC(id); return `<h4>Tree improvement <span class="gr3">${[0, 1, 2].map(i => `<i class="${i < r ? 'on' : ''}"></i>`).join('')}</span></h4>` + (r ? `<p>${Arvore.textoC(id, r)}</p>` : '') + (r < 3 ? `<p class="px"><b>Next rank:</b> ${Arvore.textoC(id, r + 1)}</p>${q ? `<p class="px">${q}. Costs ${Arvore.preco(r)} essence, and you have ${Arvore.livre()}.</p>` : `<button class="b2" id="ivSobe" data-id="${id}">Improve for ${Arvore.preco(r)} essence (you have ${Arvore.livre()})</button>`}` : '');
+  },
+  linha(n, v, u, max, dif, bom) { return `<div class="ln"><span>${n}</span><b>${v}</b><em class="${dif ? bom ? 'up' : 'dn' : ''}">${dif || ''}</em><i><s style="width:${clamp(u / (max || 1), 0, 1) * 100}%"></s></i></div>`; },
+  detalhe() {
+    const E = $('#invD'), k = this.sel, p = G.p; if (this.dk !== k) { E.scrollTop = 0; this.dk = k; } if (!k) { E.innerHTML = ''; return; } const d = ITEMS[k], t = this.tipo(k), r = raro(k), vb = this.verbo(k), UL = L => L.length ? '<ul>' + L.map(x => `<li>${x}.</li>`).join('') + '</ul>' : '', fr = this.frase(k); let h = '', sub = RAROS[r][0], bt = vb ? `<button id="ivAcao">${vb}</button>` : '';
+    if (t === 'arma') {
+      const s = this.st[k], w = WEAPONS[k], ref = this.ref, eu = p.w === k, T1 = Object.values(this.st), ju = this.junto(k); sub += s.L ? ' · melee' : ' · ranged'; bt += `<button class="b2" id="ivBarra">${naMao().includes(k) && !(p.fora && p.fora[k] === 1) ? 'Remove from bar' : 'Put on bar'}</button>`;
+      h += `<p class="cmp">${eu ? 'This is the weapon in your hand.' : 'Compared with ' + (p.w === 'punhos' ? 'bare hands' : ITEMS[p.w].n) + ':'}</p>`;
+      for (const [c, n, f] of this.LINHAS) { if (!s[c] && (eu || !ref[c])) continue; const R = c === 'vel' || c === 'alc' ? 10 : 1, q = (Math.round(s[c] * R) - Math.round(ref[c] * R)) / R, z = eu || f(s[c]) === f(ref[c]) ? '' : (q > 0 ? '+' : '−') + f(Math.abs(q)); h += this.linha(n, s[c] ? f(s[c]) : 'no', s[c], Math.max(...T1.map(x => x[c])), z, q > 0); }
+      h += `<p class="px">Damage varies by 10% up or down. ${w.mana ? `Costs ${w.mana} magic per shot.` : w.shot ? `Uses ${ITEMS[w.ammo].n.toLowerCase()}: you have ${p.inv[w.ammo] || 0}.` : ''}</p><h4>Skills</h4>${UL(this.habil(k).concat(ju))}${this.melhora(k)}<h4>Where the damage comes from</h4><p>${this.conta(k)}.</p>`;
+    } else if (t === 'armadura') {
+      const s = ARMOR[k][0], u = worn(s), a = this.corta(), b = this.com(s, k, () => this.corta()), q = Math.round((ARMOR[k][1] - (u ? ARMOR[u][1] : 0)) * 1000) / 10, D = v => v ? (v > 0 ? '+' : '−') + this.pc(Math.abs(v)) : '', tt = Math.round(b) - Math.round(a); sub += ' · ' + this.SLOT.find(x => x[0] === s)[1].toLowerCase();
+      h += `<p class="cmp">${u === k ? 'You\'re wearing this piece.' : u ? 'Compared with ' + ITEMS[u].n + ':' : 'This spot is unprotected.'}</p>` + this.linha('Piece protection', this.pc(ARMOR[k][1] * 100), ARMOR[k][1], .8, D(q), q > 0) + this.linha('Total protection with it', this.pc(Math.round(b)), b, 100, D(tt), tt > 0);
+      if (naNorte()) { const c = v => Math.round((CALOR[v] || 0) * 100), y = c(k) - c(u); h += this.linha('Holds off the cold', c(k) + '%', c(k), 30, D(y), y > 0); }
+      const L = fr ? [fr] : []; if (this.VEL[k]) L.push(`+${this.VEL[k]}% speed${(k === 'botas' || k === 'galocha') && tem('ferradura') || k === 'galocha' && tem('botas') || k === 'sandalia' && tem('sandaliab') || k === 'sandaliag' && tem('grevas') || k === 'botaspele' && tem('botaferron') ? ', but it doesn\'t add to the fastest piece you already have' : ', just by having it in the backpack'}`); if (k === 'gorro') L.push('+6% speed while worn'); if (L.length) h += '<h4>Skills</h4>' + UL(L); h += this.melhora(k);
+      if (p.eq && p.eq[Dons.mapa()] && p.eq[Dons.mapa()][s] !== undefined) bt += '<button class="b2" id="ivAuto">Always use the best</button>';
+    } else {
+      if (t !== 'reliquia') sub += ' · you have ' + p.inv[k]; const L = []; if (d.eat) L.push(`Eases ${d.eat} hunger`); if (d.drink) L.push(`Quenches ${d.drink} thirst`); if (d.hp) L.push(d.hp > 0 ? `Restores ${d.hp} health` : `Takes ${-d.hp} health`); if (d.mana) L.push(`Restores ${d.mana} magic`); if (d.cure) L.push('Cures poison'); if (fr) L.push(fr); if (t === 'reliquia' && this.passiva(k)) L.push('Works on its own: just keep it in the backpack');
+      if (L.length) h += '<h4>What it does</h4>' + UL(L); if (t === 'reliquia') h += this.melhora(k); const m = naNorte() ? 3 : naGrecia() ? 2 : noNilo() ? 1 : 0, U = [...new Set(RECIPES.filter(q => (q.no ? 3 : q.gr ? 2 : q.eg ? 1 : 0) === m && q.need[k]).map(q => ITEMS[q.out].n))], ar = WLIST.filter(q => WEAPONS[q].ammo === k && p.inv[q]).map(q => ITEMS[q].n);
+      if (ar.length) h += `<h4>Ammo for</h4><p>${ar.join(', ')}.</p>`; if (U.length) h += `<h4>Used to make</h4><p>${U.slice(0, 12).join(', ')}${U.length > 12 ? ' and more ' + (U.length - 12) : ''}.</p>`;
+    }
+    if (t === 'arma' && fr && k !== 'vara') h += `<p class="fr">${fr}.</p>`;
+    E.innerHTML = `<div class="tt" style="--r:${RAROS[r][1]}"><img src="${icon(k)}" alt=""><span><b>${d.n}</b><small>${sub}</small></span></div>${bt ? `<div class="ac">${bt}</div>` : ''}${h}`;
+  },
+  // ---------- o herói vivo ----------
+  quadro(n) {
+    if (UI.open !== 'mochila' || this.pag !== 'e' || !G.p) { this.roda = 0; return; } requestAnimationFrame(q => this.quadro(q)); if (touch.on && (this.par = !this.par)) return;
+    const c = $('#invCv'), W = c.clientWidth, H = c.clientHeight; if (!W || !H) return; const z = Math.min(2, window.devicePixelRatio || 1), w = Math.round(W * z), h = Math.round(H * z), m = Dons.mapa(); if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
+    const g = c.getContext('2d'), id = m + w + 'x' + h; if (this.fid !== id) { this.fid = id; this.fundo = mkCanvas(w, h); const f = this.fundo.getContext('2d'); try { f.save(); f.scale(z, z); Copa.cena(f, W, H, m); f.restore(); } catch (e) { f.restore(); f.fillStyle = '#12382a'; f.fillRect(0, 0, w, h); } const q = f.createRadialGradient(w / 2, h * .55, h * .1, w / 2, h * .55, h * .75); q.addColorStop(0, 'rgba(6,18,14,.12)'); q.addColorStop(1, 'rgba(6,18,14,.82)'); f.fillStyle = q; f.fillRect(0, 0, w, h); }
+    g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.drawImage(this.fundo, 0, 0);
+    const p = G.p, t = n / 1000, dt = Math.min(.1, t - this.t0); this.t0 = t; const k = this.sel, tp = k && this.tipo(k), arma = tp === 'arma' ? k : p.w, W1 = WEAPONS[arma]; if (this.mos !== arma) { this.mos = arma; this.prox = t + .5; } if (this.golpe || t > this.prox) { this.golpe = 0; this.prox = t + 2.6; this.sw = 1; } this.sw = Math.max(0, (this.sw || 0) - dt * 3.2);
+    let eq = p.eq; if (tp === 'armadura') { const M = p.eq && p.eq[m]; eq = { [m]: Object.assign({}, M, { [ARMOR[k][0]]: k }) }; } const aim = this.vira === null ? .12 : this.vira, eu = Object.assign({}, p, { x: 0, y: 0, w: arma, eq, aim, f: Math.cos(aim) >= 0 ? 1 : -1, swing: this.sw, cd: W1.shot ? this.sw * .5 : 0, inv_t: 0, flash: 0, dash: 0, conf: 0, moving: false, deep: false, boat: false, monta: null, nu: 0, walk: 0, spin: 0 });
+    const s = Math.min(H * .7 / 88, W / 116) * z, cx = w * (.5 - .1 * eu.f), t1 = G.t, a = [p.hx, p.hy]; g.setTransform(s, 0, 0, s, cx, h * .88); ell(g, 0, 1, 34, 9, 'rgba(0,0,0,.4)'); g.lineWidth = 1.2; g.strokeStyle = 'rgba(255,212,71,.55)'; g.beginPath(); g.ellipse(0, 0, 34, 9, 0, 0, TAU); g.stroke(); G.p = eu; G.t = t; try { drawHeroi(g); } catch (e) { if (!this.err) { this.err = 1; console.warn('inventory', e); } } finally { G.p = p; G.t = t1; g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; }
+    const x = tp === 'arma' && p.w !== k || tp === 'armadura' && worn(ARMOR[k][0]) !== k ? (touch.on ? 'Trying on: ' : 'Trying out: ') + ITEMS[k].n : 'Level ' + p.lvl, X = $('#invX'); if (X.textContent !== x) X.textContent = x;
+  },
+  liga() { if (!this.roda && this.pag === 'e') { this.roda = 1; this.t0 = performance.now() / 1000; requestAnimationFrame(q => this.quadro(q)); } },
+  abre(pg) { this.pag = this.ult = pg; UI.bag(); this.liga(); }
+};
+{
+  const bag = UI.bag; UI.bag = function () {
+    if (Inv.pag === 'f') { bag.call(this); for (const b of $$('#itens .it')) if (!['comida', 'material'].includes(Inv.tipo(b.dataset.i))) b.remove(); const c = $('#corpo'); if (c) { c.previousElementSibling.remove(); c.remove(); } for (const h of $$('#poderes h3')) if (/muiraquit/.test(h.textContent)) { while (h.nextElementSibling && h.nextElementSibling.tagName === 'P') h.nextElementSibling.remove(); h.remove(); } }
+    Inv.pinta();
+  };
+  // pela tecla ou pelo botão abre no equipamento; perto do fogo, da bancada, numa troca ou no tutorial abre em Fabricar
+  const tg = toggle; toggle = function (n) { Inv.tecla = n === 'mochila'; try { tg(n); } finally { Inv.tecla = 0; } };
+  const sh = UI.show; UI.show = function (n) { if (n === 'mochila' && this.open !== n) { const q = Tuto.cur(); Inv.pag = Inv.tecla && !(q && q.craft) && Inv.tenho('arma').length + Inv.tenho('armadura').length ? Inv.ult : 'f'; if (Inv.pag === 'e') { Inv.aba = 'arma'; Inv.sel = G.p.w; if (Controle.on) Controle.foco = { C: $('#mochila'), m: 'iv-' + G.p.w, i: 0 }; } } sh.call(this, n); if (n === 'mochila') Inv.liga(); };
+  const sl = UI.slots; UI.slots = function () { Inv.novas(); sl.call(this); };
+  $('#invN').addEventListener('click', e => { const b = e.target.closest('[data-pg]'); if (b) Inv.abre(b.dataset.pg); });
+  // com setas ou controle, passar por cima de um item já mostra a comparação; apertar escolhe
+  $('#invG').addEventListener('focusin', e => { const b = e.target.closest('.ic'); if (!b || b.dataset.k === Inv.sel || !(document.body.classList.contains('foco') || Controle.on)) return; Inv.sel = b.dataset.k; Inv.golpe = 1; for (const q of $$('#invG .ic')) q.classList.toggle('sel', q === b); Inv.detalhe(); });
+  $('#invE').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return; const d = b.dataset, k = Inv.sel;
+    if (d.ab) { Inv.aba = d.ab; Inv.sel = ''; $('#invG').scrollTop = 0; } else if (d.sl === 'dons') return UI.show('dons'); else if (d.sl) { Inv.aba = d.sl === 'arma' ? 'arma' : 'armadura'; Inv.sel = d.sl === 'arma' ? G.p.w : worn(d.sl) || Inv.tenho('armadura').find(q => ARMOR[q][0] === d.sl) || ''; }
+    else if (d.k) { if (d.k === k && ['arma', 'armadura'].includes(Inv.tipo(k)) && (Inv.tipo(k) === 'arma' ? G.p.w !== k : worn(ARMOR[k][0]) !== k)) Inv.acao(k); else { Inv.sel = d.k; Inv.golpe = 1; } }
+    else if (b.id === 'ivAcao') Inv.acao(k); else if (b.id === 'ivBarra') Inv.barra(k); else if (b.id === 'ivAuto') Inv.escolhe(ARMOR[k][0], null); else if (b.id === 'ivMelhor') Inv.melhores(); else if (b.id === 'ivSobe') Arvore.sobe(d.id);
+    if (UI.open === 'mochila') Inv.pinta(); if (d.sl) { const q = $('#invG .sel'); if (q) q.scrollIntoView({ block: 'nearest' }); }
+  });
+  const cv2 = $('#invCv'); cv2.addEventListener('pointermove', e => { const [x, y] = Tela.fr(cv2, e); Inv.vira = Math.atan2(y - .6, x - .5); }); cv2.addEventListener('pointerleave', () => { Inv.vira = null; }); cv2.addEventListener('click', () => { Inv.golpe = 1; });
+}

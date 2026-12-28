@@ -11,7 +11,7 @@ const Rede = {
   nome() { return (localStorage.getItem('amazonia-nome') || '').trim().slice(0, 14) || 'Amigo'; },
   limpaCod: s => String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6),
   sorteia() { const L = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; return [...crypto.getRandomValues(new Uint8Array(6))].map(b => L[b % L.length]).join(''); },
-  link() { const l = location, meu = l.protocol === 'https:' && !/^(localhost|127\.)/.test(l.hostname); return (meu ? l.origin + l.pathname.replace(/index\.html$/, '') : this.SITE) + '?sala=' + this.cod; },
+  link() { const l = location, meu = l.protocol === 'https:' && !/^(localhost|127\.)/.test(l.hostname); return (meu ? l.origin + l.pathname.replace(/(index|en)\.html$/, '') : this.SITE) + '?sala=' + this.cod; },
   // ---------- entrar e sair ----------
   liga(cod) {
     Object.assign(this, { on: true, cod, cx: '', vis: 0, tp: 0, te: 0, tk: 0, th: 0, to: 0, tr: 0, seq: 0, obra: null, mapaV: '', tira: [], clk: null, nave: !!G.nave }); this.ut = this.dorm = 0; this.A.clear(); this.B.clear();

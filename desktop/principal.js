@@ -37,10 +37,10 @@ function abre() {
   jan = new BrowserWindow({ width: 1280, height: 720, minWidth: 960, minHeight: 540, fullscreen: cheia, show: false, backgroundColor: '#0d2418', icon: path.join(__dirname, 'icone.png'), title: 'Muiraquitã: Lendas da Amazônia', webPreferences: { preload: path.join(__dirname, 'ponte.js'), contextIsolation: true, sandbox: true, nodeIntegration: false, spellcheck: false, devTools: !app.isPackaged } });
   jan.once('ready-to-show', () => jan.show()); jan.on('closed', () => { jan = null; });
   for (const [e, v] of [['enter-full-screen', true], ['leave-full-screen', false]]) jan.on(e, () => { DADOS.ajustes['amazonia-janela'] = v ? 'cheia' : 'janela'; try { grava('ajustes'); } catch (x) { registra(x.message); } jan.webContents.send('cheia', v); });
-  const w = jan.webContents; w.setWindowOpenHandler(() => ({ action: 'deny' })); w.on('will-navigate', e => e.preventDefault());
+  const w = jan.webContents; w.setWindowOpenHandler(() => ({ action: 'deny' })); w.on('will-navigate', e => { if (!/^jogo:\/\/app\/(index|en)\.html$/.test(e.url)) e.preventDefault(); }); // só a troca de língua
   w.on('before-input-event', (e, i) => { if (i.type !== 'keyDown') return; if (i.key === 'F11' || i.alt && i.key === 'Enter') { e.preventDefault(); jan.setFullScreen(!jan.isFullScreen()); } if ((i.control || i.meta) && ['r', 'w', '+', '-', '=', '0'].includes(i.key.toLowerCase()) || i.key === 'F5') e.preventDefault(); });
   w.on('render-process-gone', (e, d) => { registra('A tela caiu: ' + d.reason); if (d.reason !== 'clean-exit' && jan) w.reload(); }); w.on('console-message', e => { if (e.level === 'error') registra(e.message); });
-  jan.loadURL('jogo://app/index.html');
+  jan.loadURL('jogo://app/' + (DADOS.ajustes['amazonia-lingua'] === 'en' ? 'en' : 'index') + '.html');
 }
 ipcMain.on('dados', e => { e.returnValue = { dados: { ...DADOS.ajustes, ...DADOS.progresso }, valido: VALIDO, cheia: !!jan && jan.isFullScreen() }; });
 ipcMain.on('grava', (e, k, v) => { let ok = true; if (typeof k === 'string' && /^amazonia-[\w-]+$/.test(k) && (v === null || typeof v === 'string')) { const n = DE(k); if (v === null) delete DADOS[n][k]; else DADOS[n][k] = v; try { grava(n); VALIDO[n] = true; } catch (x) { ok = false; registra('Não gravei: ' + x.message); } } e.returnValue = ok; });

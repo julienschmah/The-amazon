@@ -10,7 +10,7 @@ const Inv = {
   tenho(a) { const i = G.p.inv; return Object.keys(ITEMS).filter(k => i[k] > 0 && this.tipo(k) === a); },
   pc: v => pcA(v) + '%',
   // o texto do item sem os números de fábrica, porque os de verdade aparecem ao lado
-  frase(k) { return (ITEMS[k].d || '').replace(/(^|[ ,.])(Dano|dano) \d+(,? e )?/g, (m, a, b, e) => e ? a : a.trim()).replace(/^Arma\. |^Relíquia\. /, '').replace(/^(Cabeça|Peito|Braço|Pés|Escudo|Armadura para o peito|Armadura para a cabeça)(, |\. ?)/, '').replace(/(Corta|Protege) \d+%( do dano)?(,? (e|mas) |, |\. ?|$)/, '').replace(/\.\s*\./g, '.').replace(/^[.,\s]+|[.,\s]+$/g, '').replace(/^./, c => c.toUpperCase()); },
+  frase(k) { return (ITEMS[k].d || '').replace(/(^|[ ,.])(Dano|dano) \d+(,? e )?/g, (m, a, b, e) => e ? a : a.trim()).replace(/^Arma\. |^Relíquia\. /, '').replace(/^(Cabeça|Peito|Braço|Pés|Escudo|Armadura para o peito|Armadura para a cabeça)(, |\. ?)/, '').replace(/(Corta|Protege) \d+%( do dano)?(,? (e|mas) |, |\. ?|$)/, '').replace(/\.\s*\./g, '.').replace(/^[.,\s]+|[.,\s]+$/g, '').replace(/\. [a-zà-ú]/g, c => c.toUpperCase()).replace(/^./, c => c.toUpperCase()); },
   // ---------- armas ----------
   bate() { return (poder('mula') ? 1.3 : 1) * (tem('penamaat') ? 1.12 : 1) * (tem('coracaotifao') ? 1.15 : 1); }, // o que hitEnt soma em todo golpe
   critico: () => .06 * sk('m8') + .07 * sk('d8'),
