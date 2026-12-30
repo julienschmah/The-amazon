@@ -107,7 +107,7 @@ const Inv = {
       if (p.eq && p.eq[Dons.mapa()] && p.eq[Dons.mapa()][s] !== undefined) bt += '<button class="b2" id="ivAuto">Usar sempre a melhor</button>';
     } else {
       if (t !== 'reliquia') sub += ' · você tem ' + p.inv[k]; const L = []; if (d.eat) L.push(`Mata ${d.eat} de fome`); if (d.drink) L.push(`Mata ${d.drink} de sede`); if (d.hp) L.push(d.hp > 0 ? `Devolve ${d.hp} de vida` : `Tira ${-d.hp} de vida`); if (d.mana) L.push(`Devolve ${d.mana} de encanto`); if (d.cure) L.push('Cura veneno'); if (fr) L.push(fr); if (t === 'reliquia' && this.passiva(k)) L.push('Funciona sozinha: basta ter na mochila');
-      if (L.length) h += '<h4>O que faz</h4>' + UL(L); if (t === 'reliquia') h += this.melhora(k); const m = naNorte() ? 3 : naGrecia() ? 2 : noNilo() ? 1 : 0, U = [...new Set(RECIPES.filter(q => (q.no ? 3 : q.gr ? 2 : q.eg ? 1 : 0) === m && q.need[k]).map(q => ITEMS[q.out].n))], ar = WLIST.filter(q => WEAPONS[q].ammo === k && p.inv[q]).map(q => ITEMS[q].n);
+      if (L.length) h += '<h4>O que faz</h4>' + UL(L); if (t === 'reliquia') h += this.melhora(k); const m = noMar() ? 4 : naNorte() ? 3 : naGrecia() ? 2 : noNilo() ? 1 : 0, U = [...new Set(RECIPES.filter(q => (q.pi ? 4 : q.no ? 3 : q.gr ? 2 : q.eg ? 1 : 0) === m && q.need[k]).map(q => ITEMS[q.out].n))], ar = WLIST.filter(q => WEAPONS[q].ammo === k && p.inv[q]).map(q => ITEMS[q].n);
       if (ar.length) h += `<h4>Munição de</h4><p>${ar.join(', ')}.</p>`; if (U.length) h += `<h4>Serve para fazer</h4><p>${U.slice(0, 12).join(', ')}${U.length > 12 ? ' e mais ' + (U.length - 12) : ''}.</p>`;
     }
     if (t === 'arma' && fr && k !== 'vara') h += `<p class="fr">${fr}.</p>`;

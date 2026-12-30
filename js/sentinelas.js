@@ -7,6 +7,7 @@ const CIDADES = {
   egito: [{ k: 'vila', nm: 'A vila do Nilo', r: 24, n: 14, t: ['lanceiro', 'lanceiro', 'medjay'], cor: ['#2a6fb0', '#e2aa36'] }],
   grecia: [{ k: 'vila', nm: 'A cidade', r: 22, n: 14, t: ['hoplita', 'hoplita', 'toxotes'], cor: ['#a83a2e', '#f0dcae'] }, { k: 'porto', nm: 'O porto', r: 10, n: 6, t: ['hoplita', 'toxotes'], cor: ['#2f6aa0', '#f0dcae'] }],
   norte: [{ k: 'vila', nm: 'Heimvik', r: 19, n: 12, t: ['huskarl', 'machadeiro', 'arqueiron'], cor: ['#a8402e', '#f0e2c0'] }, { k: 'fyrby', nm: 'O forte de Fyrby', r: 14, n: 9, t: ['huskarl', 'huskarl', 'machadeiro'], cor: ['#34364a', '#e0b040'] }, { k: 'samit', nm: 'O acampamento sámi', r: 11, n: 6, t: ['sami', 'samiarco'], cor: ['#3e6488', '#e0b040'] }, { k: 'elfos', nm: 'A morada dos elfos', r: 12, n: 6, t: ['elfa', 'elfalanca'], cor: ['#5c9a84', '#ffe8a0'] }],
+  piratas: [{ k: 'vila', nm: 'Nassau', r: 21, n: 14, t: ['corsario', 'machadeirop', 'piqueira'], cor: ['#1c1a22', '#f4ecd8'] }, { k: 'tortuga', nm: 'Tortuga', r: 13, n: 9, t: ['bucaneiro', 'bucaneiro', 'machadeirop'], cor: ['#a83a2e', '#f0dcae'] }, { k: 'palenque', nm: 'O Palenque', r: 13, n: 9, t: ['maroon', 'maroona', 'maroonarco'], cor: ['#2f7a4a', '#ffd447'] }, { k: 'taino', nm: 'A aldeia taína', r: 13, n: 8, t: ['tainol', 'tainoarco'], cor: ['#c8703c', '#fff0d0'] }],
   submundo: [{ k: 'elisio', nm: 'Os Campos Elísios', r: 14, n: 8, t: ['heroi', 'heroi', 'heroiarco'], cor: ['#8a6a2a', '#fff0c0'] }]
 };
 const FALASENT = {
@@ -14,6 +15,7 @@ const FALASENT = {
   egito: ['O deserto não passa daqui.', 'A vila dorme, nós não.', 'Entre em paz, viajante.'],
   grecia: ['Escudo com escudo. Ninguém passa.', 'A cidade está segura.', 'Que Atena guarde você.'],
   norte: ['Nem lobo, nem morto passa.', 'O fogo está aceso. Entre.', 'Noite longa, machado afiado.'],
+  piratas: ['Navio do rei não atraca aqui.', 'Durma. O vigia está de olho na linha do mar.', 'Vi vela no horizonte. Já é a terceira.'],
   submundo: ['Aqui nenhuma sombra entra.', 'Já lutei em Troia. Isto é descanso.', 'Os Campos estão em paz.']
 };
 // ---------- armas e escudos ----------
@@ -50,11 +52,15 @@ const TROPA = {}; {
   const sa = (id, fem) => RNO(id, 'oliva', fem, P.pastel, { cor: '#1e1612', barra: '#e0b040', g: '#c03028', ch: gorroN(P.garan), v: { gola: ['#c03028', '#e0b040', '#c03028'] }, x: { barba: 0 } }); TROPA.sami = T3(sa('sa', 0), 'lanca'); TROPA.samiarco = T3(sa('sb', 1), 'arco');
   const el = (id, fem) => { const c = ['#a8dcc4', '#5c9a84', '#e0fff0']; return RNO(id, 'claro', fem, c, { cor: '#f0ecd8', corL: '#fff', nu: 1, capa: ['#7ac0b0', '#3e7a70', '#c0f4e4'], barra: '#ffe8a0', g: '#5c9a84', x: { barba: 0, cab: 'longo', chapeu: g => { limb(g, -10, -57, 11, -58, 2, '#ffe8a0'); ell(g, 5, -59, 2.2, 2.8, '#8affd0'); poly(g, [-6, -52, -17, -59, -7, -47], '#f0d0b0'); } } }); }; TROPA.elfa = T3(el('ela', 1), 'arco', 0, { luz: '200,255,230' }); TROPA.elfalanca = T3(el('elb', 0), 'lanca', 0, { c: '#d8fff0', luz: '200,255,230' });
   const he = (id, m) => gr(id, 'claro', '#c8922a', ELMOG(['#e0b850', '#a87c28', '#fff4c8'], '#f4ecd8'), { tras: capaN(P.linho), saia: { h: 17, w: 9, c: P.ouro, n: 8, barra: '#fff0c0' } }); TROPA.heroi = T3(he('hea'), 'lanca', ESCUDOS.aspis(2), { c: '#ffe8a0', luz: '255,236,170' }); TROPA.heroiarco = T3(he('heb'), 'arco', 0, { luz: '255,236,170' });
+  const pt = (id, pele, fem, c, ch, o = {}) => RCA('s' + id, pele, fem, c, { x: Object.assign({ chapeu: ch, barba: fem ? 0 : 1 }, o) });
+  TROPA.corsario = T3(pt('co', 'moreno', 0, P.anil, tricoG('#1c1a22', '#e0b040'), { barba: 1 }), 'terçado'); TROPA.machadeirop = T3(pt('mp', 'claro', 0, P.coralp, lencoP(P.breu)), 'machado'); TROPA.piqueira = T3(pt('pq', 'escuro', 1, P.lona, lencoP(P.coralp)), 'lanca'); TROPA.bucaneiro = T3(pt('bu', 'claro', 0, P.rapa, palhetaP()), 'terçado');
+  TROPA.maroon = T3(pt('ma', 'escuro', 0, P.verde, turbP(P.verde, ['#ffd447', '#a87c1c', '#fff0b0'])), 'lanca'); TROPA.maroona = T3(pt('mb', 'escuro', 1, P.ouro, turbP(P.coralp, ['#ffd447', '#a87c1c', '#fff0b0'])), 'terçado'); TROPA.maroonarco = T3(pt('mc', 'escuro', 0, P.cana, lencoP(P.verde)), 'arco');
+  TROPA.tainol = T3(pt('ta', 'bronze', 0, P.rapa, penasP(), { barba: 0, cab: 'longo', pe: 'nu' }), 'zagaia'); TROPA.tainoarco = T3(pt('tb', 'bronze', 1, P.lona, penasP(['#fff4dc', '#e8a040', '#c8482c', '#3f9a98']), { cab: 'longo', pe: 'nu' }), 'arco');
 }
 for (const k in TROPA) TROPA[k].id = k;
 const Sentinelas = {
   L: [], F: [], mapa: '', bv: 0, sil: 0,
-  pedra(x, y) { const m = { egito: Egito, grecia: Grecia, norte: Norte, submundo: Submundo }[World.map]; return m ? m.pedra(x, y) : -9; },
+  pedra(x, y) { const m = { egito: Egito, grecia: Grecia, norte: Norte, piratas: Pirata, submundo: Submundo }[World.map]; return m ? m.pedra(x, y) : -9; },
   chao(x, y) { return World.waterAt(x, y) < -.5 && this.pedra(x, y) < -.7; },
   livre(x, y, r) { return this.chao(x, y) && this.chao(x + 26, y) && this.chao(x - 26, y) && Pedidos.solto(x, y, r); },
   // postos: dois guerreiros em cada estrada que chega, e os outros nos espaços que sobram

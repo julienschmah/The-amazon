@@ -16,6 +16,7 @@ const Vencidos = {
       case 'grecia': feras(FERAG, Grecia); [...OLIMPO, 'cronos'].forEach(k => b(k, P[k])); break;
       case 'submundo': SUBT.forEach(k => b(k, P[k])); break;
       case 'norte': feras(FERAN, Norte); [...ASES, 'surtur'].forEach(k => b(k, P[k])); break;
+      case 'piratas': feras(FERAP, Pirata); [...PIRAS, 'jones'].forEach(k => b(k, P[k])); break;
     }
     return L;
   },
@@ -50,6 +51,6 @@ const mp = UI.map; UI.map = function () {
   try { mp.call(this); } finally { text1 = T0; this.marks = mk; V.desenha = false; }
   const chefes = new Set(L.map(b => b.m)); for (const [k, o, col, nm] of M) { const x = o.x * z, y = o.y * z, r = col ? 10 : 18; I.push([x - r, y - r, x + r, y + r]); if (chefes.has(k)) for (const t of N) if (t.s === nm && t.p) t.p = 1; }
   for (const b of L) if (b.ok && b.o) { const x = b.o.x * z, y = b.o.y * z; V.selo(q, x, y, b.ic); I.push([x - 21, y - 21, x + 25, y + 23]); N.push({ s: b.n, x, y: y - 26, c: V.COR, z: 17, p: 1 }); }
-  V.nomes(q, N, I); const g = $('.leg'), s = g.textContent.replace(/ ?Verde: fera vencida\./, '').replace(/Roxo: [^.]*\./, 'Selo verde: chefão derrotado.'); if (s !== g.textContent) g.textContent = s; V.lista(L);
+  V.nomes(q, N, I); const g = $('.leg'), s = g.textContent.replace(/ ?Verde: (?:fera|assombração) vencida\./, '').replace(/Roxo: [^.]*\./, 'Selo verde: chefão derrotado.'); if (s !== g.textContent) g.textContent = s; V.lista(L);
   const p = G.p; q.save(); q.translate(p.x * z, p.y * z); q.rotate(p.aim); poly(q, [18, 0, -12, -11, -6, 0, -12, 11], '#fff'); q.restore();
 }; }

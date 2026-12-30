@@ -9,7 +9,7 @@ const Jogos = {
     try { if (eu) localStorage.setItem(this.K(a), eu); else localStorage.removeItem(this.K(a)); if (ele) localStorage.setItem(SAVE, ele); else localStorage.removeItem(SAVE); localStorage.setItem('amazonia-vaga', '' + i); localStorage.removeItem(this.K(i)); return true; }
     catch (e) { console.error(e); return false; }
   },
-  onde: s => ({ mata: 'Amazon', rata: 'Ratanabá', gruta: 'Amazon', egito: 'Ancient Egypt', tumba: 'Great Pyramid', grecia: 'Ancient Greece', norte: 'Lands of the North' })[s.map || 'mata'] || 'Amazon',
+  onde: s => ({ mata: 'Amazon', rata: 'Ratanabá', gruta: 'Amazon', egito: 'Ancient Egypt', tumba: 'Great Pyramid', grecia: 'Ancient Greece', norte: 'Lands of the North', piratas: 'Caribbean Sea' })[s.map || 'mata'] || 'Amazon',
   conta: s => { const d = s.done || {}, o = s.opened || {}; return Object.keys(Dons.D).filter(k => { const i = Dons.fera(k); return i < 0 ? d[k] : o['gr_m' + i]; }).length; },
   abre() { this.apaga = 0; UI.show('jogos'); this.pinta(); },
   pinta() {

@@ -20,7 +20,7 @@ module.exports = {
     ["/^Relíquia/.test", "/^Relic/.test"]
   ],
   'loja.js': [[String.raw`/ \((?:no celular|ou o botão|ou Construir)[^)]*\)/g`, String.raw`/ \((?:on a phone|or the|or Build)[^)]*\)/g`], ["' ou com os botões redondos'", "' or the round buttons'"]],
-  'mapachefes.js': [[String.raw`/ ?Verde: fera vencida\./`, String.raw`/ ?Green: beast defeated\./`], [String.raw`/Roxo: [^.]*\./, 'Selo verde: chefão derrotado.'`, String.raw`/Purple: [^.]*\./, 'Green seal: boss defeated.'`]],
+  'mapachefes.js': [[String.raw`/ ?Verde: (?:fera|assombração) vencida\./`, String.raw`/ ?Green: beast defeated\./`], [String.raw`/Roxo: [^.]*\./, 'Selo verde: chefão derrotado.'`, String.raw`/Purple: [^.]*\./, 'Green seal: boss defeated.'`]],
   'dons.js': [["/no chão/.test", "/to the ground/.test"]],
   'ui.js': [["{ Armas: -.4, Armaduras: -.3, 'Munição': -.2 }", "{ Weapons: -.4, Armor: -.3, Ammo: -.2 }"]]
 };

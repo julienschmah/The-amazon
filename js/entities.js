@@ -1,7 +1,7 @@
 'use strict';
 function mk(type, x, y, o = {}) {
   const def = LEGENDS[type] || ANIMALS[type], e = Object.assign({ type, def, x, y, hx: x, hy: y, r: def.r, hp: def.hp, maxhp: def.hp, f: 1, t: rnd(0, 2), st: '', an: rnd(0, 9), kx: 0, ky: 0, cd: rnd(.5, 1.5), angry: 0, a: rnd(0, TAU), wx: 0, wy: 0, lx: x, ly: y }, o);
-  e.hp = e.maxhp = def.hp * foeMul() * (LEGENDS[type] && deFora() ? (naNorte() ? ZeroN : naGrecia() ? ZeroG : Zero).vida(type) : 1); if (LEGENDS[type]) e.boss = true; if (def.snake) e.segs = Array.from({ length: def.snake }, () => ({ x, y })); if (type === 'queixada') e.herd = 1; G.ents.push(e); return e;
+  e.hp = e.maxhp = def.hp * foeMul() * (LEGENDS[type] && deFora() ? ZeroDe().vida(type) : 1); if (LEGENDS[type]) e.boss = true; if (def.snake) e.segs = Array.from({ length: def.snake }, () => ({ x, y })); if (type === 'queixada') e.herd = 1; G.ents.push(e); return e;
 }
 function step(e, vx, vy, dt, o = {}) {
   if (e.pois > 0) { vx *= .6; vy *= .6; } const ox = e.x, oy = e.y; e.x += (vx + e.kx) * dt; e.y += (vy + e.ky) * dt; e.kx *= Math.exp(-7 * dt); e.ky *= Math.exp(-7 * dt);

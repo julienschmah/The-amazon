@@ -16,6 +16,7 @@ const Vencidos = {
       case 'grecia': feras(FERAG, Grecia); [...OLIMPO, 'cronos'].forEach(k => b(k, P[k])); break;
       case 'submundo': SUBT.forEach(k => b(k, P[k])); break;
       case 'norte': feras(FERAN, Norte); [...ASES, 'surtur'].forEach(k => b(k, P[k])); break;
+      case 'piratas': feras(FERAP, Pirata); [...PIRAS, 'jones'].forEach(k => b(k, P[k])); break;
     }
     return L;
   },

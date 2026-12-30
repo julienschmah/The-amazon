@@ -167,9 +167,31 @@ const CenasMenu = {
       P.spr(g, 'fogueira', 0, 740, 764, 1.3, {}); P.luz(g, 740, 748, 300, '255,140,50', .55, 130); P.heroi(g, 832, 774, 1.6, { solto: 'heroi', cor: ['rgba(20,60,110,.06)', 'rgba(16,40,90,.24)'], borda: ['#ffb868', -2.4, .6, .85], sombra: [.7, .18, .4], scor: '#0c2440' });
     },
     p(g) { Pintor.perto(g, q => { for (const [x, y, s] of [[1720, 1030, 3], [-40, 1040, 2.6]]) Pintor.spr(q, 'abeto', 0, x, y, s, { cor: ['rgba(4,16,34,.82)', 'rgba(4,14,30,.95)'], borda: ['#5ab0a8', 0, 4, .6, 3] }); }, 5); }
+  },
+  piratas: {
+    f(g) {
+      const P = Pintor; P.ceu(g, [[0, '#1c2a66'], [.2, '#5a3a86'], [.38, '#d0607a'], [.52, '#ff9a58'], [.62, '#ffd890'], [1, '#ffd890']]);
+      P.nuvens(g, { y0: 20, y1: 520, c: .5, dz: .2, s: 12, luz: '#ffd8a0', sombra: '#8a3a6a', sol: [1090, 520], al: .85 }); P.luz(g, 1090, 540, 620, '255,190,90', .75); ell(g, 1090, 540, 62, 62, '#fff4cc');
+      const T = [[-70, 590], [120, 566], [330, 548], [560, 562], [760, 596], [800, 606]]; P.chao(g, T, '#c89a5a', '#7a5040', 540, 610); const L = { cor: ['rgba(150,50,80,.16)', 'rgba(90,30,80,.3)'], borda: ['#ffe0a0', 2.2, -1, .85] };
+      const R = rng(9); for (let i = 0; i < 30; i++) { const x = -50 + R() * 790; P.spr(g, 'coqueirop', i % 3, x, P.topo(T, x) + 6, .34 + R() * .2, L); }
+      for (const [t, x, k] of [['farolp', 40, .5], ['igrejap', 420, .44], ['casacol', 300, .5], ['sobradop', 520, .48], ['tavernac', 630, .5], ['casacol', 180, .46]]) { P.spr(g, t, 0, x, P.topo(T, x) + 14, k, L); P.luz(g, x, P.topo(T, x), 60, '255,170,80', .6); }
+      const T2 = [[1420, 600], [1500, 580], [1600, 562], [1670, 556]]; g.save(); g.beginPath(); g.rect(1420, 0, 300, 960); g.clip(); P.chao(g, T2, '#b07a5a', '#6a4048', 550, 610); g.restore(); for (let i = 0; i < 9; i++) { const x = 1480 + i * 22; P.spr(g, 'coqueirop', i % 3, x, P.topo(T2, x) + 6, .4 + (i % 4) * .06, L); }
+      P.agua(g, 600, 945, { c0: 'rgba(40,120,140,.35)', c1: 'rgba(4,34,66,.9)', s: 21, b1: '#ffe0b0', sol: [1090, 100, '#fff0b8'] });
+      P.spr(g, 'naviop', 0, 1130, 700, .92, { cor: ['rgba(90,30,70,.34)', 'rgba(40,14,50,.5)'], borda: ['#ffd890', -2.6, -1.6, .9] });
+    },
+    m(g) {
+      const P = Pintor, T = [[-70, 736], [380, 724], [700, 740], [900, 786], [1070, 796], [1220, 760], [1430, 730], [1670, 714]], L = { cor: ['rgba(120,40,80,.1)', 'rgba(60,20,70,.32)'], borda: ['#ffd890', 0, 2.6, .8] };
+      P.chao(g, T, '#f0c88a', '#8a5a4a', 700, 900); P.pontos(g, 2, 700, 940, (x, y, p) => { const d = y - P.topo(T, x); if (d < 2) return; const n = P.f5(x * .014 + y * .01, y * .05, 5); p[0] = n > .5 ? 255 : 110; p[1] = n > .5 ? 226 : 60; p[2] = n > .5 ? 170 : 60; p[3] = Math.abs(n - .5) * 1.5 * smooth(0, 20, d); });
+      P.spr(g, 'coqueirop', 0, 500, 746, 1.7, L); P.spr(g, 'coqueirop', 1, 1640, 738, 2, L); P.spr(g, 'canhaop', 0, 610, 756, 1.1, L); P.spr(g, 'barrilp', 0, 1540, 748, 1.2, L); P.spr(g, 'caixotep', 0, 1595, 756, 1.2, L);
+      const F = { sombra: [-.5, .2, .4], scor: '#3a1a2c' };
+      P.corpo(g, 'anne', '_para', 1215, 776, 262, { solto: 'par', vira: 1, borda: ['#ffe0a0', 0, 3, .85], cor: ['rgba(120,40,80,.06)', 'rgba(60,20,70,.26)'], ...F }); P.corpo(g, 'barba', '_ergue', 1410, 774, 400, { solto: 'chefe', vira: 1, borda: ['#ffe0a0', 0, 3, .85], cor: ['rgba(120,40,80,.05)', 'rgba(50,16,60,.26)'], ...F });
+      P.spr(g, 'fogueirap', 0, 740, 768, 1.3, {}); P.luz(g, 740, 752, 300, '255,140,50', .5, 130); P.heroi(g, 832, 776, 1.6, { solto: 'heroi', cor: ['rgba(120,40,80,.05)', 'rgba(60,20,70,.22)'], borda: ['#ffb868', -2.4, .6, .85], ...F });
+    },
+    p(g) { Pintor.perto(g, q => { Pintor.folha(q, -60, 960, -1.5, -.1, 12, 330, 8); Pintor.folha(q, 1690, -60, 1.7, 3.05, 12, 370, 9); }, 4); }
   }
 };
 // navios que andam sozinhos na cena
 const SoltosMenu = {
-  barca: [560, 440, 280, 396, g => Barco.casco(g, 0, 0, 1, 1.2, {})], argo: [600, 460, 300, 410, g => Argo.nau(g, 0, 0, 1, 1.2)], drakkar: [640, 500, 320, 440, g => Dracar.nau(g, 0, 0, 1, 1.2)]
+  barca: [560, 440, 280, 396, g => Barco.casco(g, 0, 0, 1, 1.2, {})], argo: [600, 460, 300, 410, g => Argo.nau(g, 0, 0, 1, 1.2)], drakkar: [640, 500, 320, 440, g => Dracar.nau(g, 0, 0, 1, 1.2)],
+  saveiro: [400, 400, 200, 340, g => Andorinha.nau(g, 0, 0, 1, 0)]
 };

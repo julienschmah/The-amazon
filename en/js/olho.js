@@ -42,7 +42,7 @@ void main(){
   // cor de cada mundo: [sombra, luz, saturação, contraste, brilho]
   COR: {
     mata: [[-.004, .014, .022], [1, .93, .74], 1.10, .20, .34], rata: [[.0, .02, .032], [1, .9, .66], 1.08, .2, .5], gruta: [[.0, .008, .03], [.66, .86, 1], 1.05, .16, .6],
-    egito: [[.018, .004, .026], [1, .86, .62], 1.06, .18, .3], tumba: [[.014, .006, .02], [1, .8, .5], 1.04, .18, .6], grecia: [[.0, .012, .036], [1, .94, .80], 1.14, .26, .22], norte: [[.0, .014, .04], [.86, .94, 1], 1.02, .24, .3]
+    egito: [[.018, .004, .026], [1, .86, .62], 1.06, .18, .3], tumba: [[.014, .006, .02], [1, .8, .5], 1.04, .18, .6], grecia: [[.0, .012, .036], [1, .94, .80], 1.14, .26, .22], norte: [[.0, .014, .04], [.86, .94, 1], 1.02, .24, .3], piratas: [[.0, .014, .034], [1, .93, .80], 1.16, .24, .22]
   },
   vivo() { return this.ok === true && this.nv > 0 && Gfx.hq && !!Ajustes.v.lente && !Cine.C && (G.mode === 'play' || G.mode === 'dead') && !cv.classList.contains('sonho') && !this.gl.isContextLost(); },
   luz(x, y, r, c, l = .3, f = 1) { if (this.flash.length > 7) this.flash.shift(); this.flash.push({ x, y, r, c, t: 0, l, f }); },

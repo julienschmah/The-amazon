@@ -8,12 +8,13 @@ const Menu = {
     { id: 'egito', n: 'Egito Antigo', l: 'O tempo em que as pirâmides subiam', p: 'O Nilo, o deserto e o Duat', fx: 1190, c: '#ffb04a', m: ['egito'], d: () => Dons.L.e.filter(k => k !== 'ammit') },
     { id: 'tumba', n: 'Grande Pirâmide', l: 'Enigmas no escuro, e algo com fome', p: 'Corredores, enigmas e a câmara do rei', fx: 1150, c: '#ffc46a', m: ['tumba'], d: () => ['ammit'] },
     { id: 'grecia', n: 'Grécia Antiga', l: 'Deuses acorrentados esperam por você', p: 'Ilhas, templos, o Tártaro e o Olimpo', fx: 1240, c: '#8fd8ff', m: ['grecia', 'submundo'], d: () => Dons.L.g },
-    { id: 'norte', n: 'Terras do Norte', l: 'Gelo, aurora e o fim dos tempos', p: 'Fiordes, Yggdrasil e Asgard', fx: 1200, c: '#7af0d0', m: ['norte'], d: () => Dons.L.n }
+    { id: 'norte', n: 'Terras do Norte', l: 'Gelo, aurora e o fim dos tempos', p: 'Fiordes, Yggdrasil e Asgard', fx: 1200, c: '#7af0d0', m: ['norte'], d: () => Dons.L.n },
+    { id: 'piratas', n: 'Caraíbas', l: 'Piratas, tormentas e o baú de Davy Jones', p: 'Nassau, Tortuga, Port Royal e o fundo do mar', fx: 1200, c: '#ffb86a', m: ['piratas'], d: () => Dons.L.p }
   ],
   D: 11, i: 0, de: -1, k: 1, t: 0, mx: 0, my: 0, img: {}, vis: false, calmo: matchMedia('(prefers-reduced-motion:reduce)').matches,
   // ---------- imagens: no celular só ficam na memória a cena atual e as vizinhas ----------
-  pega(n) { let q = this.img[n]; if (!q) { q = this.img[n] = new Image(); q.decoding = 'async'; q.src = 'img/menu/' + n + '.webp?v=33'; q.pt = 0; (q.decode ? q.decode() : new Promise((a, b) => { q.onload = a; q.onerror = b; })).then(() => { q.pt = 1; }, () => { q.pt = -1; }); } return q; },
-  NAVIO: { egito: 'barca', grecia: 'argo', norte: 'drakkar' },
+  pega(n) { let q = this.img[n]; if (!q) { q = this.img[n] = new Image(); q.decoding = 'async'; q.src = 'img/menu/' + n + '.webp?v=48'; q.pt = 0; (q.decode ? q.decode() : new Promise((a, b) => { q.onload = a; q.onerror = b; })).then(() => { q.pt = 1; }, () => { q.pt = -1; }); } return q; },
+  NAVIO: { egito: 'barca', grecia: 'argo', norte: 'drakkar', piratas: 'saveiro' },
   nomes(i) { const id = this.M[i].id, L = ['f', 'm', 'p', ...Object.keys(PecasMenu[id])].map(k => id + '-' + k); if (this.NAVIO[id]) L.push(this.NAVIO[id]); return L; },
   pronta(i) { let r = true; for (const n of this.nomes(i)) if (!this.pega(n).pt) r = false; return r && this.img[this.M[i].id + '-f'].pt > 0; },
   arruma() { const N = this.M.length, fica = new Set([this.i, (this.i + 1) % N, this.de]); if (Tela.cel) for (const n in this.img) if (![...fica].some(i => i >= 0 && this.nomes(i).includes(n))) { this.img[n].src = ''; delete this.img[n]; } if (this.pronta(this.i)) this.pronta((this.i + 1) % N); },
@@ -42,7 +43,8 @@ const Menu = {
     egito(g, t, M) { M.navio(g, 'barca', volta(t * 13 + 1000, -100, 1750), 646, .42, t, 560, 440, 280, 396); M.aves(g, ['garca', 'garca', 'garca'], t, 170, .62, 44); for (let i = 0; i < 24; i++) { const y = 612 + i * 7, w = (20 + i * 2) * (.6 + .4 * Math.sin(t * 1.9 + i * 1.3)); g.globalAlpha = .55 - i * .016; limb(g, 930 - w, y, 930 + w, y, 2, '#fff2c8'); } g.globalAlpha = 1; },
     tumba(g, t) { g.save(); g.globalCompositeOperation = 'lighter'; Esc.brilho(g, 1120, 400, 420 + Math.sin(t * .9) * 26, '255,196,96', .2 + Math.sin(t * .9) * .07); g.restore(); },
     grecia(g, t, M) { M.navio(g, 'argo', volta(t * 14 + 960, -150, 1800), 640, .46, t, 600, 460, 300, 410); M.aves(g, ['garca', 'garca'], t, 250, .55, 40); for (let i = 0; i < 40; i++) { const u = hash2(i, 5, 3), y = 574 + u * 190, a = Math.sin(t * 2 + i * 1.9); if (a > 0) { g.globalAlpha = a * .7; limb(g, hash2(i, 6, 3) * 1700 - 50 - 6 - u * 16, y, hash2(i, 6, 3) * 1700 - 50 + 6 + u * 16, y, 1.8, '#ffffff'); } } g.globalAlpha = 1; const c = t % 9; if (c < .5) { g.save(); g.globalCompositeOperation = 'lighter'; Esc.brilho(g, 1070, 170, 330, '255,240,190', (1 - c / .5) * .55 * Ajustes.v.clarao / 100); g.restore(); } },
-    norte(g, t, M) { g.save(); g.globalCompositeOperation = 'lighter'; for (let i = 0; i < 6; i++) Esc.brilho(g, volta(i * 300 + t * 16, 0, 1800) - 100, 200 + Math.sin(t * .4 + i * 2) * 50, 250, i % 2 ? '70,255,190' : '90,150,255', .1 + .09 * Math.sin(t * .7 + i * 1.7)); Esc.brilho(g, 1090, 330, 300, '120,255,210', .12 + Math.sin(t * .8) * .06); g.restore(); M.navio(g, 'drakkar', volta(t * 12 + 930, -170, 1800), 668, .46, t, 640, 500, 320, 440); }
+    norte(g, t, M) { g.save(); g.globalCompositeOperation = 'lighter'; for (let i = 0; i < 6; i++) Esc.brilho(g, volta(i * 300 + t * 16, 0, 1800) - 100, 200 + Math.sin(t * .4 + i * 2) * 50, 250, i % 2 ? '70,255,190' : '90,150,255', .1 + .09 * Math.sin(t * .7 + i * 1.7)); Esc.brilho(g, 1090, 330, 300, '120,255,210', .12 + Math.sin(t * .8) * .06); g.restore(); M.navio(g, 'drakkar', volta(t * 12 + 930, -170, 1800), 668, .46, t, 640, 500, 320, 440); },
+    piratas(g, t, M) { M.navio(g, 'saveiro', volta(t * 14 + 900, -150, 1800), 662, .5, t, 400, 400, 200, 340); M.aves(g, ['garca', 'garca', 'garca'], t, 210, .5, 46); for (let i = 0; i < 34; i++) { const y = 612 + i * 6, w = (16 + i * 2.4) * (.6 + .4 * Math.sin(t * 1.9 + i * 1.3)); g.globalAlpha = .5 - i * .012; limb(g, 1090 - w + Math.sin(t * 1.4 + i) * 8, y, 1090 + w + Math.sin(t * 1.4 + i) * 8, y, 2, '#fff0b8'); } g.globalAlpha = 1; }
   },
   // na frente das figuras
   V1: {
@@ -51,7 +53,8 @@ const Menu = {
     egito(g, t, M) { M.poeira(g, t, 70, '#ffd9a0', { vx: 90, vy: 5, r: 1.9, a: .6 }); g.save(); g.globalAlpha = .16; g.strokeStyle = '#ffd9a0'; g.lineWidth = 2.4; for (let i = 0; i < 12; i++) { const x = volta(hash2(i, 3, 2) * 2400 + t * 210, 0, 2400) - 400, y = 752 + hash2(i, 4, 2) * 100; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + 110, y - 14, x + 240, y + 3); g.stroke(); } g.restore(); },
     tumba(g, t, M) { drawFire(g, 968, 642, 1.15, t); M.brasa(g, 968, 622, t, '255,140,50', 170); M.poeira(g, t, 80, '#ffe2a0', { vx: 3, vy: 6, r: 1.6, a: .75 }); },
     grecia(g, t, M) { const f = .5 + .5 * Math.abs(Math.sin(t * 7) * Math.sin(t * 3.1)); g.save(); g.globalCompositeOperation = 'lighter'; Esc.brilho(g, 1350, 455, 120, '255,240,150', f * .6); g.restore(); M.poeira(g, t, 40, '#ffffff', { vx: 14, vy: -5, r: 1.8, a: .7 }); },
-    norte(g, t, M) { drawFire(g, 740, 754, 1.6, t); M.brasa(g, 740, 736, t); g.fillStyle = '#fff'; for (let i = 0; i < 120; i++) { const z = .5 + hash2(i, 3, 5) * 1.1; g.globalAlpha = .4 + z * .35; g.beginPath(); g.arc(volta(hash2(i, 1, 5) * 3000 + t * 34 * z + Math.sin(t + i) * 14, 0, 1760) - 70, volta(hash2(i, 2, 5) * 3000 + t * 58 * z, 0, 980) - 50, 1.9 * z, 0, TAU); g.fill(); } g.globalAlpha = 1; }
+    norte(g, t, M) { drawFire(g, 740, 754, 1.6, t); M.brasa(g, 740, 736, t); g.fillStyle = '#fff'; for (let i = 0; i < 120; i++) { const z = .5 + hash2(i, 3, 5) * 1.1; g.globalAlpha = .4 + z * .35; g.beginPath(); g.arc(volta(hash2(i, 1, 5) * 3000 + t * 34 * z + Math.sin(t + i) * 14, 0, 1760) - 70, volta(hash2(i, 2, 5) * 3000 + t * 58 * z, 0, 980) - 50, 1.9 * z, 0, TAU); g.fill(); } g.globalAlpha = 1; },
+    piratas(g, t, M) { drawFire(g, 740, 758, 1.6, t); M.brasa(g, 740, 740, t); M.poeira(g, t, 46, '#ffe0a0', { vx: 16, vy: -7, r: 1.9, a: .7 }); }
   },
   pinta(g, i, W, H, tc) {
     const m = this.M[i], id = m.id, I = this.img, t = G.t, pe = W < H, f = I[id + '-f']; g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.fillStyle = '#04100d'; g.fillRect(0, 0, W, H); if (!f || f.pt < 1) return;
@@ -78,7 +81,7 @@ const Menu = {
   carrega(fn) { UI.show('carrega'); setTimeout(() => { fn(); if (G.mode !== 'title') { this.vis = false; this.solta(); } }, 60); }
 };
 { // a faixa dos mundos: tocar mostra a paisagem, não leva o jogo até lá
-  const F = $('#mundos'); F.innerHTML = Menu.M.map((m, i) => `<button data-mundo="${i}" style="--c:${m.c}" aria-label="Ver a paisagem: ${m.n}"><img src="img/menu/${m.id}-c.webp?v=31" alt="" draggable="false"><span><b>${m.n}</b><small></small></span><i></i></button>`).join('');
+  const F = $('#mundos'); F.innerHTML = Menu.M.map((m, i) => `<button data-mundo="${i}" style="--c:${m.c}" aria-label="Ver a paisagem: ${m.n}"><img src="img/menu/${m.id}-c.webp?v=48" alt="" draggable="false"><span><b>${m.n}</b><small></small></span><i></i></button>`).join('');
   F.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { Som.init(); Menu.vai(+b.dataset.mundo, 1); } }); F.addEventListener('focusin', e => { const b = e.target.closest('button'); if (b && (document.body.classList.contains('pad') || document.body.classList.contains('foco'))) Menu.vai(+b.dataset.mundo, 1); });
 }
 addEventListener('load', () => { const c = document.createElement('img'); c.id = 'emblema'; c.alt = ''; try { const q = mkCanvas(200, 200), k = q.getContext('2d'); k.scale(5, 5); ICON.muiraquita(k); c.src = q.toDataURL(); $('#titulo .mn').prepend(c); } catch (e) { } });

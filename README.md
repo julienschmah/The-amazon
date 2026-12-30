@@ -15,7 +15,7 @@ Sua mãe, a pesquisadora Luara, sumiu procurando Ratanabá. Colha, cace, fabriqu
 
 ## O que tem no jogo
 
-- Menu inicial que passeia pelos seis mundos (Amazônia, Ratanabá, Egito, Grande Pirâmide, Grécia e Norte), com uma faixa que mostra os chefes já vencidos em cada um. As cenas ficam em `img/menu` e são refeitas com `node ferramentas/pintar-menu.js`.
+- Menu inicial que passeia pelos sete mundos (Amazônia, Ratanabá, Egito, Grande Pirâmide, Grécia, Norte e Caraíbas), com uma faixa que mostra os chefes já vencidos em cada um. As cenas ficam em `img/menu` e são refeitas com `node ferramentas/pintar-menu.js`.
 - Você começa sem nada. A história abre com a queda de um teco-teco na mata, com avião, nuvens e floresta em três dimensões, e um tutorial de 14 passos ensina a fazer armas, armadura e comida.
 - Segunda fase, o Egito Antigo: quando a Amazônia fica em paz, um barco resgata você e atravessa o tempo até a época em que as pirâmides estavam subindo. Cinco obras com capatazes para libertar, nove deuses com coleira de ouro (Sobek, Bastet, Tot, Anúbis, Hórus, Ísis, Osíris, Set e Rá) e Cleópatra no fim.
 - O Egito começa do zero: nível 0, mochila vazia, e só materiais, receitas, comidas, armas e armaduras de lá. As coisas da Amazônia ficam guardadas no barco e voltam com você.
@@ -26,6 +26,7 @@ Sua mãe, a pesquisadora Luara, sumiu procurando Ratanabá. Colha, cace, fabriqu
 - A Grécia também começa do zero, com 51 receitas novas, cinco magias gregas e cinco feras das lendas: Minotauro, Medusa, Hidra, Leão de Nemeia e Ciclope. Héstia, Pã e outros divinos ajudam pelo caminho.
 - Quarta fase, as Terras do Norte: depois de Cronos, Sigrun espera no porto da Grécia com um navio de cabeça de dragão. Nove deuses e monstros guardam os fios do destino (Skadi, Fenrir, Freia, Loki, Thor, Heimdall, Jörmungandr, Hel e Odin), e no fim vem o Ragnarök, contra Surtur.
 - No Norte existe o **frio**: a barra de calor cai na neve, na água e nas nevascas, e você precisa de fogo e roupa quente. São 58 receitas novas, 25 bichos e inimigos, cinco feras das sagas (Hrolf, o troll da ponte, Fáfnir, Garm e Nidhogg), 13 pessoas com 26 pedidos, 15 poderes e a árvore Yggdrasil.
+- Quinta fase, as Caraíbas dos piratas (1718): depois de Surtur, Zefa do Leme espera no porto do Norte com um saveiro. Um mapa de mar e ilhas, com Nassau, Tortuga, Palenque e a aldeia taína. Nove chefes guardam as pontas da Rosa dos Ventos (Calico Jack, Anne Bonny, Barba Negra, Soucouyant, Lusca, Bartholomew Roberts, o Holandês Voador, Kraken e Davy Jones), e há cinco assombrações, escorbuto, barco com canhões, árvore própria, cinco lojas e 38 missões.
 - Na Amazônia, três mapas: uma floresta de 960 por 960 blocos, com seis regiões próprias, dois rios, cachoeira, vila ribeirinha, trilhas e abrigos, a cidade perdida de Ratanabá e um lugar secreto, que nenhum mapa mostra. Dizem que a cachoeira grande esconde mais do que água.
 - Construção livre: paredes, portas, janelas, telhado, móveis e casas prontas, em qualquer lugar da mata.
 - Fazenda: seis plantações, rega, adubo, galinhas, cabras, capivaras e abelhas.

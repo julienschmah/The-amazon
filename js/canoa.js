@@ -3,7 +3,7 @@
 // Cada casco é um modelo em três dimensões, pintado ponto a ponto em 40 direções e guardado. O herói fica entre
 // o casco inteiro e a borda da frente, então a borda cobre as pernas e ele aparece dentro do barco, remando.
 const Canoa = {
-  N: 40, K: .616, C: .788, L: { mata: 76, egito: 80, grecia: 66, norte: 78 }, B: { mata: 19, egito: 18, grecia: 23, norte: 19 }, F: {}, st: new WeakMap(), so: 0,
+  N: 40, K: .616, C: .788, L: { mata: 76, egito: 80, grecia: 66, norte: 78, piratas: 72 }, B: { mata: 19, egito: 18, grecia: 23, norte: 19, piratas: 21 }, F: {}, st: new WeakMap(), so: 0,
   // ponto do barco (a: para a proa, s: para o lado, z: para cima) na tela, a partir do centro
   pr(h, a, s, z) { const c = Math.cos(h), q = Math.sin(h); return [a * c - s * q, (a * q + s * c) * this.K - z * this.C]; },
   // ---------- modelos ----------
@@ -42,6 +42,14 @@ const Canoa = {
       const P = Canoa.casco(78, 19, alt, u => -7 + 30 * Math.pow(Math.abs(u), 5), .9, 2.4, tab([86, 50, 28], [156, 98, 54]), tab([108, 70, 40], [182, 128, 76]), (u, v, x) => ((x / 13) % 1 + 1) % 1 < .3 ? [184, 52, 36] : B(u, 0, x, 0, 0), { rolo: 1.3, e: 2.4 });
       for (const s of [-1, 1]) P.push({ n: 34, m: 8, u: [0, 1], v: [0, 1], fora: 1, cor: u => u > .3 && Math.floor(u * 16) % 3 === 0 ? [222, 172, 74] : [122, 74, 40], p(u, v) { const t = u * 5.6, r = 7.4 * (1 - u * .72), w = 2.4 * (1 - u * .5), cx = s * 70, cz = 40, a = t - .5, q = v * TAU, R = r + Math.cos(q) * w; return [cx + s * Math.cos(a) * R, Math.sin(q) * w, cz + Math.sin(a) * R]; } });
       P.push(Canoa.tubo([-32, -17, 9], [-32, 17, 9], 2.2, B), Canoa.tubo([34, -16, 9.6], [34, 16, 9.6], 2.2, B)); for (const s of [-1, 1]) P.push(Canoa.tubo([-24, s * 11, 7], [50, s * 9, 12], 1.3, () => [196, 148, 92])); P.push(Canoa.bola(-46, 0, 8, 8, 7, 6, (u, v, x) => noise(x * .5, v * 20, 2) > .5 ? [150, 142, 136] : [104, 96, 92])); return P;
+    },
+    piratas() { // saveiro: casco pintado, mastro na proa e a vela de estai cheia de vento
+      const tab = (a, b) => (u, v, x) => { const w = Math.abs(v) * 5.4, l = w % 1; if (l < .11) return [44, 30, 20]; const n = noise(x * .07, v * 16, 9) * .7 + noise(x * .4, v * 38, 4) * .3; return a.map((q, i) => lerp(q, b[i], n) * (.86 + l * .26)); }, alt = u => 13 + 9 * Math.pow(Math.abs(u), 3) + (u > 0 ? 6 * u * u * u : 0), B = tab([150, 100, 56], [222, 168, 104]);
+      const pin = (u, v, x, y, z) => { const k = Math.abs(v) < .5 ? [38, 132, 142] : [240, 226, 190], n = noise(x * .12, v * 20, 5); return n > .74 ? [150, 104, 64] : k.map(q => q * (.8 + n * .26)); };
+      const P = Canoa.casco(72, 21, alt, u => -7 + 16 * Math.pow(Math.abs(u), 5), .82, 2.6, pin, tab([112, 76, 46], [188, 138, 84]), (u, v, x) => ((x / 16) % 1 + 1) % 1 < .5 ? [206, 60, 40] : [240, 214, 150], { rolo: 1.5, e: 2.6 });
+      P.push(Canoa.tubo([30, 0, 2], [30, 0, 92], 2, B, { fora: 1 }), Canoa.tubo([66, 0, 24], [92, 0, 36], 1.6, B, { fora: 1 }), Canoa.tubo([30, 0, 91], [91, 0, 36], .6, () => [214, 196, 150], { fora: 1 }));
+      P.push({ n: 26, m: 18, u: [0, 1], v: [0, 1], fora: 1, cor: (u, v) => { const l = (v * 7) % 1; return l < .1 ? [196, 172, 130] : Math.abs(v - .42) < .1 ? [206, 60, 40] : [244, 234, 208].map(q => q * (.86 + .14 * noise(u * 9, v * 9, 3))); }, p(u, v) { const z0 = 26 + v * 60, x1 = lerp(88, 33, v), x = lerp(32, x1, u); return [x, Math.sin(u * Math.PI) * 11 * (1 - v * .8), z0 + u * (1 - v) * 8]; } });
+      P.push(Canoa.tubo([-30, -18, 9], [-30, 18, 9], 2.2, B), Canoa.bola(-46, 0, 8, 9, 7, 6, (u, v, x) => noise(x * .4, v * 22, 6) > .5 ? [214, 190, 140] : [160, 132, 88]), Canoa.tubo([-14, 13, 3], [-14, 13, 14], 5, (u, v, x, y, z) => Math.abs(z - 6) < 1 || Math.abs(z - 12) < 1 ? [60, 60, 66] : [138, 88, 48])); return P;
     }
   },
   // ---------- pintura ponto a ponto ----------
@@ -82,7 +90,7 @@ const Canoa = {
     } catch (e) { this.W = null; } if (this.W) this.W.postMessage([tipo, this.nit()]);
   },
   fila: {},
-  tipo: () => { const e = EPOCA(); return e === 'egito' || e === 'grecia' || e === 'norte' ? e : 'mata'; },
+  tipo: () => { const e = EPOCA(); return e === 'egito' || e === 'grecia' || e === 'norte' || e === 'piratas' ? e : 'mata'; },
   // enquanto o casco certo não fica pronto, usa o vizinho mais perto; sem o outro processo, pinta no máximo um a cada décimo de segundo
   fig(tipo, h) { const F = this.F[tipo] || (this.F[tipo] = []), N = this.N, i = ((Math.round(h / TAU * N) % N) + N) % N; if (F[i]) return F[i]; this.prepara(tipo); if (!this.W && !(Math.abs(G.t - (this.tq || -9)) < .1)) { this.tq = G.t; return F[i] = this.pinta(tipo, i); } for (let k = 1; k <= N / 2; k++) { const q = F[(i + k) % N] || F[(i - k + N) % N]; if (q) return q; } return F[i] = this.pinta(tipo, i); },
   poe(g, q) { g.drawImage(q.c, q.x, q.y, q.w, q.h); },
@@ -102,7 +110,7 @@ const Canoa = {
     const T = this.tipo(), B = this.B[T], c = Math.cos(s.fi), q = Math.sin(s.fi), l = s.s, k = s.k, up = q < 0 ? -q : 0, A = [lerp(8, 5 + c * 5, k), lerp(-14 * s.lado, l * 5, k), lerp(23, 41 - up * 3, k)], D = [lerp(17, 6 + c * 22, k), lerp(s.lado * (B + 17), l * (B + 9), k), lerp(17, -11 + up * 25, k)]; const a = this.pr(s.h, ...A), b = this.pr(s.h, ...D); return { A, D, a, b, perto: (D[1] - A[1]) * Math.cos(s.h) >= 0 };
   },
   pintaRemo(g, s) {
-    const { A, D, a, b } = this.remo(s), T = this.tipo(), cor = { mata: ['#6a3e20', '#c08a50', '#b8301e'], egito: ['#7a5430', '#d0a058', '#2a6fb0'], grecia: ['#7a5a34', '#d8b478', '#2f62a8'], norte: ['#5a3a22', '#b08450', '#8a2c20'] }[T], dx = b[0] - a[0], dy = b[1] - a[1], l = hyp(dx, dy) || 1, z = u => lerp(A[2], D[2], u), ua = D[2] < 0 ? clamp(A[2] / (A[2] - D[2]), 0, 1) : 1;
+    const { A, D, a, b } = this.remo(s), T = this.tipo(), cor = { mata: ['#6a3e20', '#c08a50', '#b8301e'], egito: ['#7a5430', '#d0a058', '#2a6fb0'], grecia: ['#7a5a34', '#d8b478', '#2f62a8'], norte: ['#5a3a22', '#b08450', '#8a2c20'], piratas: ['#5a4028', '#c89a60', '#1f8a9a'] }[T], dx = b[0] - a[0], dy = b[1] - a[1], l = hyp(dx, dy) || 1, z = u => lerp(A[2], D[2], u), ua = D[2] < 0 ? clamp(A[2] / (A[2] - D[2]), 0, 1) : 1;
     const des = () => { g.save(); g.translate(a[0], a[1]); g.rotate(Math.atan2(dy, dx)); const w = clamp(l * .34, 8, 17), pa = 5.2; limb(g, 0, 0, l - w * .7, 0, 3.6, '#2a1810'); limb(g, 0, 0, l - w * .7, 0, 2.5, cor[0]); limb(g, 1, -.6, l - w, -.6, .9, cor[1]); limb(g, 0, -3, 0, 3, 3, cor[0]); g.fillStyle = '#2a1810'; g.beginPath(); g.moveTo(l - w - 1.4, 0); g.quadraticCurveTo(l - w * .6, -pa - 1.6, l - 2, -pa); g.quadraticCurveTo(l + 5, 0, l - 2, pa); g.quadraticCurveTo(l - w * .6, pa + 1.6, l - w - 1.4, 0); g.fill(); g.fillStyle = cor[0]; g.beginPath(); g.moveTo(l - w, 0); g.quadraticCurveTo(l - w * .6, -pa, l - 2.4, -pa + 1); g.quadraticCurveTo(l + 3.4, 0, l - 2.4, pa - 1); g.quadraticCurveTo(l - w * .6, pa, l - w, 0); g.fill(); g.fillStyle = cor[2]; g.fillRect(l - w * .42, -pa + 1.1, w * .16, pa * 2 - 2.2); limb(g, l - w * .8, -1, l - 1, -1.4, 1.1, cor[1]); g.restore(); };
     if (ua >= 1) return des(); // a parte debaixo da água fica apagada
     const x = a[0] + dx * ua, y = a[1] + dy * ua, corte = (s, al) => { g.save(); g.globalAlpha *= al; g.beginPath(); g.rect(-200, s > 0 ? y : -300, 400, 300 + (s > 0 ? 0 : y)); g.clip(); des(); g.restore(); }; if (dy > 1) { corte(-1, 1); corte(1, .3); } else des(); ell(g, x, y, 6, 2, 'rgba(230,250,255,.55)');
@@ -131,4 +139,4 @@ const Canoa = {
     return v.call(this, x0, y0, vw, vh, w, h);
   }; }
 // quem já tem barco encontra os cascos prontos antes de chegar à água
-{ const st = spawnTick; spawnTick = function (dt) { st(dt); const p = G.p, i = p && p.inv; if (i && (i.canoa || i.barquinho || i.jangada || i.faering)) Canoa.prepara(Canoa.tipo()); }; }
+{ const st = spawnTick; spawnTick = function (dt) { st(dt); const p = G.p, i = p && p.inv; if (i && (i.canoa || i.barquinho || i.jangada || i.faering || i.escaler || i.saveirop)) Canoa.prepara(Canoa.tipo()); }; }

@@ -319,7 +319,7 @@ function tita(b, D, M, q, p) {
       b.dentro(b => { b.t(A[0], A[1], A[2]).rz(-le * .7); if (D.peVirado) b.ry(Math.PI); b.c([-1.6, -L * .06, 0], R * .56, [R * 1.2, -L * .085, .2 * s], R * .52, M.pe || mk, 1.2); b.c([0, 0, 0], R * .5, [R * 1, -L * .07, 0], R * .5, M.pe || mk, 1.2); for (let i = 0; i < 4; i++) { const z = (i - 1.35) * R * .38 * -s, r = R * (i ? .22 : .31) * 1.1, x = R * (1.95 - i * .14); b.c([R * 1.2, -L * .085, z * .9], r * 1.2, [x, -L * .108, z], r, M.pe || mk, .5); b.e(x + r * .6, -L * .1, z, r * .5, r * .55, r * .72, M.unha || ME.garra, .15); } });
     }
   }
-  // tronco
+  D.n0 = b.L.length; // tronco
   const tr = D.tr, c = (A, ra, B, rb, k, mm = m) => b.c(T(...A), ra, T(...B), rb, mm, k); b.k = 3; c([-1, -3, 4], W * .3, [-1, -3, -4], W * .3, 3, M.quadril || M.perna || m); c([0, 0, 0], W * .42, [1, tr * .42, 0], W * .44, 3.4); c([1, tr * .6, W * .24], W * .46 + res * .3, [1, tr * .6, -W * .24], W * .46 + res * .3, 4); c([-2, tr * .84, W * .32], W * .35, [-2, tr * .84, -W * .32], W * .35, 4);
   if (D.fem) { b.L.length = D.n0 || 0; b.k = 3; c([0, -2, 3], W * .5, [0, -2, -3], W * .5, 3, M.quadril || m); c([0, 0, 0], W * .5, [.6, tr * .36, 0], W * .37, 3); c([.6, tr * .36, 0], W * .37, [.6, tr * .7, 0], W * .5, 3); c([-.4, tr * .84, W * .5], W * .24, [-.4, tr * .84, -W * .5], W * .24, 3); c([0, tr * .7, 0], W * .5, [0, tr * .92, 0], W * .36, 3); }
   if (D.barriga) { const P = T(W * .3, tr * .26, 0); b.e(P[0], P[1], P[2], W * .5 * D.barriga, W * .52 * D.barriga, W * .6 * D.barriga, m, 5); }

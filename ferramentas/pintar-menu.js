@@ -1,6 +1,6 @@
 'use strict';
 // Refaz as imagens de img/menu a partir da arte do jogo. Precisa de Chrome com placa de vídeo e do Playwright.
-// Uso: PLAYWRIGHT=<pasta do pacote playwright> node ferramentas/pintar-menu.js [mata rata egito tumba grecia norte navios]
+// Uso: PLAYWRIGHT=<pasta do pacote playwright> node ferramentas/pintar-menu.js [mata rata egito tumba grecia norte piratas navios]
 const http = require('http'), fs = require('fs'), path = require('path'), R = path.join(__dirname, '..'), S = path.join(R, 'img', 'menu'), quais = process.argv.slice(2), { chromium } = require(process.env.PLAYWRIGHT || 'playwright');
 const T = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.webp': 'image/webp', '.woff2': 'font/woff2' };
 (async () => {
@@ -16,7 +16,7 @@ const T = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', 
       const m = mkCanvas(440, 248), K = P.K; q = m.getContext('2d'); q.imageSmoothingQuality = 'high'; q.drawImage(t, (640 + 66) * K, (190 + 40) * K, 960 * K, 541 * K, 0, 0, 440, 248); o.c = m.toDataURL('image/webp', .82); return { o, meta };
     }, id); for (const k in o.o) grava(id + '-' + k, o.o[k]); M[id] = o.meta; await p.close();
   };
-  const L = quais.length ? quais.filter(q => q !== 'navios') : ['mata', 'rata', 'egito', 'tumba', 'grecia', 'norte'], anda = async () => { while (L.length) await cena(L.shift()); }; await Promise.all([anda(), anda(), anda()]); // três cenas por vez
+  const L = quais.length ? quais.filter(q => q !== 'navios') : ['mata', 'rata', 'egito', 'tumba', 'grecia', 'norte', 'piratas'], anda = async () => { while (L.length) await cena(L.shift()); }; await Promise.all([anda(), anda(), anda()]); // três cenas por vez
   if (!quais.length || quais.includes('navios')) { const p = await pagina(), o = await p.evaluate(() => { const o = {}; for (const k in SoltosMenu) { const [w, h, ax, ay, fn] = SoltosMenu[k], c = mkCanvas(w, h), g = c.getContext('2d'); g.translate(ax, ay); fn(g); o[k] = c.toDataURL('image/webp', .86); } return o; }); for (const k in o) grava(k, o[k]); }
   fs.writeFileSync(J, "'use strict';\n// Gerado por ferramentas/pintar-menu.js: onde fica cada figura solta do menu [x, y, largura, altura, pé x, pé y]\nconst PecasMenu = " + JSON.stringify(M) + ';\n');
   await b.close(); srv.close();

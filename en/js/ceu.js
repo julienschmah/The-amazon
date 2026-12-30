@@ -76,7 +76,7 @@ void main(){
   // cor da água: rasa, funda; pedra da margem [cor, luz, azul]; espuma [margem, mar aberto]
   AG: {
     egito: [[.12, .36, .31], [.008, .085, .125], [1, 1, 1], [0, 0]], mata: [[.17, .24, .10], [.022, .075, .058], [.5, .8, .8], [.35, 0]],
-    grecia: [[.10, .52, .50], [.004, .11, .23], [.35, 1.7, 1.75], [.9, .4]], norte: [[.10, .25, .29], [.006, .05, .095], [.15, 1, 1.12], [.7, .45]]
+    grecia: [[.10, .52, .50], [.004, .11, .23], [.35, 1.7, 1.75], [.9, .4]], norte: [[.10, .25, .29], [.006, .05, .095], [.15, 1, 1.12], [.7, .45]], piratas: [[.13, .66, .60], [.004, .12, .25], [.7, 1.1, 1.05], [1, .42]]
   },
   pedra: (x, y) => World.muro ? World.sample(World.muro, x, y) : -9,
   vale() { return !!this.AG[World.map] && Gfx.hq && G.p && this.pronto(); },
@@ -113,7 +113,7 @@ void main(){
   // há água na tela? sem água não há o que refletir
   temAgua(x0, y0, vw, vh) { for (let j = 0; j <= 8; j++) for (let i = 0; i <= 14; i++) if (World.waterAt(x0 + vw * i / 14, y0 + vh * j / 8) > -.4) return true; return false; },
   passo(ps, x0, y0, vw, vh, w, h) {
-    const gl = this.gl, c = this.cv, q = this.sol(), u = this.u; if (c.width !== w || c.height !== h) { c.width = w; c.height = h; } gl.viewport(0, 0, w, h); gl.uniform4f(u.V, x0 / T, y0 / T, vw / T, vh / T); gl.uniform2f(u.O, this.ox, this.oy); gl.uniform3f(u.S, ...q.s); gl.uniform3f(u.D, q.n, q.g, World.map === 'egito' ? Egito.areia : World.map === 'norte' ? 0 : G.rain * .25); const A = this.AG[World.map]; gl.uniform3f(u.R0, ...A[0]); gl.uniform3f(u.R1, ...A[1]); gl.uniform3f(u.PD, ...A[2]); gl.uniform2f(u.BR, ...A[3]); gl.uniform1f(u.T, G.t % 3600); gl.uniform1f(u.PS, ps); gl.uniform1f(u.HK, this.molha ? this.hk || 0 : 0); gl.drawArrays(gl.TRIANGLES, 0, 3);
+    const gl = this.gl, c = this.cv, q = this.sol(), u = this.u; if (c.width !== w || c.height !== h) { c.width = w; c.height = h; } gl.viewport(0, 0, w, h); gl.uniform4f(u.V, x0 / T, y0 / T, vw / T, vh / T); gl.uniform2f(u.O, this.ox, this.oy); gl.uniform3f(u.S, ...q.s); gl.uniform3f(u.D, q.n, q.g, World.map === 'egito' ? Egito.areia : World.map === 'norte' ? 0 : G.rain * (World.map === 'piratas' ? .45 : .25)); const A = this.AG[World.map]; gl.uniform3f(u.R0, ...A[0]); gl.uniform3f(u.R1, ...A[1]); gl.uniform3f(u.PD, ...A[2]); gl.uniform2f(u.BR, ...A[3]); gl.uniform1f(u.T, G.t % 3600); gl.uniform1f(u.PS, ps); gl.uniform1f(u.HK, this.molha ? this.hk || 0 : 0); gl.drawArrays(gl.TRIANGLES, 0, 3);
   },
   agua(g, x0, y0, vw, vh) {
     this.molha = this.temAgua(x0, y0, vw, vh); this.mapa(x0, y0); if (!this.molha) { g.fillStyle = '#0d4654'; g.fillRect(x0, y0, vw, vh); return; } const d = (touch.on ? 2.2 : 1.6) * this.q, w = Math.ceil(G.W / d), h = Math.ceil(G.H / d); this.espelho(x0, y0, vw, vh, Math.ceil(w / 1.4), Math.ceil(h / 1.4)); this.sombras(x0, y0, vw, vh, Math.ceil(w / 2), Math.ceil(h / 2)); this.passo(0, x0, y0, vw, vh, w, h);
@@ -149,7 +149,7 @@ const Pegadas = {
   },
   C: [0, 0, 0, 0],
   // 0 não marca, 1 areia fofa. Pedra, piso de templo e mato não guardam pegada
-  fofa(x, y) { const w = World.waterAt(x, y); if (World.map === 'norte') return w > -.08 || Norte.pedra(x, y) > -.2 ? 0 : smooth(.3, .62, Norte.neve(x / T, y / T)); if (w > -.08 || Egito.pedra(x, y) > -.2) return 0; const tx = x / T, ty = y / T, C = this.C; if (Egito.fertil(tx, ty, w) > .5) return w > -1.1 ? .55 : 0; C[0] = C[1] = C[2] = C[3] = 0; Areias.chao(tx, ty, noise(tx * 1.7, ty * 1.7, 5), noise(tx * .35, ty * .35, 6), w, C); return (1 - C[3]) * (1 - smooth(.2, .6, World.trailAt(x, y)) * .55); },
+  fofa(x, y) { const w = World.waterAt(x, y); if (World.map === 'piratas') return w > -.08 || Pirata.pedra(x, y) > -.2 ? 0 : smooth(-6, -2.6, w) * .8; if (World.map === 'norte') return w > -.08 || Norte.pedra(x, y) > -.2 ? 0 : smooth(.3, .62, Norte.neve(x / T, y / T)); if (w > -.08 || Egito.pedra(x, y) > -.2) return 0; const tx = x / T, ty = y / T, C = this.C; if (Egito.fertil(tx, ty, w) > .5) return w > -1.1 ? .55 : 0; C[0] = C[1] = C[2] = C[3] = 0; Areias.chao(tx, ty, noise(tx * 1.7, ty * 1.7, 5), noise(tx * .35, ty * .35, 6), w, C); return (1 - C[3]) * (1 - smooth(.2, .6, World.trailAt(x, y)) * .55); },
   poe(x, y, a, t, s, m, al = 1) { const f = this.fofa(x, y); if (f < .2) return false; const w = World.waterAt(x, y), L = this.L; L.push({ x, y, i: ((Math.round(a / TAU * 32) % 32) + 32) % 32, t, s, m, f: Math.min(1, f * al), u: smooth(-1.2, -.5, w), v: 1 }); const lim = touch.on ? 260 : 520; if (L.length > lim) L.splice(0, L.length - lim); return true; },
   anda(o, x, y, t, s, passo, lado, al) {
     let q = this.viu.get(o); if (!q) return void this.viu.set(o, { x, y, m: 0 }); const dx = x - q.x, dy = y - q.y, d = hyp(dx, dy); if (d > 90) { q.x = x; q.y = y; return; } if (d < passo) return; q.x = x; q.y = y; q.m ^= 1; const a = Math.atan2(dy / .74, dx), k = lado ? (q.m ? 1 : -1) * lado : 0; if (this.poe(x - Math.sin(a) * k, y + Math.cos(a) * k * .74, a, t, s, q.m, al) && o === G.p) this.poeira(x, y, dx, dy);
@@ -166,8 +166,8 @@ const Pegadas = {
 {
   const wl = Gfx.waterLayer; Gfx.waterLayer = function (g, x0, y0, vw, vh) { if (!Ceu.AG[World.map]) return wl.call(this, g, x0, y0, vw, vh); if (Ceu.ok === undefined) Ceu.inicia(); if (Ceu.vale()) return Ceu.agua(g, x0, y0, vw, vh); wl.call(this, g, x0, y0, vw, vh); if (World.map !== 'egito') { if (Ceu.ok !== false) { g.fillStyle = Mares.fundo[World.map]; g.fillRect(x0, y0, vw, vh); } return; } if (Areias.ok === true) { g.fillStyle = 'rgba(6,62,80,.55)'; g.fillRect(x0, y0, vw, vh); } };
   const li = light; light = function (x0, y0, vw, vh, nt) { li(x0, y0, vw, vh, nt); if (Ceu.vale() && Ceu.mk) Ceu.luz(x0, y0, vw, vh); };
-  const dp = drawPrints; drawPrints = function (g, ...a) { dp(g, ...a); if (World.map === 'mata' && !Ceu.vale()) Ceu.sombraSimples(g, ...a); if (World.map === 'egito' || World.map === 'norte') Pegadas.pinta(g, ...a); };
-  const st = spawnTick; spawnTick = function (dt) { st(dt); if ((World.map === 'egito' || World.map === 'norte') && G.p) Pegadas.tick(dt); };
+  const dp = drawPrints; drawPrints = function (g, ...a) { dp(g, ...a); if (World.map === 'mata' && !Ceu.vale()) Ceu.sombraSimples(g, ...a); if (World.map === 'egito' || World.map === 'norte' || World.map === 'piratas') Pegadas.pinta(g, ...a); };
+  const st = spawnTick; spawnTick = function (dt) { st(dt); if ((World.map === 'egito' || World.map === 'norte' || World.map === 'piratas') && G.p) Pegadas.tick(dt); };
   const ini = Areias.inicia; Areias.inicia = function () { Ceu.inicia(); return ini.call(this); };
   // aparelho apertado: primeiro a água fica menos nítida; só depois o jogo baixa os gráficos
   const au = Gfx.auto; Gfx.auto = function (dt) { if (Ceu.AG[World.map] && this.slow > 2 && Ceu.q < 2 && Ceu.ok === true) { Ceu.q = Ceu.q < 1.4 ? 1.5 : 2; this.slow = 0; } au.call(this, dt); };
